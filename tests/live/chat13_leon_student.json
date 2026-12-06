@@ -1,0 +1,1044 @@
+[
+ {
+  "text": "hey, Leon here",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "8:15, I skipped breakfast and ran to catch the 8:40 bus, had a lecture from 9 to 11, then grabbed a coffee with Mia and went to the library where I wrote my essay until 4",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 8:15",
+     "start": "08:15",
+     "end": null,
+     "duration": null,
+     "time_words": "8:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "running",
+     "refer_as": "running to catch the bus",
+     "type": "travel",
+     "importance": "minor",
+     "description": "ran to catch the 8:40 bus",
+     "start": "08:15",
+     "end": "08:40",
+     "duration": 25,
+     "time_words": "ran to catch the 8:40 bus",
+     "approximate": false,
+     "where": [
+      "bus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "skipping breakfast",
+     "refer_as": "the skipped breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "skipped breakfast",
+     "start": "08:15",
+     "end": "08:40",
+     "duration": 25,
+     "time_words": "8:15 to 8:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking the bus",
+     "refer_as": "the bus ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the bus",
+     "start": "08:40",
+     "end": "08:45",
+     "duration": 5,
+     "time_words": "08:40 to 08:45",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "lecture",
+     "refer_as": "the lecture",
+     "type": "study",
+     "importance": "major",
+     "description": "had a lecture from 9 to 11",
+     "start": "09:00",
+     "end": "11:00",
+     "duration": 120,
+     "time_words": "from 9 to 11",
+     "approximate": false,
+     "where": [
+      "lecture hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "having a lecture",
+     "refer_as": "the lecture",
+     "type": "study",
+     "importance": "major",
+     "description": "had a lecture",
+     "start": "09:00",
+     "end": "11:00",
+     "duration": 120,
+     "time_words": "a lecture from 9 to 11",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "meeting",
+     "refer_as": "meeting with Mia",
+     "type": "social",
+     "importance": "minor",
+     "description": "grabbed a coffee with Mia",
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "grabbed a coffee with Mia",
+     "approximate": false,
+     "where": [
+      "coffee shop"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mia",
+       "person": "Mia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "grabbing a coffee",
+     "refer_as": "the coffee",
+     "type": "leisure",
+     "importance": "major",
+     "description": "grabbed a coffee",
+     "start": "11:00",
+     "end": "11:15",
+     "duration": 15,
+     "time_words": "11:00 to 11:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mia",
+       "person": "Mia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to the library",
+     "refer_as": "the library",
+     "type": "study",
+     "importance": "major",
+     "description": "went to the library",
+     "start": "11:15",
+     "end": "11:30",
+     "duration": 15,
+     "time_words": "11:15 to 11:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "writing",
+     "refer_as": "writing my essay",
+     "type": "study",
+     "importance": "major",
+     "description": "wrote my essay until 4",
+     "start": "11:30",
+     "end": "16:00",
+     "duration": 270,
+     "time_words": "wrote my essay until 4",
+     "approximate": false,
+     "where": [
+      "library"
+     ],
+     "what": [
+      "essay"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "like 200 people, but nobody I knew, Mia only came after for coffee. the coffee was maybe half an hour at the campus cafe",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "being at the campus cafe",
+     "refer_as": "the coffee",
+     "type": "social",
+     "importance": "minor",
+     "description": "Mia only came after for coffee",
+     "start": "13:30",
+     "end": "14:00",
+     "duration": 30,
+     "time_words": "maybe half an hour",
+     "approximate": true,
+     "where": [
+      "campus cafe"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mia",
+       "person": "Mia"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "09:00",
+     "end": "11:00",
+     "duration": 120,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "lecture hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mia",
+       "person": "Mia"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after the coffee, it's a 5 minute walk. I wrote from like 11:40 to 4 with a short break for a sandwich around 1",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "walking",
+     "refer_as": "the walk",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "5 minute walk",
+     "start": "11:45",
+     "end": "11:50",
+     "duration": 5,
+     "time_words": "right after the coffee, it's a 5 minute walk",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "11:45",
+     "end": "16:00",
+     "duration": 255,
+     "time_words": "right after the coffee, it's a 5 minute walk. I wrote from like 11:40 to 4 with a short break for a sandwich around 1",
+     "approximate": true,
+     "where": [
+      "library"
+     ],
+     "what": [
+      "writing my essay"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, she had class, I was alone at the library the whole afternoon",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "11:30",
+     "end": "16:00",
+     "duration": 270,
+     "time_words": "right after the coffee, it's a 5 minute walk. I wrote from like 11:40 to 4 with a short break for a sandwich around 1",
+     "approximate": true,
+     "where": [
+      "library"
+     ],
+     "what": [
+      "writing my essay"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "15 minutes, I ate it on the steps outside. after the library I took the bus home at 4:10, got home around 4:40, played guitar for an hour, then cooked rice with veggies and ate while watching a documentary",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "sandwich",
+     "refer_as": "the sandwich",
+     "type": "meal",
+     "importance": "minor",
+     "description": "ate a sandwich on the steps outside",
+     "start": "13:00",
+     "end": null,
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "steps outside"
+     ],
+     "what": [
+      "sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate it on the steps outside",
+     "start": "15:40",
+     "end": "16:00",
+     "duration": 20,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "the steps outside"
+     ],
+     "what": [
+      "ate it"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "bus",
+     "refer_as": "the bus",
+     "type": "travel",
+     "importance": "minor",
+     "description": "took the bus home at 4:10",
+     "start": "16:10",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking the bus",
+     "refer_as": "taking the bus",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the bus home at 4:10",
+     "start": "16:10",
+     "end": "16:40",
+     "duration": 30,
+     "time_words": "got home around 4:40",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "took the bus"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "playing guitar",
+     "refer_as": "playing guitar",
+     "type": "leisure",
+     "importance": "major",
+     "description": "played guitar for an hour",
+     "start": "17:40",
+     "end": "18:40",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "played guitar"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "guitar",
+     "refer_as": "playing guitar",
+     "type": "hobby",
+     "importance": "minor",
+     "description": "played guitar for an hour",
+     "start": "16:10",
+     "end": null,
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "guitar"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking",
+     "type": "household",
+     "importance": "minor",
+     "description": "cooked rice with veggies and ate while watching a documentary",
+     "start": "17:10",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "rice",
+      "veggies",
+      "documentary"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching a documentary",
+     "refer_as": "watching a documentary",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a documentary",
+     "start": "19:10",
+     "end": "20:10",
+     "duration": 60,
+     "time_words": "cooked while watching a documentary",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "watched a documentary"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": null,
+     "end": "16:10",
+     "duration": 260,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "library"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "the steps outside"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, my roommate Jan was at work until 7. he came home while I was cooking so we ate together, the documentary was about an hour and a half",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "cooking",
+     "refer_as": "cooking",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooking a meal",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": "while I was cooking",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "meal"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating together",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating a meal together",
+     "start": "19:00",
+     "end": "20:30",
+     "duration": 90,
+     "time_words": "we ate together",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "meal"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Jan",
+       "person": "Jan"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "16:40",
+     "end": null,
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I started cooking at 6:30 actually, it took like 40 minutes because the rice took forever",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": true,
+     "start": "16:30",
+     "end": null,
+     "duration": 40,
+     "time_words": "I started cooking at 6:30 actually, it took like 40 minutes because the rice took forever",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "rice with veggies"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the kitchen, alone at first, Jan came in around 7 and helped a bit",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": true,
+     "start": "16:30",
+     "end": null,
+     "duration": 40,
+     "time_words": "around 6:30",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jan",
+       "person": "Jan"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "maybe 20 minutes, we ate on the couch and started the documentary at the same time",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "19:10",
+     "end": null,
+     "duration": 20,
+     "time_words": "maybe 20 minutes",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Jan",
+       "person": "Jan"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes on the couch with Jan. after that I did the dishes, showered and was in bed by 11:30",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "washing dishes",
+     "refer_as": "the dishes",
+     "type": "household",
+     "importance": "major",
+     "description": "washing dishes",
+     "start": "00:00",
+     "end": "00:00",
+     "duration": null,
+     "time_words": "did the dishes",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "washing dishes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "taking a shower",
+     "start": "00:00",
+     "end": "00:00",
+     "duration": null,
+     "time_words": "showered",
+     "approximate": true,
+     "where": [
+      "bathroom"
+     ],
+     "what": [
+      "showering"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "19:10",
+     "end": null,
+     "duration": 90,
+     "time_words": "90 minutes",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jan",
+       "person": "Jan"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "15 minutes, then a 10 minute shower, and between that and bed I read a bit and texted my sister",
+  "reading": {
+   "intent": "story",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "read",
+     "refer_as": "the reading",
+     "type": "study",
+     "importance": "major",
+     "description": "read a bit",
+     "start": "19:45",
+     "end": "19:55",
+     "duration": 10,
+     "time_words": "10 minute",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "book"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "text",
+     "refer_as": "the texting",
+     "type": "communication",
+     "importance": "major",
+     "description": "texted my sister",
+     "start": "19:55",
+     "end": "20:00",
+     "duration": 5,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "phone"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister",
+       "person": "sister"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "go to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "20:00",
+     "end": null,
+     "duration": null,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": "20:40",
+     "end": "20:55",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": "20:40",
+     "end": "20:55",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "about an hour in bed, then I texted with my sister until I fell asleep",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "21:05",
+     "end": null,
+     "duration": 60,
+     "time_words": "about an hour in bed",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "until I was in bed basically, so until 11:30",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": "22:05",
+     "end": "23:30",
+     "duration": 85,
+     "time_words": "until I was in bed basically, so until 11:30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "oh I went to the supermarket around the corner to get the veggies, back by 6:25",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Leon",
+   "new_activities": [
+    {
+     "label": "shopping",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "went to the supermarket around the corner to get the veggies",
+     "start": "17:25",
+     "end": "17:55",
+     "duration": 30,
+     "time_words": "around 6:25",
+     "approximate": false,
+     "where": [
+      "supermarket"
+     ],
+     "what": [
+      "veggies"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no, alone",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event19",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "no, alone",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "the running wasn't 25 minutes, I just ran for like 5 minutes to the bus stop",
+  "reading": {
+   "intent": "answer",
+   "name": "Leon",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

@@ -1,0 +1,621 @@
+[
+ {
+  "text": "hey, I'm Tomás, I'm a cook. split shift today so kind of a weird day",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Tomás",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "around 9, slow morning. went for a run along the river, about 5k, took me half an hour, then showered and had eggs",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "run",
+     "refer_as": "the run",
+     "type": "sport",
+     "importance": "minor",
+     "description": "went for a run along the river, about 5k",
+     "start": "09:00",
+     "end": "09:30",
+     "duration": 30,
+     "time_words": "around 9, took me half an hour",
+     "approximate": true,
+     "where": [
+      "river"
+     ],
+     "what": [
+      "5k"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "after the run",
+     "start": "09:30",
+     "end": "09:45",
+     "duration": 15,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eat",
+     "refer_as": "the eggs",
+     "type": "meal",
+     "importance": "major",
+     "description": "eggs",
+     "start": "09:45",
+     "end": "10:00",
+     "duration": 15,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "eggs"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking_up",
+     "correction": false,
+     "start": "09:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 9",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "started like 9.30, after a coffee",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomás",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "09:30",
+     "end": null,
+     "duration": 30,
+     "time_words": "started like 9.30, after a coffee",
+     "approximate": false,
+     "where": [
+      "river"
+     ],
+     "what": [
+      "5k"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope, solo. I like running alone, clears my head before work",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomás",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "09:30",
+     "end": "10:00",
+     "duration": 30,
+     "time_words": "started like 9.30, after a coffee",
+     "approximate": false,
+     "where": [
+      "river"
+     ],
+     "what": [
+      "5k"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "breakfast was quick, 15 min maybe. then I biked to the restaurant, first shift was 11 to 3, lunch service, super busy, like 80 covers",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "breakfast",
+     "refer_as": "the breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "quick, 15 min",
+     "start": null,
+     "end": null,
+     "duration": 15,
+     "time_words": "was quick, 15 min maybe",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "breakfast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shift",
+     "refer_as": "the first shift",
+     "type": "work",
+     "importance": "major",
+     "description": "11 to 3, lunch service, super busy, like 80 covers",
+     "start": "11:00",
+     "end": "15:00",
+     "duration": 240,
+     "time_words": "first shift was 11 to 3",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "shift"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "09:15",
+     "end": null,
+     "duration": 15,
+     "time_words": "15 min",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after the shower, so like 10.15. the ride is 20 minutes",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomás",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:15",
+     "end": null,
+     "duration": 15,
+     "time_words": "right after the shower, so like 10.15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yeah the whole kitchen team, my sous chef Priya and two others. between shifts I went home and napped for an hour, then back at 5.30 for dinner service until 11",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "napping",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a nap",
+     "start": "16:30",
+     "end": "17:30",
+     "duration": 60,
+     "time_words": "between shifts",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sous chef Priya",
+       "person": "Priya"
+      },
+      {
+       "mention": "two others",
+       "person": "null"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dinner service",
+     "refer_as": "dinner service",
+     "type": "work",
+     "importance": "major",
+     "description": "worked at dinner service",
+     "start": "17:30",
+     "end": "23:00",
+     "duration": 150,
+     "time_words": "until 11",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole kitchen team",
+       "person": "null"
+      },
+      {
+       "mention": "my sous chef Priya",
+       "person": "Priya"
+      },
+      {
+       "mention": "two others",
+       "person": "null"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "11:00",
+     "end": "15:00",
+     "duration": 240,
+     "time_words": "11 to 3",
+     "approximate": false,
+     "where": [
+      "restaurant"
+     ],
+     "what": [
+      "lunch service"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "kitchen team",
+       "person": "Priya"
+      },
+      {
+       "mention": "two others",
+       "person": "?"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "same restaurant, same people plus the head chef Marco. after the nap I hung around at home and biked back around 5",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "biking",
+     "refer_as": "biking",
+     "type": "leisure",
+     "importance": "major",
+     "description": "biked around",
+     "start": "17:00",
+     "end": "17:30",
+     "duration": 30,
+     "time_words": "around 5",
+     "approximate": true,
+     "where": [
+      "back around"
+     ],
+     "what": [
+      "biking"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "17:30",
+     "end": "21:00",
+     "duration": 330,
+     "time_words": "from 5:30 to 11",
+     "approximate": false,
+     "where": [
+      "restaurant"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the head chef Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "same 20 min as the morning. and before that I just hung around at home doing nothing really",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "hanging around",
+     "refer_as": "hanging around",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "doing nothing really",
+     "start": "00:00",
+     "end": "00:20",
+     "duration": 20,
+     "time_words": "same 20 min as the morning",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "same 20 min as the morning",
+     "approximate": false,
+     "where": [
+      "restaurant"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kitchen team",
+       "person": "kitchen team"
+      },
+      {
+       "mention": "my sous chef Priya",
+       "person": "Priya"
+      },
+      {
+       "mention": "two others",
+       "person": "?"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nah my flatmate was at work. after service we had staff meal and a beer, then I biked home and was in bed by 1",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "staff meal",
+     "refer_as": "the staff meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a meal after service",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": "after service",
+     "approximate": false,
+     "where": [
+      "flat"
+     ],
+     "what": [
+      "staff meal"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "biking home",
+     "refer_as": "the biking home",
+     "type": "leisure",
+     "importance": "major",
+     "description": "biked home after staff meal",
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "then I biked home",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "biking"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "20:30",
+     "end": "21:00",
+     "duration": 30,
+     "time_words": "was in bed by 1",
+     "approximate": false,
+     "where": [
+      "flat"
+     ],
+     "what": [
+      "going to bed"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "16:20",
+     "end": "17:00",
+     "duration": 40,
+     "time_words": "between shifts I went home and napped for an hour, then back at 5.30 for dinner service until 11",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "to the restaurant, alone. the staff meal was with everyone, until like 12.20",
+  "reading": {
+   "intent": "story",
+   "name": "Tomás",
+   "new_activities": [
+    {
+     "label": "staff meal",
+     "refer_as": "the staff meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "enjoyed with everyone",
+     "start": "12:20",
+     "end": "12:20",
+     "duration": null,
+     "time_words": "until like 12.20",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going to the restaurant",
+     "refer_as": "going to the restaurant",
+     "type": "meal",
+     "importance": "major",
+     "description": "went to the restaurant",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "at the restaurant, yes Marco and the whole team",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomás",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "restaurant"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole team",
+       "person": "Marco"
+      },
+      {
+       "mention": "the whole team",
+       "person": "kitchen team"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ }
+]

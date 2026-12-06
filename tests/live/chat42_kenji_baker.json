@@ -1,0 +1,941 @@
+[
+ {
+  "text": "hey. im a baker so my day starts stupid early, alarm at 3:15",
+  "reading": {
+   "intent": "small_talk",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "kenji btw. splashed water on my face, no breakfast, biked to the bakery, there by 3:45",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "splashing water on face",
+     "refer_as": "splashing water on my face",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "splashed water on my face",
+     "start": "03:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "biking to the bakery",
+     "refer_as": "biking to the bakery",
+     "type": "travel",
+     "importance": "minor",
+     "description": "biked to the bakery",
+     "start": "03:15",
+     "end": "03:45",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right when i got up, 2 min tops",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "03:17",
+     "end": null,
+     "duration": 2,
+     "time_words": "right when i got up, 2 min tops",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "fired up the ovens first thing, then shaped the sourdough with Lotte till about 5:30. croissants after that, those take forever, done at 7",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "firing up ovens",
+     "refer_as": "firing up the ovens",
+     "type": "work",
+     "importance": "major",
+     "description": "fired up the ovens first thing",
+     "start": "03:17",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shaping sourdough",
+     "refer_as": "shaping the sourdough",
+     "type": "work",
+     "importance": "major",
+     "description": "shaped the sourdough with Lotte till about 5:30",
+     "start": "03:17",
+     "end": "05:30",
+     "duration": 1080,
+     "time_words": "till about 5:30",
+     "approximate": true,
+     "where": [
+      "bakery"
+     ],
+     "what": [
+      "sourdough"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "making croissants",
+     "refer_as": "making croissants",
+     "type": "work",
+     "importance": "major",
+     "description": "made croissants, those take forever, done at 7",
+     "start": "05:30",
+     "end": "07:00",
+     "duration": 150,
+     "time_words": "those take forever, done at 7",
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [
+      "croissants"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "like 10 min to switch on but they need ages to heat, i did other stuff meanwhile",
+  "reading": {
+   "intent": "answer",
+   "name": "kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "03:45",
+     "end": null,
+     "duration": 10,
+     "time_words": "like 10 min to switch on",
+     "approximate": true,
+     "where": [
+      "bakery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope, lotte only shows up at 4",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "03:45",
+     "end": null,
+     "duration": 10,
+     "time_words": "10 min to switch on",
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yeah both of us. shop opened at 7 and i was on the counter till 11, then lunch in the back room, quick sandwich",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "shopping",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "major",
+     "description": "shop opened at 7",
+     "start": "07:00",
+     "end": "11:00",
+     "duration": 240,
+     "time_words": "from 7 to 11",
+     "approximate": false,
+     "where": [
+      "the shop"
+     ],
+     "what": [
+      "quick sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "05:30",
+     "end": null,
+     "duration": 90,
+     "time_words": "from 5:30 to 7",
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my boss Hilde was there too for the rush. lunch maybe 15 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "07:00",
+     "end": "11:00",
+     "duration": 240,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "shop"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my boss Hilde",
+       "person": "Hilde"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, everyone else was still out front",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "11:00",
+     "end": null,
+     "duration": 15,
+     "time_words": "quick sandwich",
+     "approximate": true,
+     "where": [
+      "back room"
+     ],
+     "what": [
+      "quick sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "cleaned up the kitchen and did tomorrow's prep until 1, then biked home. crashed on the sofa for a nap from 2 to 4 lol",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "cleaning",
+     "refer_as": "cleaning",
+     "type": "household",
+     "importance": "minor",
+     "description": "cleaned up the kitchen and did tomorrow's prep",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "until 1",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "kitchen"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "biking",
+     "refer_as": "biking home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "biked home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "then biked home",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "napping",
+     "refer_as": "a nap",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "crashed on the sofa for a nap",
+     "start": "14:00",
+     "end": "16:00",
+     "duration": 120,
+     "time_words": "from 2 to 4",
+     "approximate": false,
+     "where": [
+      "sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "cleaning half an hour, prep the rest",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "11:15",
+     "end": null,
+     "duration": 30,
+     "time_words": "cleaning half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "13:00",
+     "end": null,
+     "duration": 120,
+     "time_words": "prep the rest",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "lotte helped with both. the ride home is only 25 min btw, i stopped at the pharmacy on the way",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "helping",
+     "refer_as": "the helping",
+     "type": "special",
+     "importance": "major",
+     "description": "Lotte helped with both tasks",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "riding home",
+     "refer_as": "the ride home",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "Ride home from the pharmacy",
+     "start": null,
+     "end": null,
+     "duration": 25,
+     "time_words": "25 min",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "11:15",
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "11:45",
+     "end": null,
+     "duration": 75,
+     "time_words": "the rest",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "10 min, then home and straight to the sofa",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "13:25",
+     "end": null,
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [
+      "pharmacy"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no just me",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "my cat Mochi on my chest lol. after the nap i made pasta for dinner around 6, ate it while watching football with my roommate Jonas",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "napping",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "napped",
+     "start": "14:00",
+     "end": "16:00",
+     "duration": 120,
+     "time_words": "120 min",
+     "approximate": false,
+     "where": [
+      "sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my cat Mochi on my chest",
+       "person": "Mochi"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cooking pasta",
+     "refer_as": "cooking pasta",
+     "type": "meal",
+     "importance": "major",
+     "description": "made pasta for dinner",
+     "start": "18:00",
+     "end": "18:15",
+     "duration": 15,
+     "time_words": "around 6",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "watching football with my roommate Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "making pasta",
+     "refer_as": "making pasta",
+     "type": "meal",
+     "importance": "major",
+     "description": "making pasta for dinner",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": "around 6",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating pasta while watching football",
+     "start": "19:00",
+     "end": "20:00",
+     "duration": 60,
+     "time_words": "around 6",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching football",
+     "refer_as": "watching football",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watching football with my roommate Jonas",
+     "start": "18:00",
+     "end": "20:00",
+     "duration": 120,
+     "time_words": "around 6",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "football"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "14:00",
+     "end": "16:00",
+     "duration": 120,
+     "time_words": "120 min",
+     "approximate": false,
+     "where": [
+      "sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my cat Mochi on my chest",
+       "person": "Mochi"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "20 min. the match went till 8:15, then i went to bed at like 8:30, early night obviously",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "watching the match",
+     "refer_as": "the match",
+     "type": "sport",
+     "importance": "major",
+     "description": "watched the match",
+     "start": "20:15",
+     "end": "20:15",
+     "duration": null,
+     "time_words": "went till 8:15",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "20:30",
+     "end": "20:30",
+     "duration": null,
+     "time_words": "went to bed at like 8:30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "making pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my cat Mochi",
+       "person": "Mochi"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "in our kitchen, alone, jonas got home right when it was ready",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "we ate during the first half so maybe 30 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "18:20",
+     "end": null,
+     "duration": 30,
+     "time_words": "we ate during the first half so maybe 30 min",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "honestly just scrolled my phone in bed for a bit, then got up around 5:30 and called my mom",
+  "reading": {
+   "intent": "story",
+   "name": "Kenji",
+   "new_activities": [
+    {
+     "label": "scrolling phone",
+     "refer_as": "scrolling my phone",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "scrolled my phone in bed for a bit",
+     "start": "14:00",
+     "end": "14:30",
+     "duration": 30,
+     "time_words": "a bit",
+     "approximate": false,
+     "where": [
+      "sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "calling mom",
+     "refer_as": "calling my mom",
+     "type": "communication",
+     "importance": "minor",
+     "description": "called my mom",
+     "start": "14:30",
+     "end": "14:40",
+     "duration": 10,
+     "time_words": "around 5:30",
+     "approximate": false,
+     "where": [
+      "sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mom",
+       "person": "my mom"
+      }
+     ],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "like 20 min, she wanted to hear everything about the new oven",
+  "reading": {
+   "intent": "answer",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event19",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "like 20 min",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mom",
+       "person": "my mom"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope thats it, night!",
+  "reading": {
+   "intent": "finish",
+   "name": "Kenji",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

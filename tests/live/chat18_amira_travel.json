@@ -1,0 +1,615 @@
+[
+ {
+  "text": "Amira",
+  "reading": {
+   "intent": "answer",
+   "name": "Amira",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "travel day! woke at 4:50 in my hotel in Lisbon, taxi to the airport at 5:30, it was 25 minutes, the flight to Amsterdam left at 7:40 and landed at 11:55 local time, then I took the train to Utrecht",
+  "reading": {
+   "intent": "story",
+   "name": "Amira",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke at 4:50 in my hotel in Lisbon",
+     "start": "04:50",
+     "end": null,
+     "duration": null,
+     "time_words": "woke at 4:50 in my hotel in Lisbon",
+     "approximate": false,
+     "where": [
+      "hotel in Lisbon"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "travel",
+     "refer_as": "the taxi to the airport",
+     "type": "travel",
+     "importance": "major",
+     "description": "took a taxi to the airport at 5:30",
+     "start": "05:30",
+     "end": null,
+     "duration": 25,
+     "time_words": "25 minutes",
+     "approximate": false,
+     "where": [
+      "taxi to the airport"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "travel",
+     "refer_as": "the flight to Amsterdam",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the flight to Amsterdam at 7:40",
+     "start": "07:40",
+     "end": "11:55",
+     "duration": 235,
+     "time_words": "left at 7:40 and landed at 11:55 local time",
+     "approximate": false,
+     "where": [
+      "flight to Amsterdam"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "travel",
+     "refer_as": "the train to Utrecht",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the train to Utrecht",
+     "start": "11:55",
+     "end": null,
+     "duration": null,
+     "time_words": "took the train to Utrecht",
+     "approximate": false,
+     "where": [
+      "train to Utrecht"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "packed my suitcase and checked out, no breakfast. at the airport I went through security, which took ages, like 50 minutes, and grabbed a pastel de nata at the gate",
+  "reading": {
+   "intent": "story",
+   "name": "Amira",
+   "new_activities": [
+    {
+     "label": "packing",
+     "refer_as": "packing",
+     "type": "household",
+     "importance": "minor",
+     "description": "packed my suitcase",
+     "start": "04:50",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hotel in Lisbon"
+     ],
+     "what": [
+      "suitcase"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "checking out",
+     "refer_as": "checking out",
+     "type": "travel",
+     "importance": "minor",
+     "description": "checked out",
+     "start": "04:50",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hotel in Lisbon"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going through security",
+     "refer_as": "going through security",
+     "type": "travel",
+     "importance": "major",
+     "description": "went through security",
+     "start": null,
+     "end": null,
+     "duration": 50,
+     "time_words": "which took ages",
+     "approximate": false,
+     "where": [
+      "the airport"
+     ],
+     "what": [
+      "security"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "security",
+     "refer_as": "security",
+     "type": "special",
+     "importance": "minor",
+     "description": "went through security, which took ages, like 50 minutes",
+     "start": "05:30",
+     "end": null,
+     "duration": 50,
+     "time_words": "50 minutes",
+     "approximate": false,
+     "where": [
+      "airport"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "buying pastel de nata",
+     "refer_as": "buying pastel de nata",
+     "type": "meal",
+     "importance": "minor",
+     "description": "grabbed a pastel de nata at the gate",
+     "start": "05:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "airport"
+     ],
+     "what": [
+      "pastel de nata"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "from 5 to 5:20, and checking out took just 5 minutes after that. the pastel de nata was right after security, 10 minutes",
+  "reading": {
+   "intent": "answer",
+   "name": "Amira",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "04:55",
+     "end": "05:20",
+     "duration": 25,
+     "time_words": "from 5 to 5:20",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in my hotel room, alone. the train took 35 minutes, I dropped my bag at my sister Noor's flat and we had lunch at a cafe nearby from 1 to 2, then I had a client meeting at the office from 2:30 till 5",
+  "reading": {
+   "intent": "story",
+   "name": "Amira",
+   "new_activities": [
+    {
+     "label": "train ride",
+     "refer_as": "the train ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took 35 minutes",
+     "start": "09:55",
+     "end": "10:30",
+     "duration": 35,
+     "time_words": "a train ride from 9:55 to 10:30",
+     "approximate": false,
+     "where": [
+      "my hotel room"
+     ],
+     "what": [
+      "train ride"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drop off bag",
+     "refer_as": "dropping my bag",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "at my sister Noor's flat",
+     "start": "10:30",
+     "end": "10:45",
+     "duration": 15,
+     "time_words": "dropped my bag at my sister Noor's flat from 10:30 to 10:45",
+     "approximate": false,
+     "where": [
+      "my sister Noor's flat"
+     ],
+     "what": [
+      "dropping my bag"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Noor",
+       "person": "Noor"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "at a cafe nearby",
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "lunch at a cafe nearby from 1 to 2",
+     "approximate": false,
+     "where": [
+      "a cafe nearby"
+     ],
+     "what": [
+      "lunch"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Noor",
+       "person": "Noor"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "client meeting",
+     "refer_as": "client meeting",
+     "type": "work",
+     "importance": "major",
+     "description": "at the office",
+     "start": "14:30",
+     "end": "17:00",
+     "duration": 150,
+     "time_words": "a client meeting at the office from 2:30 till 5",
+     "approximate": false,
+     "where": [
+      "the office"
+     ],
+     "what": [
+      "client meeting"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "sorry, the meeting ended at 5:45, it ran over. then I walked back to Noor's, 20 minutes, we cooked tagine together and ate around 8, and I fell asleep on her couch at like 10:30, totally exhausted",
+  "reading": {
+   "intent": "story",
+   "name": "Amira",
+   "new_activities": [
+    {
+     "label": "meeting",
+     "refer_as": "the meeting",
+     "type": "work",
+     "importance": "major",
+     "description": "ended at 5:45, ran over",
+     "start": "17:45",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "walking",
+     "refer_as": "walking back to Noor's",
+     "type": "leisure",
+     "importance": "major",
+     "description": "20 minutes",
+     "start": "18:05",
+     "end": "18:25",
+     "duration": 20,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back to Noor's"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Noor",
+       "person": "Noor"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking tagine together",
+     "type": "leisure",
+     "importance": "major",
+     "description": "cooked tagine together",
+     "start": "18:25",
+     "end": "20:00",
+     "duration": 95,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "Noor's"
+     ],
+     "what": [
+      "tagine"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Noor",
+       "person": "Noor"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "ate",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate around 8",
+     "start": "20:00",
+     "end": "20:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": true,
+     "where": [
+      "Noor's"
+     ],
+     "what": [
+      "tagine"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Noor",
+       "person": "Noor"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "14:30",
+     "end": "19:45",
+     "duration": 215,
+     "time_words": "ran over, ended at 5:45",
+     "approximate": false,
+     "where": [
+      "the office"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at the gate, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Amira",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "05:55",
+     "end": null,
+     "duration": 10,
+     "time_words": "at the gate, alone",
+     "approximate": false,
+     "where": [
+      "gate"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "dinner was with Noor and her husband Sam at their place",
+  "reading": {
+   "intent": "answer",
+   "name": "Amira",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "14:30",
+     "end": "16:05",
+     "duration": 195,
+     "time_words": "from 2:30 till 5",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Noor",
+       "person": "Noor"
+      },
+      {
+       "mention": "Sam",
+       "person": "Sam"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just waited at the gate and called my mom until boarding",
+  "reading": {
+   "intent": "story",
+   "name": "Amira",
+   "new_activities": [
+    {
+     "label": "waiting",
+     "refer_as": "the waiting",
+     "type": "special",
+     "importance": "major",
+     "description": "waited at the gate",
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": "until boarding",
+     "approximate": false,
+     "where": [
+      "the gate"
+     ],
+     "what": [
+      "called my mom"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mom",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "the meeting was with two clients from Rotterdam and my colleague Bas",
+  "reading": {
+   "intent": "answer",
+   "name": "Amira",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": true,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "two clients",
+       "person": "Bas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "that's everything, thank you",
+  "reading": {
+   "intent": "finish",
+   "name": "Amira",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": true,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "the meeting was with two clients from Rotterdam and my colleague Bas",
+     "approximate": false,
+     "where": [
+      "the office"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "two clients",
+       "person": "two clients"
+      },
+      {
+       "mention": "Bas",
+       "person": "Bas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ }
+]

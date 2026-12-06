@@ -62,8 +62,11 @@ class ApplicationContainer(LLMContainer):
         return super().event_bus
 
 
-def main():
-    K8LocalConfigurationContainer.load_configuration()
+def main(additional_config_files=None):
+    if additional_config_files is None:
+        K8LocalConfigurationContainer.load_configuration()
+    else:
+        K8LocalConfigurationContainer.load_configuration(additional_config_files=list(additional_config_files))
     application = ApplicationContainer()
 
     # `docker compose down` and `docker stop` send SIGTERM, whose DEFAULT

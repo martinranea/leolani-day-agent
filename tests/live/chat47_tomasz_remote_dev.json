@@ -1,0 +1,1083 @@
+[
+ {
+  "text": "Hello. Tomasz here.",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomasz",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "6:45. I made porridge and checked Slack in the kitchen until 7:30, then the daily standup from 7:30 to 7:45 on Zoom with the team in Krakow.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up",
+     "start": "06:45",
+     "end": null,
+     "duration": null,
+     "time_words": "6:45",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making porridge",
+     "refer_as": "making porridge",
+     "type": "meal",
+     "importance": "major",
+     "description": "made porridge in the kitchen",
+     "start": "06:45",
+     "end": "07:30",
+     "duration": 45,
+     "time_words": "until 7:30",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "checking Slack",
+     "refer_as": "checking Slack",
+     "type": "communication",
+     "importance": "minor",
+     "description": "checked Slack in the kitchen",
+     "start": "06:45",
+     "end": "07:30",
+     "duration": 45,
+     "time_words": "until 7:30",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "Slack"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "daily standup",
+     "refer_as": "daily standup",
+     "type": "work",
+     "importance": "major",
+     "description": "had daily standup on Zoom with the team in Krakow",
+     "start": "07:30",
+     "end": "07:45",
+     "duration": 15,
+     "time_words": "from 7:30 to 7:45",
+     "approximate": false,
+     "where": [
+      "Zoom"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the team in Krakow",
+       "person": "the team in Krakow"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Straight after waking up. Cooking and eating together about 20 minutes, the rest of the time was Slack.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "cooking and eating",
+     "refer_as": "the meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "Cooking and eating together",
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "about 20 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "cooking",
+      "eating"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "together",
+       "person": "the other person"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "using Slack",
+     "refer_as": "the Slack",
+     "type": "communication",
+     "importance": "major",
+     "description": "Using Slack",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "the rest of the time",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "using Slack"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:45",
+     "end": null,
+     "duration": 20,
+     "time_words": "straight after waking up, cooking and eating together about 20 minutes",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Kitchen. My wife Agnieszka was still sleeping, so alone.",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomasz",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:45",
+     "end": "07:05",
+     "duration": 20,
+     "time_words": "about 20 minutes",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Deep work on a database migration from 8:00 to 12:15, in my home office. Then gym at 12:30, one hour, it is 5 minutes walk.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "deep work",
+     "refer_as": "deep work",
+     "type": "work",
+     "importance": "major",
+     "description": "deep work on a database migration",
+     "start": "08:00",
+     "end": "12:15",
+     "duration": 215,
+     "time_words": "from 8:00 to 12:15",
+     "approximate": false,
+     "where": [
+      "home office"
+     ],
+     "what": [
+      "database migration"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "gym",
+     "refer_as": "the gym",
+     "type": "sport",
+     "importance": "major",
+     "description": "one hour of gym",
+     "start": "12:30",
+     "end": "13:30",
+     "duration": 60,
+     "time_words": "at 12:30, one hour",
+     "approximate": false,
+     "where": [
+      "5 minutes walk from my home office"
+     ],
+     "what": [
+      "gym"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:45",
+     "end": "07:05",
+     "duration": 20,
+     "time_words": "cooking and eating together about 20 minutes",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone, also during the deep work. At the gym I trained with my friend Pawel.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "deep work",
+     "refer_as": "the deep work",
+     "type": "work",
+     "importance": "major",
+     "description": "engaged in focused work",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the gym"
+     ],
+     "what": [
+      "trained"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my friend Pawel",
+       "person": "Pawel"
+      }
+     ],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "myself",
+       "person": "Tomasz"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home office"
+     ],
+     "what": [
+      "deep work on a database migration"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "myself",
+       "person": "Tomasz"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "gym"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my friend Pawel",
+       "person": "Pawel"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Walked back home, showered, and ate a salad at my desk while reading Hacker News, until 14:15. From 14:30 to 16:00 I had calls with clients in the US.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "walking back home",
+     "refer_as": "the walk back home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "walked back home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating a salad",
+     "refer_as": "eating a salad",
+     "type": "meal",
+     "importance": "minor",
+     "description": "ate a salad at my desk while reading Hacker News",
+     "start": "14:15",
+     "end": null,
+     "duration": null,
+     "time_words": "until 14:15",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "salad",
+      "Hacker News"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "having calls with clients",
+     "refer_as": "calls with clients",
+     "type": "work",
+     "importance": "major",
+     "description": "had calls with clients in the US",
+     "start": "14:30",
+     "end": "16:00",
+     "duration": 90,
+     "time_words": "from 14:30 to 16:00",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "clients in the US",
+       "person": "clients in the US"
+      }
+     ],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "The walk is 5 minutes, so I was home at 13:35. Shower 10 minutes, then the salad.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a shower",
+     "start": "13:25",
+     "end": "13:35",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making salad",
+     "refer_as": "the salad",
+     "type": "meal",
+     "importance": "major",
+     "description": "made a salad",
+     "start": "13:35",
+     "end": "13:40",
+     "duration": 5,
+     "time_words": "5 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "salad"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "13:35",
+     "end": null,
+     "duration": 10,
+     "time_words": "The walk is 5 minutes, so I was home at 13:35. Shower 10 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "showered"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone. After the calls I picked up my son Kuba from school at 16:30, we cycled home together, 15 minutes.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "picking up son",
+     "refer_as": "picking up Kuba",
+     "type": "family",
+     "importance": "major",
+     "description": "picked up my son Kuba from school",
+     "start": "16:30",
+     "end": "16:45",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "son Kuba"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my son Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cycling",
+     "refer_as": "cycling home",
+     "type": "leisure",
+     "importance": "major",
+     "description": "cycled home together",
+     "start": "16:45",
+     "end": "16:59",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "13:35",
+     "end": "13:45",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "showered"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "About 10 minutes, I biked there first, that also took 15 minutes. So I left home at 16:15.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "biking",
+     "refer_as": "biking there",
+     "type": "sport",
+     "importance": "major",
+     "description": "biked to a location",
+     "start": "16:00",
+     "end": "16:15",
+     "duration": 15,
+     "time_words": "About 15 minutes",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "biked"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "16:25",
+     "end": null,
+     "duration": 10,
+     "time_words": "About 10 minutes",
+     "approximate": true,
+     "where": [
+      "the school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my son Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Agnieszka cooked pierogi, we ate the three of us at 18:00. Before that I helped Kuba with his homework for half an hour. After dinner I did the dishes and then we watched a film until 22:00, and I slept at 22:30.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "cooking",
+     "refer_as": "cooking pierogi",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked pierogi",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "Before that",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "pierogi"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we",
+       "person": "Agnieszka, Kuba, and the speaker"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "helping with homework",
+     "refer_as": "helping Kuba with homework",
+     "type": "study",
+     "importance": "minor",
+     "description": "helped Kuba with his homework for half an hour",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "before dinner",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked pierogi with Agnieszka and Kuba at 18:00",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "before dinner",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pierogi"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      },
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "doing the dishes",
+     "refer_as": "doing the dishes",
+     "type": "household",
+     "importance": "minor",
+     "description": "did the dishes after dinner",
+     "start": "22:00",
+     "end": "22:10",
+     "duration": 10,
+     "time_words": "after dinner",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching a film",
+     "refer_as": "watching a film",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched a film with Kuba until 22:00",
+     "start": "18:30",
+     "end": "22:00",
+     "duration": 150,
+     "time_words": "after dinner",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to sleep at 22:30",
+     "start": "22:30",
+     "end": "22:30",
+     "duration": null,
+     "time_words": "at 22:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "40 minutes, with Kuba too of course, the three of us. Dishes 20 minutes. Between 16:55 and 17:30 Kuba had a snack and I answered emails.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "answering emails",
+     "refer_as": "answering emails",
+     "type": "work",
+     "importance": "major",
+     "description": "Answered emails",
+     "start": "16:55",
+     "end": "17:30",
+     "duration": 35,
+     "time_words": "between 16:55 and 17:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "dishes",
+     "refer_as": "dishes",
+     "type": "household",
+     "importance": "major",
+     "description": "Did dishes",
+     "start": "17:30",
+     "end": "17:50",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "spending time with Kuba",
+     "refer_as": "spending time with Kuba",
+     "type": "leisure",
+     "importance": "major",
+     "description": "Spent time with Kuba",
+     "start": "16:55",
+     "end": "17:30",
+     "duration": 35,
+     "time_words": "between 16:55 and 17:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "16:55",
+     "end": "17:35",
+     "duration": 40,
+     "time_words": "between 16:55 and 17:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "Kuba had a snack",
+      "answered emails"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      },
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone. The film was with Kuba and Agnieszka, in the living room, from 19:30. Before that we played a board game.",
+  "reading": {
+   "intent": "story",
+   "name": "Tomasz",
+   "new_activities": [
+    {
+     "label": "playing a board game",
+     "refer_as": "the board game",
+     "type": "leisure",
+     "importance": "major",
+     "description": "played a board game",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      },
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching a film",
+     "refer_as": "the film",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a film in the living room",
+     "start": "19:30",
+     "end": "20:00",
+     "duration": 30,
+     "time_words": "from 19:30",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      },
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event19",
+     "correction": false,
+     "start": "16:55",
+     "end": "17:30",
+     "duration": 35,
+     "time_words": "between 16:55 and 17:30",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "answered emails"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "From 19:00 to 19:30, at the kitchen table.",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomasz",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event20",
+     "correction": false,
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "from 19:00 to 19:30",
+     "approximate": false,
+     "where": [
+      "kitchen table"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      },
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Kitchen, Agnieszka dried, I washed.",
+  "reading": {
+   "intent": "answer",
+   "name": "Tomasz",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "16:40",
+     "end": "17:00",
+     "duration": 20,
+     "time_words": "between 16:55 and 17:30",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Agnieszka",
+       "person": "Agnieszka"
+      },
+      {
+       "mention": "Kuba",
+       "person": "Kuba"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "That is correct. Goodbye.",
+  "reading": {
+   "intent": "decline",
+   "name": "Tomasz",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

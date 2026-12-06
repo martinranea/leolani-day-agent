@@ -1,0 +1,1068 @@
+[
+ {
+  "text": "Hi I'm Tom",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Tom",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "the baby woke us at 5:40, I fed her a bottle for 20 minutes, then made breakfast for the twins at 6:30 while my partner Eva showered, and at 7:30 I dropped the twins at school by bike",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "baby woke",
+     "refer_as": "the baby waking us",
+     "type": "special",
+     "importance": "major",
+     "description": "the baby woke us at 5:40",
+     "start": "05:40",
+     "end": "05:40",
+     "duration": null,
+     "time_words": "at 5:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "the baby woke us at 5:40",
+     "start": "05:40",
+     "end": null,
+     "duration": null,
+     "time_words": "the baby woke us at 5:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "feeding",
+     "refer_as": "feeding",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "fed the baby a bottle for 20 minutes",
+     "start": "05:40",
+     "end": "06:00",
+     "duration": 20,
+     "time_words": "fed her a bottle for 20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "bottle"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the baby",
+       "person": "the baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "fed",
+     "refer_as": "feeding the baby",
+     "type": "special",
+     "importance": "major",
+     "description": "fed her a bottle for 20 minutes",
+     "start": "05:40",
+     "end": "06:00",
+     "duration": 20,
+     "time_words": "for 20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "bottle"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "made breakfast",
+     "refer_as": "making breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "made breakfast for the twins",
+     "start": "06:30",
+     "end": "06:30",
+     "duration": null,
+     "time_words": "at 6:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "making breakfast",
+     "refer_as": "making breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "made breakfast for the twins",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "made breakfast for the twins at 6:30",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "breakfast"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the twins",
+       "person": "the twins"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "showered",
+     "refer_as": "showering",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "showered",
+     "start": "06:30",
+     "end": "06:45",
+     "duration": 15,
+     "time_words": "while my partner Eva showered",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my partner Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dropping off",
+     "refer_as": "dropping off",
+     "type": "travel",
+     "importance": "minor",
+     "description": "dropped the twins at school by bike",
+     "start": "07:30",
+     "end": null,
+     "duration": null,
+     "time_words": "dropped the twins at school by bike at 7:30",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [
+      "bike"
+     ],
+     "with_whom": [
+      {
+       "mention": "the twins",
+       "person": "the twins"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dropped off",
+     "refer_as": "dropping off the twins",
+     "type": "travel",
+     "importance": "major",
+     "description": "dropped the twins at school by bike",
+     "start": "07:30",
+     "end": "07:30",
+     "duration": null,
+     "time_words": "at 7:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "05:40",
+     "end": null,
+     "duration": null,
+     "time_words": "the baby woke us at 5:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "about half an hour, pancakes. after the school run I worked from home from 8 to 12, with a 15 minute call with my boss Hanneke at 10, and the baby napped in between so that was lucky",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "pancakes",
+     "refer_as": "the pancakes",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked pancakes",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "about half an hour",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "worked from home",
+     "refer_as": "the work from home",
+     "type": "work",
+     "importance": "major",
+     "description": "worked from home from 8 to 12",
+     "start": "08:00",
+     "end": "12:00",
+     "duration": 240,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my boss Hanneke",
+       "person": "Hanneke"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "15 minute call",
+     "refer_as": "the 15 minute call",
+     "type": "communication",
+     "importance": "major",
+     "description": "15 minute call with my boss Hanneke at 10",
+     "start": "10:00",
+     "end": "10:15",
+     "duration": 15,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my boss Hanneke",
+       "person": "Hanneke"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "about half an hour",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at the dining table, the baby was in her crib. lunch was leftovers with Eva at 12:15, then I took the baby for a walk in the stroller to the park for an hour, and picked up the twins at 3, oh no wait, at 3:15",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "leftovers with Eva",
+     "start": "12:15",
+     "end": "12:15",
+     "duration": null,
+     "time_words": "at 12:15",
+     "approximate": false,
+     "where": [
+      "dining table"
+     ],
+     "what": [
+      "leftovers"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "walk",
+     "refer_as": "the walk",
+     "type": "leisure",
+     "importance": "major",
+     "description": "in the stroller to the park",
+     "start": "13:15",
+     "end": "14:15",
+     "duration": 60,
+     "time_words": "for an hour",
+     "approximate": false,
+     "where": [
+      "park"
+     ],
+     "what": [
+      "walk"
+     ],
+     "with_what": [
+      "stroller"
+     ],
+     "with_whom": [
+      {
+       "mention": "the baby",
+       "person": "the baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "pick up",
+     "refer_as": "picking up the twins",
+     "type": "special",
+     "importance": "major",
+     "description": "the twins",
+     "start": "15:15",
+     "end": "15:15",
+     "duration": null,
+     "time_words": "at 3:15",
+     "approximate": false,
+     "where": [
+      "[not specified]"
+     ],
+     "what": [
+      "pick up"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "08:00",
+     "end": "12:00",
+     "duration": 240,
+     "time_words": "from 8 to 12",
+     "approximate": false,
+     "where": [
+      "dining table"
+     ],
+     "what": [
+      "leftovers"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no one, Eva was at her office until lunch. lunch took 30 minutes and the walk started right after",
+  "reading": {
+   "intent": "answer",
+   "name": "Tom",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "08:00",
+     "end": "12:00",
+     "duration": 240,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "dining table"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "between the walk and the pickup I folded laundry and answered some emails. after pickup the twins had swimming lessons from 4 to 5 and I watched from the stands, then Eva cooked dinner and we all ate at 6. also the school drop-off was actually at 7:45, not 7:30",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "fold laundry",
+     "refer_as": "folding laundry",
+     "type": "household",
+     "importance": "major",
+     "description": "between the walk and the pickup I folded laundry and answered some emails",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "between the walk and the pickup",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "laundry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "answer emails",
+     "refer_as": "answering emails",
+     "type": "communication",
+     "importance": "major",
+     "description": "between the walk and the pickup I folded laundry and answered some emails",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "between the walk and the pickup",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "emails"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "pickup",
+     "refer_as": "the pickup",
+     "type": "leisure",
+     "importance": "major",
+     "description": "between the walk and the pickup I folded laundry and answered some emails",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "between the walk and the pickup",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "watch swimming lessons",
+     "refer_as": "watching swimming lessons",
+     "type": "leisure",
+     "importance": "major",
+     "description": "after pickup the twins had swimming lessons from 4 to 5 and I watched from the stands",
+     "start": "16:00",
+     "end": "17:00",
+     "duration": 60,
+     "time_words": "from 4 to 5",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "swimming lessons"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cook dinner",
+     "refer_as": "cooking dinner",
+     "type": "household",
+     "importance": "major",
+     "description": "Eva cooked dinner and we all ate at 6",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "Eva cooked dinner",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eat dinner",
+     "refer_as": "eating dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "Eva cooked dinner and we all ate at 6",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "we all ate at 6",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      },
+      {
+       "mention": "we",
+       "person": "the twins and the person speaking"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "drop-off",
+     "refer_as": "the drop-off",
+     "type": "leisure",
+     "importance": "major",
+     "description": "the school drop-off was actually at 7:45, not 7:30",
+     "start": "19:45",
+     "end": null,
+     "duration": null,
+     "time_words": "the school drop-off was actually at 7:45, not 7:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the twins",
+       "person": "the twins"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": true,
+     "start": "15:15",
+     "end": "15:45",
+     "duration": 30,
+     "time_words": "between the walk and the pickup",
+     "approximate": false,
+     "where": [
+      "dining table"
+     ],
+     "what": [
+      "folded laundry",
+      "answered some emails"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "maybe 40 minutes, then emails until I left for the pickup at 3. and between swimming and dinner we biked home and I gave the twins a bath",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "bathing",
+     "refer_as": "the bath",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "gave the twins a bath",
+     "start": "15:00",
+     "end": "15:40",
+     "duration": 40,
+     "time_words": "maybe 40 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "twins"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "dinner",
+     "start": "17:00",
+     "end": "18:00",
+     "duration": 60,
+     "time_words": "between swimming and dinner",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "emailing",
+     "refer_as": "emails",
+     "type": "communication",
+     "importance": "major",
+     "description": "emails until I left for the pickup at 3",
+     "start": "15:00",
+     "end": "15:00",
+     "duration": null,
+     "time_words": "until I left for the pickup at 3",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "swimming",
+     "refer_as": "the swim",
+     "type": "sport",
+     "importance": "major",
+     "description": "swimming",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "between swimming and dinner",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "13:45",
+     "end": null,
+     "duration": 40,
+     "time_words": "maybe 40 minutes",
+     "approximate": true,
+     "where": [
+      "dining table"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the living room, yes she was on her play mat next to me. the bath was about 30 minutes. after dinner I put the twins to bed at 7:30 and read them a story, and Eva and I watched a series until 10, then we went to bed",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "put to bed",
+     "refer_as": "put the twins to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "put the twins to bed",
+     "start": "19:30",
+     "end": "19:30",
+     "duration": null,
+     "time_words": "at 7:30",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "twins"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "read a story",
+     "refer_as": "read them a story",
+     "type": "leisure",
+     "importance": "major",
+     "description": "read a story",
+     "start": "19:30",
+     "end": "20:00",
+     "duration": 30,
+     "time_words": "until 10",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "twins"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watch a series",
+     "refer_as": "watch a series",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watch a series",
+     "start": "20:00",
+     "end": "22:00",
+     "duration": 120,
+     "time_words": "until 10",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "series"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "go to bed",
+     "refer_as": "went to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "22:00",
+     "end": "22:00",
+     "duration": null,
+     "time_words": "then we went to bed",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Eva",
+       "person": "Eva"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "13:45",
+     "end": null,
+     "duration": 40,
+     "time_words": "maybe 40 minutes",
+     "approximate": true,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the baby",
+       "person": "the baby"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at the dining table again, alone. the ride home was 15 minutes and the story about 20 minutes, the series started right after the story",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "dining",
+     "refer_as": "the dining",
+     "type": "meal",
+     "importance": "major",
+     "description": "at the dining table",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "again",
+     "approximate": false,
+     "where": [
+      "the dining table"
+     ],
+     "what": [
+      "dining"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching series",
+     "refer_as": "the series",
+     "type": "leisure",
+     "importance": "major",
+     "description": "started right after the story",
+     "start": "16:20",
+     "end": null,
+     "duration": null,
+     "time_words": "the series started right after the story",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "watching series"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "14:25",
+     "end": null,
+     "duration": 35,
+     "time_words": "alone, at the dining table",
+     "approximate": false,
+     "where": [
+      "dining table"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "about 20 minutes with the bike and the cargo bike seat. getting them into pajamas took 10 minutes before the story",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "getting into pajamas",
+     "refer_as": "getting into pajamas",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "assisting with putting on pajamas",
+     "start": "18:20",
+     "end": "18:30",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [
+      "bedroom"
+     ],
+     "what": [
+      "pajamas"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "telling a story",
+     "refer_as": "the story",
+     "type": "leisure",
+     "importance": "major",
+     "description": "reading or telling a story",
+     "start": "18:30",
+     "end": "19:00",
+     "duration": 30,
+     "time_words": "before the story",
+     "approximate": false,
+     "where": [
+      "bedroom"
+     ],
+     "what": [
+      "story"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "about 20 minutes with the bike and the cargo bike seat. getting them into pajamas took 10 minutes before the story",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the twins",
+       "person": "the twins"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at the pool, Joost, the dad of their friend, sat with me. and the pajamas started right at 7:30",
+  "reading": {
+   "intent": "story",
+   "name": "Tom",
+   "new_activities": [
+    {
+     "label": "sitting at the pool",
+     "refer_as": "sitting with Joost",
+     "type": "social",
+     "importance": "minor",
+     "description": "Joost, the dad of their friend, sat with the person at the pool",
+     "start": "07:30",
+     "end": null,
+     "duration": null,
+     "time_words": "started right",
+     "approximate": false,
+     "where": [
+      "the pool"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joost, the dad of their friend",
+       "person": "Joost"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "about 40 minutes, the twins are slow eaters. I think that's the whole day, I'm wiped, good night!",
+  "reading": {
+   "intent": "finish",
+   "name": "Tom",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 40,
+     "time_words": "about 40 minutes",
+     "approximate": true,
+     "where": [
+      "dining table"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope, all good. bye",
+  "reading": {
+   "intent": "finish",
+   "name": "Tom",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

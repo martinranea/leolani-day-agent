@@ -1,0 +1,820 @@
+[
+ {
+  "text": "Lena here",
+  "reading": {
+   "intent": "answer",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I'm a cellist, so late day: woke up at 10:40, did yoga for 20 minutes, had eggs and toast, then practiced the Dvorak concerto from 12 to 2:30 with a break for coffee in the middle",
+  "reading": {
+   "intent": "story",
+   "name": "Lena",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 10:40",
+     "start": "10:40",
+     "end": null,
+     "duration": null,
+     "time_words": "woke up at 10:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "woke up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "woke up at 10:40",
+     "start": "10:40",
+     "end": "10:40",
+     "duration": null,
+     "time_words": "at 10:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "did yoga",
+     "refer_as": "yoga",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "did yoga for 20 minutes",
+     "start": "10:40",
+     "end": "10:50",
+     "duration": 20,
+     "time_words": "for 20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "yoga",
+     "refer_as": "yoga",
+     "type": "hobby",
+     "importance": "minor",
+     "description": "did yoga for 20 minutes",
+     "start": "10:40",
+     "end": "10:50",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "had breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had eggs and toast",
+     "start": "10:50",
+     "end": "11:10",
+     "duration": 20,
+     "time_words": "for 20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "eggs",
+      "toast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "practicing",
+     "refer_as": "practicing",
+     "type": "study",
+     "importance": "major",
+     "description": "practiced the Dvorak concerto from 12 to 2:30 with a break for coffee in the middle",
+     "start": "12:00",
+     "end": "14:30",
+     "duration": 150,
+     "time_words": "from 12 to 2:30 with a break for coffee in the middle",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "Dvorak concerto"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "practiced",
+     "refer_as": "practicing",
+     "type": "hobby",
+     "importance": "major",
+     "description": "practiced the Dvorak concerto from 12 to 2:30 with a break for coffee in the middle",
+     "start": "12:00",
+     "end": "14:30",
+     "duration": 150,
+     "time_words": "from 12 to 2:30 with a break for coffee in the middle",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "the Dvorak concerto"
+     ],
+     "with_what": [
+      "coffee"
+     ],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had eggs and toast",
+     "start": "10:50",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "eggs",
+      "toast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "around 11:15, half an hour, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "11:15",
+     "end": null,
+     "duration": 30,
+     "time_words": "around 11:15, half an hour",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "eggs and toast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yoga right after waking up",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "10:40",
+     "end": null,
+     "duration": null,
+     "time_words": "yoga right after waking up",
+     "approximate": false,
+     "where": [
+      "yoga"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "after practicing I had a late lunch, a salad, then I took a nap from 3:30 to 4:15 and at 5 I took a taxi to the concert hall with my cello",
+  "reading": {
+   "intent": "story",
+   "name": "Lena",
+   "new_activities": [
+    {
+     "label": "practicing",
+     "refer_as": "the practice",
+     "type": "hobby",
+     "importance": "major",
+     "description": "practicing",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 45,
+     "time_words": "from 3:30 to 4:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "late lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a salad",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "having lunch",
+     "refer_as": "the lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a late lunch, a salad",
+     "start": "16:30",
+     "end": "17:00",
+     "duration": 30,
+     "time_words": "after practicing",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "a salad"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "travel",
+     "refer_as": "the taxi",
+     "type": "travel",
+     "importance": "minor",
+     "description": "took a taxi to the concert hall with my cello",
+     "start": "16:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [
+      "cello"
+     ],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "nap",
+     "refer_as": "nap",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a nap from 3:30 to 4:15",
+     "start": "15:30",
+     "end": "16:15",
+     "duration": 45,
+     "time_words": "from 3:30 to 4:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking a nap",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a nap",
+     "start": "15:30",
+     "end": "16:15",
+     "duration": 45,
+     "time_words": "from 3:30 to 4:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking a taxi",
+     "refer_as": "the taxi ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took a taxi",
+     "start": "17:00",
+     "end": "17:15",
+     "duration": 15,
+     "time_words": "at 5",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [
+      "my cello"
+     ],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going to the concert hall",
+     "refer_as": "the concert hall",
+     "type": "leisure",
+     "importance": "major",
+     "description": "went to the concert hall",
+     "start": "17:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [
+      "my cello"
+     ],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "about 30 minutes, at home on my own",
+  "reading": {
+   "intent": "answer",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "14:30",
+     "end": null,
+     "duration": 30,
+     "time_words": "about 30 minutes, at home on my own",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "salad"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "we had a sound check at 6, then I warmed up backstage, the concert went from 8 to 10 with the orchestra, and afterwards we went for drinks with the other musicians until 1 am",
+  "reading": {
+   "intent": "story",
+   "name": "Lena",
+   "new_activities": [
+    {
+     "label": "sound check",
+     "refer_as": "the sound check",
+     "type": "special",
+     "importance": "minor",
+     "description": "had a sound check",
+     "start": "16:00",
+     "end": "16:30",
+     "duration": 30,
+     "time_words": "at 6",
+     "approximate": false,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "warming up",
+     "refer_as": "warming up",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "warmed up backstage",
+     "start": "16:30",
+     "end": "17:00",
+     "duration": 30,
+     "time_words": "then I warmed up backstage",
+     "approximate": false,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "concert",
+     "refer_as": "the concert",
+     "type": "special",
+     "importance": "major",
+     "description": "the concert went from 8 to 10 with the orchestra",
+     "start": "20:00",
+     "end": "22:00",
+     "duration": 120,
+     "time_words": "from 8 to 10",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [
+      "concert with the orchestra"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "drinks",
+     "refer_as": "the drinks",
+     "type": "leisure",
+     "importance": "major",
+     "description": "we went for drinks with the other musicians until 1 am",
+     "start": "23:00",
+     "end": "01:00",
+     "duration": 120,
+     "time_words": "until 1 am",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [
+      "drinks with the other musicians"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the other musicians",
+       "person": "the other musicians"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "oh wait, the concert actually started at 8:15, they were late",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": true,
+     "start": "20:15",
+     "end": null,
+     "duration": 120,
+     "time_words": "from 8:15 to 10:15 with the orchestra",
+     "approximate": false,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the other musicians",
+       "person": "the other musicians"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the main stage with the whole orchestra, it took about 45 minutes, and the warm up was maybe 30 minutes in the dressing room",
+  "reading": {
+   "intent": "answer",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "18:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "main stage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole orchestra",
+       "person": "the whole orchestra"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just me and my stand partner Tomas, then we ate some sandwiches in the green room until the concert, and after the concert we walked to a bar called De Kroeg, got there around 10:40",
+  "reading": {
+   "intent": "story",
+   "name": "Lena",
+   "new_activities": [
+    {
+     "label": "eating sandwiches",
+     "refer_as": "the sandwiches",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate some sandwiches in the green room",
+     "start": "09:40",
+     "end": "10:40",
+     "duration": 60,
+     "time_words": "until the concert",
+     "approximate": false,
+     "where": [
+      "green room"
+     ],
+     "what": [
+      "sandwiches"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my stand partner Tomas",
+       "person": "Tomas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "walking to a bar",
+     "refer_as": "the walk to De Kroeg",
+     "type": "leisure",
+     "importance": "major",
+     "description": "walked to a bar called De Kroeg",
+     "start": "10:40",
+     "end": "11:10",
+     "duration": 30,
+     "time_words": "got there around 10:40",
+     "approximate": true,
+     "where": [
+      "back from the concert"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my stand partner Tomas",
+       "person": "Tomas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "visiting a bar",
+     "refer_as": "De Kroeg",
+     "type": "social",
+     "importance": "major",
+     "description": "visited a bar called De Kroeg",
+     "start": "11:10",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "De Kroeg"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my stand partner Tomas",
+       "person": "Tomas"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "18:45",
+     "end": "19:15",
+     "duration": 30,
+     "time_words": "maybe 30 minutes",
+     "approximate": true,
+     "where": [
+      "dressing room"
+     ],
+     "what": [
+      "warming up"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Tomas",
+       "person": "Tomas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "with the full orchestra, about 60 players. the drinks were at De Kroeg, that's the same thing, the other musicians joined us there",
+  "reading": {
+   "intent": "answer",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": true,
+     "start": "20:15",
+     "end": null,
+     "duration": 120,
+     "time_words": "at 8:15, they were late",
+     "approximate": false,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole orchestra",
+       "person": "the whole orchestra"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "with the other musicians",
+     "approximate": true,
+     "where": [
+      "concert hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the other musicians",
+       "person": "?"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Tomas drove me home, we left around 1 and I was home at 1:20, then I showered and went straight to bed, lights off by 2",
+  "reading": {
+   "intent": "story",
+   "name": "Lena",
+   "new_activities": [
+    {
+     "label": "going home",
+     "refer_as": "going home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove home with Tomas",
+     "start": "13:00",
+     "end": "13:20",
+     "duration": 20,
+     "time_words": "left around 1",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Tomas",
+       "person": "Tomas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "bed",
+     "type": "leisure",
+     "importance": "major",
+     "description": "went straight to bed",
+     "start": "20:00",
+     "end": "22:00",
+     "duration": 120,
+     "time_words": "lights off by 2",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to sleep",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "22:00",
+     "end": "22:00",
+     "duration": null,
+     "time_words": "lights off by 2",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no, that's all, thanks!",
+  "reading": {
+   "intent": "decline",
+   "name": "Lena",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

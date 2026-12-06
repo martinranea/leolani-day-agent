@@ -1,0 +1,713 @@
+[
+ {
+  "text": "hi, I'm Kai",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Kai",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "got up at 4:30 because it's market day, loaded the van with my brother Jonas, drove to the square at 5:15 and set up the stall until 7 when the first customers came",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "loading the van",
+     "refer_as": "loading the van",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "loaded the van with my brother Jonas",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my brother Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "driving to the square",
+     "refer_as": "driving to the square",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to the square at 5:15",
+     "start": "05:15",
+     "end": null,
+     "duration": null,
+     "time_words": "at 5:15",
+     "approximate": false,
+     "where": [
+      "square"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "setting up the stall",
+     "refer_as": "setting up the stall",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "set up the stall",
+     "start": "05:15",
+     "end": "07:00",
+     "duration": 105,
+     "time_words": "until 7",
+     "approximate": false,
+     "where": [
+      "square"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "04:30",
+     "end": null,
+     "duration": null,
+     "time_words": "got up at 4:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "around 4:45, took about 20 minutes. oh wait, actually I got up at 4:20, not 4:30, I had a quick shower first",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a quick shower",
+     "start": "04:20",
+     "end": "04:40",
+     "duration": 20,
+     "time_words": "around 4:20, took about 20 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": true,
+     "start": "04:20",
+     "end": null,
+     "duration": null,
+     "time_words": "around 4:45",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my brother Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "we got there at 5:35 so right after. then I sold vegetables until 1 with Jonas, we had lunch at the stall around 1:30, packed up at 2 and were home by 3",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "selling vegetables",
+     "refer_as": "selling vegetables",
+     "type": "shopping",
+     "importance": "major",
+     "description": "sold vegetables until 1 with Jonas",
+     "start": "17:35",
+     "end": "13:00",
+     "duration": 585,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the stall"
+     ],
+     "what": [
+      "vegetables"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch at the stall around 1:30",
+     "start": "13:30",
+     "end": "13:30",
+     "duration": null,
+     "time_words": "around",
+     "approximate": true,
+     "where": [
+      "the stall"
+     ],
+     "what": [
+      "lunch"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "packing up",
+     "refer_as": "packing up",
+     "type": "household",
+     "importance": "major",
+     "description": "packed up at 2",
+     "start": "14:00",
+     "end": "14:00",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the stall"
+     ],
+     "what": [
+      "packing up"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going home",
+     "refer_as": "going home",
+     "type": "travel",
+     "importance": "major",
+     "description": "were home by 3",
+     "start": "15:00",
+     "end": "15:00",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "going home"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "04:20",
+     "end": null,
+     "duration": null,
+     "time_words": "around 4:20",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event5",
+     "correction": true,
+     "start": "04:20",
+     "end": "04:45",
+     "duration": 25,
+     "time_words": "25 min",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event1",
+     "correction": true,
+     "start": "04:45",
+     "end": "05:05",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [
+      "van"
+     ],
+     "what": [
+      "loading the van"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my brother Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "square"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "05:35",
+     "end": "07:00",
+     "duration": 125,
+     "time_words": "until 1 with Jonas, we had lunch at the stall around 1:30, packed up at 2",
+     "approximate": true,
+     "where": [
+      "stall"
+     ],
+     "what": [
+      "selling vegetables"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes, Jonas. and at 9 my girlfriend Lea came by with coffee and stayed for an hour, she helped us sell",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "girlfriend visiting",
+     "refer_as": "Lea's visit",
+     "type": "social",
+     "importance": "major",
+     "description": "Lea came by with coffee and stayed for an hour",
+     "start": "09:00",
+     "end": "10:00",
+     "duration": 60,
+     "time_words": "at 9",
+     "approximate": false,
+     "where": [
+      "with coffee"
+     ],
+     "what": [
+      "coffee",
+      "helping sell"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my girlfriend Lea",
+       "person": "Lea"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": true,
+     "start": "05:35",
+     "end": null,
+     "duration": 85,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "square"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my girlfriend Lea",
+       "person": "Lea"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "20 minutes, just bread and cheese with Jonas. packing up took about 40 minutes and the drive home 20",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "packing up",
+     "refer_as": "packing",
+     "type": "household",
+     "importance": "major",
+     "description": "packing up",
+     "start": "20:00",
+     "end": "20:40",
+     "duration": 40,
+     "time_words": "about 40 minutes",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "the drive",
+     "type": "travel",
+     "importance": "major",
+     "description": "drive home",
+     "start": "20:40",
+     "end": "21:00",
+     "duration": 20,
+     "time_words": "20",
+     "approximate": false,
+     "where": [
+      "back garden",
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "13:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [
+      "stall"
+     ],
+     "what": [
+      "bread and cheese"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes at the stall with Jonas. at home I napped from 3:30 to 5, then Lea and I cooked a curry, we ate at 7, watched a film and I was asleep by 10",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "napping",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "major",
+     "description": "napped from 3:30 to 5",
+     "start": "15:30",
+     "end": "17:00",
+     "duration": 90,
+     "time_words": "from 3:30 to 5",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking curry",
+     "type": "leisure",
+     "importance": "major",
+     "description": "cooked a curry",
+     "start": "17:00",
+     "end": "18:00",
+     "duration": 60,
+     "time_words": "at 7",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lea",
+       "person": "Lea"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating curry",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate curry",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "at 7",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lea",
+       "person": "Lea"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching a film",
+     "refer_as": "watching the film",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a film",
+     "start": "18:30",
+     "end": "21:30",
+     "duration": 180,
+     "time_words": "and I was asleep by 10",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "a film"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "14:00",
+     "end": "14:40",
+     "duration": 40,
+     "time_words": "about 40 minutes",
+     "approximate": true,
+     "where": [
+      "stall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jonas",
+       "person": "Jonas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, Lea was out running. actually wait, the nap was until 5:30 not 5",
+  "reading": {
+   "intent": "story",
+   "name": "Kai",
+   "new_activities": [
+    {
+     "label": "nap",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "major",
+     "description": "took a nap",
+     "start": "17:30",
+     "end": "17:30",
+     "duration": null,
+     "time_words": "until 5:30 not 5",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": true,
+     "start": "15:30",
+     "end": "16:00",
+     "duration": 90,
+     "time_words": "from 3:30 to 5",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "about half an hour. the film was from 7:30 until 9:45, Lea picked it, some horror thing",
+  "reading": {
+   "intent": "answer",
+   "name": "Kai",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "19:00",
+     "end": null,
+     "duration": 30,
+     "time_words": "about half an hour",
+     "approximate": true,
+     "where": [
+      "stall"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lea",
+       "person": "Lea"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the couch, yes with Lea",
+  "reading": {
+   "intent": "answer",
+   "name": "Kai",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": true,
+     "start": "19:30",
+     "end": "21:00",
+     "duration": 135,
+     "time_words": "from 7:30 until 9:45",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lea",
+       "person": "Lea"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope, that's it. thanks!",
+  "reading": {
+   "intent": "finish",
+   "name": "Kai",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

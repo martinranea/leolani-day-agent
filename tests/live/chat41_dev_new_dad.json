@@ -1,0 +1,1228 @@
+[
+ {
+  "text": "yo its Dev",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "honestly no idea, baby woke us up like 4 times. officially up at 6:30 when she started crying for real. fed her a bottle, changed her, then coffee",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "changed baby",
+     "refer_as": "changing the baby",
+     "type": "special",
+     "importance": "major",
+     "description": "changed her",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up when baby started crying for real",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "officially up at 6:30 when she started crying for real",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "fed her a bottle",
+      "changed her"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "baby woke up",
+     "refer_as": "the baby waking up",
+     "type": "special",
+     "importance": "major",
+     "description": "baby woke us up like 4 times",
+     "start": "06:00",
+     "end": "06:30",
+     "duration": null,
+     "time_words": "like 4 times",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "fed baby",
+     "refer_as": "feeding the baby",
+     "type": "special",
+     "importance": "major",
+     "description": "fed her a bottle",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "bottle"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "had coffee",
+     "refer_as": "the coffee",
+     "type": "leisure",
+     "importance": "major",
+     "description": "coffee",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "straight away, bottle takes like 15 min, diaper 5",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": 15,
+     "time_words": "straight away",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "bottle"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "5 min. then coffee while she played on her mat, my wife Priya was still asleep",
+  "reading": {
+   "intent": "story",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "playing on her mat",
+     "refer_as": "the playing",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "she played on her mat",
+     "start": "00:00",
+     "end": "00:05",
+     "duration": 5,
+     "time_words": "5 min.",
+     "approximate": false,
+     "where": [
+      "her mat"
+     ],
+     "what": [
+      "on her mat"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:45",
+     "end": "06:50",
+     "duration": 5,
+     "time_words": "5 min",
+     "approximate": false,
+     "where": [
+      "diaper"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nursery, just me and her",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:45",
+     "end": "06:50",
+     "duration": 5,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "nursery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "20 min maybe. then I handed her to Priya and logged on for work at 8, I'm on paternity leave but had one meeting I couldn't skip, 8 to 9 on teams",
+  "reading": {
+   "intent": "story",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "handed over",
+     "refer_as": "handed her over",
+     "type": "work",
+     "importance": "major",
+     "description": "handed her to Priya",
+     "start": "08:00",
+     "end": "08:20",
+     "duration": 20,
+     "time_words": "20 min maybe",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "logged on for work",
+     "refer_as": "logged on for work",
+     "type": "work",
+     "importance": "major",
+     "description": "logged on for work at 8",
+     "start": "08:00",
+     "end": "09:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "had a meeting",
+     "refer_as": "had a meeting",
+     "type": "work",
+     "importance": "major",
+     "description": "had one meeting I couldn't skip",
+     "start": "08:00",
+     "end": "09:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "06:50",
+     "end": "07:10",
+     "duration": 20,
+     "time_words": "20 min maybe",
+     "approximate": true,
+     "where": [
+      "nursery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen, with the baby on her mat",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "06:50",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "lol a second. but then I showered and got dressed till about 7:45",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a shower",
+     "start": "07:00",
+     "end": "07:45",
+     "duration": 45,
+     "time_words": "a second",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "getting dressed",
+     "refer_as": "getting dressed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "dressed up",
+     "start": "07:45",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "07:10",
+     "end": "07:11",
+     "duration": 1,
+     "time_words": "a second",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "it's just opening the laptop, no time. the shower was right after handing her over, so 7:10 till 7:30, then dressed",
+  "reading": {
+   "intent": "story",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "taking a shower",
+     "start": "07:10",
+     "end": "07:30",
+     "duration": 20,
+     "time_words": "right after handing her over",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "laptop"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "07:10",
+     "end": "07:30",
+     "duration": 20,
+     "time_words": "7:10 till 7:30",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "home office upstairs, alone. after the meeting we took the baby for a walk in the park, like an hour, then lunch at home around 11",
+  "reading": {
+   "intent": "story",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "home office",
+     "refer_as": "the home office",
+     "type": "work",
+     "importance": "major",
+     "description": "working from home",
+     "start": "08:00",
+     "end": "10:00",
+     "duration": 120,
+     "time_words": "after the meeting",
+     "approximate": false,
+     "where": [
+      "upstairs"
+     ],
+     "what": [
+      "working"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "walk",
+     "refer_as": "the walk",
+     "type": "leisure",
+     "importance": "major",
+     "description": "taking the baby for a walk in the park",
+     "start": "10:00",
+     "end": "11:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "the park"
+     ],
+     "what": [
+      "walking"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the baby",
+       "person": "the baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "lunch at home",
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "around 11",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "eating lunch"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "07:10",
+     "end": "07:30",
+     "duration": 20,
+     "time_words": "from 7:10 to 7:30",
+     "approximate": false,
+     "where": [
+      "home office upstairs"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "my team, online. the walk was with Priya too btw",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "08:00",
+     "end": "09:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home office upstairs"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my team",
+       "person": "team"
+      },
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "half an hour. between the walk and lunch I did laundry and Priya pumped. afternoon the baby napped 1 to 3 and so did I lol, then my parents came over for tea until 5:30",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "laundry",
+     "refer_as": "the laundry",
+     "type": "household",
+     "importance": "major",
+     "description": "did laundry",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "between the walk and lunch",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "pumped",
+     "refer_as": "the pumping",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "Priya pumped",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "between the walk and lunch",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "nap",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "major",
+     "description": "the baby napped 1 to 3 and so did I",
+     "start": "13:00",
+     "end": "15:00",
+     "duration": 120,
+     "time_words": "afternoon",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "tea",
+     "refer_as": "the tea",
+     "type": "social",
+     "importance": "major",
+     "description": "my parents came over for tea until 5:30",
+     "start": "17:30",
+     "end": "17:30",
+     "duration": null,
+     "time_words": "until 5:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my parents",
+       "person": "parents"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "laundry"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "till lunch basically, folding takes forever",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "at home, she was busy with the baby. lunch was with her though",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "10:00",
+     "end": "11:00",
+     "duration": 60,
+     "time_words": "till lunch basically",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the couch, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "13:00",
+     "end": "15:00",
+     "duration": 120,
+     "time_words": "from 1 to 3",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "played with the baby on the floor and read her some books",
+  "reading": {
+   "intent": "story",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "playing with the baby",
+     "refer_as": "playing with the baby",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "played with the baby on the floor",
+     "start": "11:30",
+     "end": "12:30",
+     "duration": 60,
+     "time_words": "between lunch and the nap (11:30–13:00)",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "books"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "bath and bedtime routine for the baby 6:30 to 7:15, Priya cooked meanwhile, we ate at 7:30 and watched a movie till like 10. then bed",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "bathing",
+     "refer_as": "the bath",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "bath and bedtime routine for the baby",
+     "start": "06:30",
+     "end": "07:15",
+     "duration": 45,
+     "time_words": "6:30 to 7:15",
+     "approximate": false,
+     "where": [
+      "floor"
+     ],
+     "what": [
+      "books"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "bath and bedtime routine",
+     "refer_as": "the bath and bedtime routine",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "giving the baby a bath and doing the bedtime routine",
+     "start": "06:30",
+     "end": "07:15",
+     "duration": 45,
+     "time_words": "from 6:30 to 7:15",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "bath",
+      "bedtime routine"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "going to bed",
+     "start": "10:00",
+     "end": "10:00",
+     "duration": null,
+     "time_words": "then bed",
+     "approximate": false,
+     "where": [
+      "bedroom"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "the cooking",
+     "type": "household",
+     "importance": "major",
+     "description": "cooking a meal",
+     "start": "07:15",
+     "end": "07:30",
+     "duration": 15,
+     "time_words": "at 7:30",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "meal"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate at 7:30",
+     "start": "07:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "the meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating a meal",
+     "start": "07:30",
+     "end": "07:30",
+     "duration": null,
+     "time_words": "at 7:30",
+     "approximate": false,
+     "where": [
+      "dining area"
+     ],
+     "what": [
+      "meal"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching a movie",
+     "refer_as": "watching a movie",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched a movie till like 10",
+     "start": "07:30",
+     "end": "10:00",
+     "duration": 270,
+     "time_words": "till like 10",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "30 min, then the movie on the couch till 10",
+  "reading": {
+   "intent": "story",
+   "name": "Dev",
+   "new_activities": [
+    {
+     "label": "watching movie",
+     "refer_as": "the movie",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watching a movie on the couch",
+     "start": "22:30",
+     "end": "22:00",
+     "duration": 30,
+     "time_words": "30 min",
+     "approximate": false,
+     "where": [
+      "the couch"
+     ],
+     "what": [
+      "the movie"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "30 min",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yep with Priya",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "fed the baby again and tidied up the living room",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "feeding baby",
+     "refer_as": "feeding the baby",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "fed the baby again",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "tidying up",
+     "refer_as": "tidying up",
+     "type": "household",
+     "importance": "minor",
+     "description": "tidied up the living room",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "20 min, then tidying till the bath",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event20",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Priya",
+       "person": "Priya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "living room, just me and her, they had left. and that's my whole day",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event20",
+     "correction": false,
+     "start": "17:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "me and her",
+       "person": "baby"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "all good, thanks!",
+  "reading": {
+   "intent": "small_talk",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "yep looks right",
+  "reading": {
+   "intent": "answer",
+   "name": "Dev",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

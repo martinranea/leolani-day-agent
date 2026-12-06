@@ -1,0 +1,789 @@
+[
+ {
+  "text": "Hello there, my name is Ingrid",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "So today was concert day! I'm a cellist in a student orchestra. Got up at 7:45, did some stretching and yoga for 20 minutes, then breakfast - oatmeal with berries. Practiced the Dvořák on my own from 9 until 11:30 in my practice room.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "concert day",
+     "refer_as": "the concert day",
+     "type": "special",
+     "importance": "major",
+     "description": "I'm a cellist in a student orchestra",
+     "start": "07:45",
+     "end": "11:30",
+     "duration": 165,
+     "time_words": "from 7:45 to 11:30",
+     "approximate": false,
+     "where": [
+      "practice room"
+     ],
+     "what": [
+      "concert day activities"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 7:45",
+     "start": "07:45",
+     "end": null,
+     "duration": null,
+     "time_words": "at 7:45",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "stretching and yoga",
+     "refer_as": "stretching and yoga",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "did some stretching and yoga for 20 minutes",
+     "start": "07:45",
+     "end": "08:05",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had oatmeal with berries for breakfast",
+     "start": "08:05",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "oatmeal",
+      "berries"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "practicing",
+     "refer_as": "practicing",
+     "type": "study",
+     "importance": "major",
+     "description": "practiced the Dvořák on own from 9 until 11:30 in practice room",
+     "start": "09:00",
+     "end": "11:30",
+     "duration": 150,
+     "time_words": "from 9 until 11:30",
+     "approximate": false,
+     "where": [
+      "practice room"
+     ],
+     "what": [
+      "Dvořák"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right when I got up. breakfast was after, maybe 8:10 to 8:40, with my flatmate Johanna who was also nervous for me haha",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "getting up",
+     "refer_as": "the morning",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "woke up",
+     "start": "06:00",
+     "end": "07:00",
+     "duration": null,
+     "time_words": "right when I got up",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate breakfast",
+     "start": "08:10",
+     "end": "08:40",
+     "duration": 30,
+     "time_words": "maybe 8:10 to 8:40",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my flatmate Johanna",
+       "person": "Johanna"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:45",
+     "end": null,
+     "duration": 20,
+     "time_words": "right when I got up",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "stretching and yoga"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Johanna",
+       "person": "Johanna"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on my mat in the living room, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:45",
+     "end": "08:05",
+     "duration": 20,
+     "time_words": "right when I got up",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "stretching and yoga"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "oh wait, I practiced until 12 actually, not 11:30. then lunch, a big pasta bowl, around 12:15, and at 2 the dress rehearsal at the Concertgebouw started, it lasted 3 hours with the whole orchestra and our conductor Mr. Hendriks",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "practiced",
+     "refer_as": "the practice",
+     "type": "hobby",
+     "importance": "major",
+     "description": "practiced until 12",
+     "start": "12:00",
+     "end": "12:00",
+     "duration": null,
+     "time_words": "actually",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "a big pasta bowl",
+     "start": "12:15",
+     "end": "12:15",
+     "duration": null,
+     "time_words": "around",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "a big pasta bowl"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "dress rehearsal",
+     "refer_as": "the dress rehearsal",
+     "type": "hobby",
+     "importance": "major",
+     "description": "at the Concertgebouw started, it lasted 3 hours with the whole orchestra and our conductor Mr. Hendriks",
+     "start": "14:00",
+     "end": "17:00",
+     "duration": 180,
+     "time_words": "started, it lasted 3 hours",
+     "approximate": false,
+     "where": [
+      "Concertgebouw"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole orchestra and our conductor Mr. Hendriks",
+       "person": "Mr. Hendriks"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "09:00",
+     "end": "12:00",
+     "duration": 180,
+     "time_words": "until 12 actually, not 11:30",
+     "approximate": false,
+     "where": [
+      "practice room"
+     ],
+     "what": [
+      "Dvořák"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like 30 min, at the student cafe with Johanna again. then I took the tram to the Concertgebouw, 25 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "meeting",
+     "refer_as": "the meeting at the student cafe",
+     "type": "study",
+     "importance": "major",
+     "description": "met with Johanna at the student cafe",
+     "start": "15:30",
+     "end": "16:00",
+     "duration": 30,
+     "time_words": "like 30 min",
+     "approximate": true,
+     "where": [
+      "student cafe"
+     ],
+     "what": [
+      "meeting with Johanna"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Johanna",
+       "person": "Johanna"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "traveling",
+     "refer_as": "the tram ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the tram to the Concertgebouw",
+     "start": "16:00",
+     "end": "16:25",
+     "duration": 25,
+     "time_words": "25 minutes",
+     "approximate": false,
+     "where": [
+      "tram"
+     ],
+     "what": [
+      "traveling to the Concertgebouw"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": true,
+     "start": "12:15",
+     "end": "12:45",
+     "duration": 30,
+     "time_words": "like 30 min",
+     "approximate": true,
+     "where": [
+      "student cafe"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Johanna",
+       "person": "Johanna"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "changed into my black concert clothes and warmed up backstage, tuning and scales",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "changing clothes",
+     "refer_as": "changing into my black concert clothes",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "changed into my black concert clothes",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "warming up",
+     "refer_as": "warming up backstage",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "warmed up backstage, tuning and scales",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [
+      "tuning",
+      "scales"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "10 min, then the warm-up until the rehearsal",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "13:10",
+     "end": null,
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [
+      "Concertgebouw"
+     ],
+     "what": [
+      "changing into my black concert clothes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "with Sem, he's my stand partner. after the rehearsal we had a light dinner together in the canteen, soup and bread, then the concert itself was 8 to 10. it went really well!! afterwards drinks with the orchestra at a bar nearby till about midnight, took a taxi home and was asleep by 1",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "rehearsal",
+     "refer_as": "the rehearsal",
+     "type": "hobby",
+     "importance": "major",
+     "description": "had a light dinner together in the canteen, soup and bread",
+     "start": "18:00",
+     "end": "20:00",
+     "duration": 120,
+     "time_words": "a rehearsal from 18 to 20",
+     "approximate": false,
+     "where": [
+      "canteen"
+     ],
+     "what": [
+      "soup and bread"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sem",
+       "person": "Sem"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "concert",
+     "refer_as": "the concert",
+     "type": "hobby",
+     "importance": "major",
+     "description": "the concert itself was 8 to 10",
+     "start": "20:00",
+     "end": "22:00",
+     "duration": 120,
+     "time_words": "the concert from 20 to 22",
+     "approximate": false,
+     "where": [
+      "concert venue"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "drinks",
+     "refer_as": "drinks",
+     "type": "social",
+     "importance": "major",
+     "description": "drinks with the orchestra at a bar nearby till about midnight",
+     "start": "22:00",
+     "end": "00:00",
+     "duration": 120,
+     "time_words": "drinks with the orchestra at a bar till about midnight",
+     "approximate": false,
+     "where": [
+      "bar nearby"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the orchestra",
+       "person": "the orchestra"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a taxi home and was asleep by 1",
+     "start": "01:00",
+     "end": "01:00",
+     "duration": null,
+     "time_words": "was asleep by 1",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "13:20",
+     "end": "13:50",
+     "duration": 30,
+     "time_words": "10 min, then the warm-up until the rehearsal",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [
+      "tuning and scales"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sem",
+       "person": "Sem"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "we started at 5:30 actually, took like 45 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": true,
+     "start": "17:30",
+     "end": null,
+     "duration": 45,
+     "time_words": "we started at 5:30 actually, took like 45 min",
+     "approximate": false,
+     "where": [
+      "canteen"
+     ],
+     "what": [
+      "soup",
+      "bread"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sem",
+       "person": "Sem"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "same hall as the rehearsal, the whole orchestra of course, and my parents were in the audience",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "20:00",
+     "end": "22:00",
+     "duration": 120,
+     "time_words": "8 to 10",
+     "approximate": false,
+     "where": [
+      "Concertgebouw"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole orchestra",
+       "person": "the orchestra"
+      },
+      {
+       "mention": "my parents",
+       "person": "parents"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "got my hair and makeup done in the dressing room until 7, then just sat quietly and tried not to panic until we went on stage",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "getting ready",
+     "refer_as": "getting my hair and makeup done",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "got my hair and makeup done in the dressing room",
+     "start": "18:15",
+     "end": "18:45",
+     "duration": 30,
+     "time_words": "got my hair and makeup done in the dressing room until 7",
+     "approximate": false,
+     "where": [
+      "dressing room"
+     ],
+     "what": [
+      "hair",
+      "makeup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "hair and makeup",
+     "refer_as": "the hair and makeup",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "got my hair and makeup done in the dressing room",
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "until 7",
+     "approximate": false,
+     "where": [
+      "dressing room"
+     ],
+     "what": [
+      "hair and makeup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "waiting",
+     "refer_as": "waiting",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "sat quietly and tried not to panic",
+     "start": "18:45",
+     "end": "19:20",
+     "duration": 35,
+     "time_words": "sat quietly and tried not to panic until we went on stage",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "sitting quietly",
+     "refer_as": "sitting quietly",
+     "type": "leisure",
+     "importance": "major",
+     "description": "sat quietly and tried not to panic",
+     "start": "19:30",
+     "end": "20:00",
+     "duration": 30,
+     "time_words": "until we went on stage",
+     "approximate": false,
+     "where": [
+      "dressing room"
+     ],
+     "what": [
+      "sitting quietly"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "backstage with Sem, he was even more nervous than me",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "19:00",
+     "end": "20:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sem",
+       "person": "Sem"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "looks perfect, thank you!",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

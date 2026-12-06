@@ -1,0 +1,1002 @@
+[
+ {
+  "text": "Good afternoon, my name is Ingrid.",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I work nights at a care home, so my day is upside down. I came home from my shift at 7:30 am, had a bowl of porridge and went to bed around 8:15. Slept until 2 pm.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "coming home from shift",
+     "refer_as": "coming home from my shift",
+     "type": "work",
+     "importance": "major",
+     "description": "came home from my shift at 7:30 am",
+     "start": "07:30",
+     "end": "07:30",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "coming home"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "had a bowl of porridge",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a bowl of porridge",
+     "start": "07:30",
+     "end": "07:45",
+     "duration": 15,
+     "time_words": "after coming home from my shift",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "eating porridge"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "went to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed around 8:15",
+     "start": "08:15",
+     "end": "08:15",
+     "duration": null,
+     "time_words": "after eating",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "going to bed"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "waking up",
+     "refer_as": "your waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up around 2 pm",
+     "start": "14:00",
+     "end": null,
+     "duration": null,
+     "time_words": "2 pm",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "slept",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "slept until 2 pm",
+     "start": "08:15",
+     "end": "14:00",
+     "duration": 565,
+     "time_words": "until 2 pm",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "sleeping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "new",
+     "correction": false,
+     "start": "08:15",
+     "end": null,
+     "duration": null,
+     "time_words": "around 8:15",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "The shift ended at 7 am, after the handover. I cycle, it is about 25 minutes.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "shift end",
+     "refer_as": "the shift end",
+     "type": "work",
+     "importance": "major",
+     "description": "The shift ended at 7 am, after the handover.",
+     "start": "07:00",
+     "end": "07:00",
+     "duration": null,
+     "time_words": "at 7 am",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "cycling",
+     "refer_as": "cycling",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "I cycle, it is about 25 minutes.",
+     "start": "07:25",
+     "end": "07:50",
+     "duration": 25,
+     "time_words": "about 25 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "07:00",
+     "end": null,
+     "duration": null,
+     "time_words": "The shift ended at 7 am, after the handover. I cycle, it is about 25 minutes.",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "My husband Pieter was just leaving for work, so we had ten minutes together. Then he left and I read the paper.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "reading the paper",
+     "refer_as": "the paper",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "read the paper",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "the paper"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:25",
+     "end": null,
+     "duration": 50,
+     "time_words": "ten minutes together",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband Pieter",
+       "person": "Pieter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Right after breakfast, until I went to bed.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "breakfast",
+     "refer_as": "the breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate",
+     "start": "08:00",
+     "end": "09:00",
+     "duration": 60,
+     "time_words": "right after",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "breakfast food"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to sleep",
+     "start": "23:00",
+     "end": "23:00",
+     "duration": null,
+     "time_words": "until I went to bed",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "I had a cup of tea and then walked to the supermarket, took me 45 minutes in total with the shopping. At 4 pm I had a video call with my sister in Bergen, about an hour.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "having a cup of tea",
+     "refer_as": "the tea",
+     "type": "meal",
+     "importance": "major",
+     "description": "drank a cup of tea",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "a cup of tea"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "tea",
+     "refer_as": "a cup of tea",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "had a cup of tea",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "walking to the supermarket",
+     "refer_as": "the walk to the supermarket",
+     "type": "travel",
+     "importance": "minor",
+     "description": "walked to the supermarket",
+     "start": null,
+     "end": null,
+     "duration": 45,
+     "time_words": "45 minutes",
+     "approximate": false,
+     "where": [
+      "supermarket"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "video call",
+     "refer_as": "the video call",
+     "type": "communication",
+     "importance": "minor",
+     "description": "had a video call with my sister in Bergen",
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister in Bergen",
+       "person": "sister"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "having a video call",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "major",
+     "description": "had a video call with my sister in Bergen",
+     "start": "16:00",
+     "end": "17:00",
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister in Bergen",
+       "person": "my sister in Bergen"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Just after I woke up, 15 minutes. The call was from home, I was back by then.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "the waking up",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "woke up",
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "Just after I woke up",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "receiving a call",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "minor",
+     "description": "received a call from home",
+     "start": "08:15",
+     "end": "08:30",
+     "duration": 15,
+     "time_words": "I was back by then",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": 15,
+     "time_words": "Just after I woke up",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "In the kitchen, alone. Then I did laundry and some ironing until about 3:15.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "laundry",
+     "refer_as": "the laundry",
+     "type": "household",
+     "importance": "major",
+     "description": "doing laundry",
+     "start": "15:00",
+     "end": "15:15",
+     "duration": 15,
+     "time_words": "until about 3:15",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "laundry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "ironing",
+     "refer_as": "the ironing",
+     "type": "household",
+     "importance": "major",
+     "description": "some ironing",
+     "start": "15:15",
+     "end": "15:45",
+     "duration": 30,
+     "time_words": "until about 3:15",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "ironing"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": null,
+     "time_words": "just after I woke up",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "The laundry about half an hour, the ironing the rest of the time.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "14:15",
+     "end": null,
+     "duration": 30,
+     "time_words": "The laundry about half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "In the living room with the radio on, alone. After the call with my sister I cooked dinner, Pieter came home at 6 and we ate together around 6:30.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "call",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "major",
+     "description": "had a call with my sister",
+     "start": "18:00",
+     "end": "18:00",
+     "duration": null,
+     "time_words": "after the call",
+     "approximate": true,
+     "where": [
+      "the living room"
+     ],
+     "what": [
+      "call"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister",
+       "person": "my sister"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "cooking dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked dinner",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "14:15",
+     "end": null,
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "14:45",
+     "end": null,
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "In the kitchen, on my own until Pieter got home. Fish soup, it takes a while.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 90,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "fish soup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "half an hour. Then I got ready and left for my night shift at 9:15, it started at 10.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "getting ready",
+     "refer_as": "getting ready",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "got ready",
+     "start": "09:45",
+     "end": "10:00",
+     "duration": 15,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "night shift",
+     "refer_as": "night shift",
+     "type": "work",
+     "importance": "major",
+     "description": "started at 10",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "fish soup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "At the kitchen table with Pieter.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "18:30",
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "fish soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Pieter",
+       "person": "Pieter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Around 8:45, I packed my bag and changed. Before that we watched the news together on the sofa.",
+  "reading": {
+   "intent": "story",
+   "name": "Ingrid",
+   "new_activities": [
+    {
+     "label": "watching the news",
+     "refer_as": "watching the news",
+     "type": "special",
+     "importance": "major",
+     "description": "watched the news together on the sofa",
+     "start": "08:45",
+     "end": "09:00",
+     "duration": 15,
+     "time_words": "around",
+     "approximate": true,
+     "where": [
+      "the sofa"
+     ],
+     "what": [
+      "the news"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we",
+       "person": "PERSON"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "changing",
+     "refer_as": "changing",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "changed",
+     "start": "09:00",
+     "end": "09:15",
+     "duration": 15,
+     "time_words": "before that",
+     "approximate": true,
+     "where": [
+      "the sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we",
+       "person": "PERSON"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "packing my bag",
+     "refer_as": "packing my bag",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "packed my bag",
+     "start": "09:15",
+     "end": "09:30",
+     "duration": 15,
+     "time_words": "around",
+     "approximate": true,
+     "where": [
+      "the sofa"
+     ],
+     "what": [
+      "my bag"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we",
+       "person": "PERSON"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": "08:45",
+     "end": null,
+     "duration": null,
+     "time_words": "around 8:45",
+     "approximate": true,
+     "where": [
+      "kitchen",
+      "sofa"
+     ],
+     "what": [
+      "watched the news together"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Pieter",
+       "person": "Pieter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Until about 8:45, so almost two hours. Pieter fell asleep halfway through.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "19:00",
+     "end": "20:45",
+     "duration": 105,
+     "time_words": "Until about 8:45, so almost two hours",
+     "approximate": true,
+     "where": [
+      "the sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Pieter",
+       "person": "Pieter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "The shift runs until 7 in the morning, so nine hours. That's my day done.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "22:00",
+     "end": null,
+     "duration": 540,
+     "time_words": "The shift runs until 7 in the morning, so nine hours. That's my day done.",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "At the hospital, on the cardiology ward, with two other nurses.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "22:00",
+     "end": null,
+     "duration": 540,
+     "time_words": "until 7 in the morning, so nine hours",
+     "approximate": false,
+     "where": [
+      "hospital",
+      "cardiology ward"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "two other nurses",
+       "person": "nurses"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Nothing, that's where I started, I came home at 7 this morning.",
+  "reading": {
+   "intent": "answer",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "No, that's all right. Thanks!",
+  "reading": {
+   "intent": "decline",
+   "name": "Ingrid",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

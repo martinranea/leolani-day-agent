@@ -1,0 +1,825 @@
+[
+ {
+  "text": "hi, Yusuf here",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Yusuf",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "5:15, I drive parcels. at the depot by 6, loading the van took about 45 min, then on the road. 112 stops today, finished the route around 15:30",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 5:15",
+     "start": "05:15",
+     "end": null,
+     "duration": null,
+     "time_words": "5:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "drive parcels",
+     "refer_as": "driving parcels",
+     "type": "work",
+     "importance": "major",
+     "description": "delivering parcels",
+     "start": "05:15",
+     "end": "15:30",
+     "duration": 615,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "depot",
+      "the road"
+     ],
+     "what": [
+      "parcels"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking_up",
+     "correction": false,
+     "start": "05:15",
+     "end": null,
+     "duration": null,
+     "time_words": "5:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "other drivers loading their vans too, but I do my own. Mo helps me sometimes but he was sick",
+  "reading": {
+   "intent": "answer",
+   "name": "Yusuf",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:00",
+     "end": null,
+     "duration": 45,
+     "time_words": "about 45 min",
+     "approximate": true,
+     "where": [
+      "depot"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "other drivers",
+       "person": "other drivers"
+      },
+      {
+       "mention": "Mo",
+       "person": "Mo"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone in the van all day. mostly Amersfoort north. had a quick break around 11 at a gas station, coffee and a broodje, 15 min",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "break",
+     "refer_as": "the break",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "had a quick break around 11 at a gas station",
+     "start": "11:00",
+     "end": "11:15",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "gas station"
+     ],
+     "what": [
+      "coffee",
+      "broodje"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:45",
+     "end": "15:30",
+     "duration": 525,
+     "time_words": "around 11 at a gas station, coffee and a broodje, 15 min",
+     "approximate": true,
+     "where": [
+      "depot",
+      "Amersfoort north",
+      "gas station"
+     ],
+     "what": [
+      "break",
+      "coffee",
+      "broodje"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "quick shower, prayed fajr, tea and then drove to the depot, it's like 20 min",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a quick shower",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "praying fajr",
+     "refer_as": "praying fajr",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "prayed fajr",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving to the depot",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to the depot",
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": true,
+     "where": [
+      "depot"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after the shower, shower was 10 min and prayer maybe 10 too",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a shower",
+     "start": "00:10",
+     "end": "00:20",
+     "duration": 10,
+     "time_words": "right after the shower",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "prayer",
+     "refer_as": "the prayer",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "prayed",
+     "start": "00:20",
+     "end": "00:30",
+     "duration": 10,
+     "time_words": "maybe 10 too",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "prayer"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "05:25",
+     "end": null,
+     "duration": 10,
+     "time_words": "right after the shower, shower was 10 min and prayer maybe 10 too",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "back to the depot, dropped the returns and the scanner, drove home. home around 16:30. then I picked up my daughter from football practice at 17:00",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "dropping off returns and scanner",
+     "refer_as": "dropping off returns and scanner",
+     "type": "household",
+     "importance": "minor",
+     "description": "dropped the returns and the scanner at the depot",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "depot"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "driving home",
+     "refer_as": "driving home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "picking up daughter from football practice",
+     "refer_as": "picking up daughter from football practice",
+     "type": "social",
+     "importance": "minor",
+     "description": "picked up daughter from football practice",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "daughter"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "05:40",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "depot"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like 25 min with the drive back to the depot, it's on the edge of town",
+  "reading": {
+   "intent": "answer",
+   "name": "Yusuf",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:30",
+     "end": null,
+     "duration": 25,
+     "time_words": "like 25 min with the drive back to the depot, it's on the edge of town",
+     "approximate": true,
+     "where": [
+      "depot"
+     ],
+     "what": [
+      "returns",
+      "scanner"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just me and the warehouse guy who checks the scans",
+  "reading": {
+   "intent": "answer",
+   "name": "Yusuf",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:30",
+     "end": null,
+     "duration": 25,
+     "time_words": "25 min with the drive back to the depot",
+     "approximate": false,
+     "where": [
+      "depot"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the warehouse guy who checks the scans",
+       "person": "the warehouse guy who checks the scans"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "15 min there and back. Then my wife made dinner, we ate at 18:00 the 4 of us, and after that I fell asleep on the couch watching the news lol",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "my wife made dinner",
+     "start": "18:00",
+     "end": "18:15",
+     "duration": 15,
+     "time_words": "15 min there and back",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife",
+       "person": "my wife"
+      },
+      {
+       "mention": "the 4 of us",
+       "person": "the 4 of us"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "fell asleep on the couch",
+     "start": "18:15",
+     "end": "21:15",
+     "duration": 180,
+     "time_words": "15 min there and back, then after that I fell asleep on the couch",
+     "approximate": false,
+     "where": [
+      "couch at home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "17:00",
+     "end": null,
+     "duration": 15,
+     "time_words": "15 min there and back",
+     "approximate": false,
+     "where": [
+      "depot"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife",
+       "person": "wife"
+      },
+      {
+       "mention": "my daughter",
+       "person": "daughter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "she cooked, not me haha. we ate for like 30 min",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "cooking",
+     "refer_as": "the cooking",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked a meal",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "the meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate for 30 minutes",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "for like 30 min",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife",
+       "person": "my wife"
+      },
+      {
+       "mention": "the 4 of us",
+       "person": "the 4 of us"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after dinner, slept till 8 when my wife woke me up, then showered and went to bed for real at 21:30",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate dinner",
+     "start": "19:00",
+     "end": "20:00",
+     "duration": null,
+     "time_words": "right after dinner",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "slept",
+     "refer_as": "slept",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "slept",
+     "start": "20:00",
+     "end": "08:00",
+     "duration": null,
+     "time_words": "slept till 8",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife",
+       "person": "my wife"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "showered",
+     "refer_as": "shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a shower",
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "then showered",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife",
+       "person": "my wife"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "went to bed",
+     "refer_as": "went to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "21:30",
+     "end": "21:30",
+     "duration": null,
+     "time_words": "went to bed for real at 21:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "18:30",
+     "end": null,
+     "duration": 90,
+     "time_words": "right after dinner, slept till 8 when my wife woke me up, then showered and went to bed for real at 21:30",
+     "approximate": false,
+     "where": [
+      "couch at home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right when I woke up, 10 min. then I watched some youtube in bed till 21:30",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up",
+     "start": "06:00",
+     "end": "06:10",
+     "duration": 10,
+     "time_words": "right when I woke up",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching youtube",
+     "refer_as": "watching youtube",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched some youtube in bed",
+     "start": "06:10",
+     "end": "21:30",
+     "duration": null,
+     "time_words": "till 21:30",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "youtube"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "18:30",
+     "end": null,
+     "duration": 10,
+     "time_words": "right when I woke up",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone, wife was putting the kids to bed",
+  "reading": {
+   "intent": "answer",
+   "name": "Yusuf",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "helped my son with his homework while my wife cooked, math, ugh",
+  "reading": {
+   "intent": "story",
+   "name": "Yusuf",
+   "new_activities": [
+    {
+     "label": "helping with homework",
+     "refer_as": "helping with his homework",
+     "type": "study",
+     "importance": "major",
+     "description": "assisted my son with his homework",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "math homework"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my son",
+       "person": "my son"
+      },
+      {
+       "mention": "my wife",
+       "person": "my wife"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "yep that's my day, thanks",
+  "reading": {
+   "intent": "finish",
+   "name": "Yusuf",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

@@ -1,0 +1,616 @@
+[
+ {
+  "text": "jayden",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "7:10 bc my mom yelled lol",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "07:10",
+     "end": null,
+     "duration": null,
+     "time_words": "7:10 bc my mom yelled lol",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "brushed teeth got dressed and ate cereal, then bus at 7:40",
+  "reading": {
+   "intent": "story",
+   "name": "Jayden",
+   "new_activities": [
+    {
+     "label": "personal care",
+     "refer_as": "brushing teeth",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "brushed teeth",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "getting ready",
+     "refer_as": "getting dressed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "got dressed",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating cereal",
+     "type": "meal",
+     "importance": "minor",
+     "description": "ate cereal",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "cereal"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "idk like right away, all of it took maybe 25 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 25,
+     "time_words": "idk like right away, all of it took maybe 25 min",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "teeth and dressing like 5 min each, rest was eating",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "07:15",
+     "end": null,
+     "duration": 5,
+     "time_words": "teeth n dressing like 5 min each",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen with my little sis Maya. bus ride is like 20 min, school starts 8:15",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "07:20",
+     "end": null,
+     "duration": 15,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "cereal"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my little sis Maya",
+       "person": "Maya"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "till 3:20 ugh. math test 2nd period, lunch with Dev and Ollie at 12",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "15:20",
+     "end": null,
+     "duration": 310,
+     "time_words": "till 3:20",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "math test 2nd period"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Dev",
+       "person": "Dev"
+      },
+      {
+       "mention": "Ollie",
+       "person": "Ollie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "its school lol, like 30 ppl in my class. after school basketball practice till 5",
+  "reading": {
+   "intent": "story",
+   "name": "Jayden",
+   "new_activities": [
+    {
+     "label": "school",
+     "refer_as": "school",
+     "type": "study",
+     "importance": "major",
+     "description": "attending classes with 30 people",
+     "start": "13:00",
+     "end": "18:00",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "classes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "basketball practice",
+     "refer_as": "basketball practice",
+     "type": "sport",
+     "importance": "major",
+     "description": "practicing basketball",
+     "start": "18:00",
+     "end": "18:00",
+     "duration": 30,
+     "time_words": "till 5",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "basketball"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "08:15",
+     "end": "13:20",
+     "duration": 425,
+     "time_words": "till 3:20",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "math test 2nd period"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Dev",
+       "person": "Dev"
+      },
+      {
+       "mention": "Ollie",
+       "person": "Ollie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "30 min. then my dad picked me up, got home 5:20, played fortnite with Ollie online till dinner at 6:30",
+  "reading": {
+   "intent": "story",
+   "name": "Jayden",
+   "new_activities": [
+    {
+     "label": "playing fortnite",
+     "refer_as": "the game",
+     "type": "leisure",
+     "importance": "major",
+     "description": "played fortnite with Ollie online",
+     "start": "17:20",
+     "end": "18:30",
+     "duration": 70,
+     "time_words": "30 min. then my dad picked me up, got home 5:20, played fortnite with Ollie online till dinner at 6:30",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "fortnite"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ollie",
+       "person": "Ollie"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "dinner at 6:30",
+     "start": "18:30",
+     "end": "18:30",
+     "duration": null,
+     "time_words": "dinner at 6:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": null,
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "30 min",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Dev",
+       "person": "Dev"
+      },
+      {
+       "mention": "Ollie",
+       "person": "Ollie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nah the team and coach Rivera. dinner was tacos with the fam, then homework ugh like an hour, then tiktok in bed and slept at 11",
+  "reading": {
+   "intent": "story",
+   "name": "Jayden",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "tacos with the fam",
+     "start": "19:00",
+     "end": "20:00",
+     "duration": 60,
+     "time_words": "dinner was",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "tacos"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the fam",
+       "person": "the person's family"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "homework",
+     "refer_as": "homework",
+     "type": "study",
+     "importance": "major",
+     "description": "like an hour",
+     "start": "20:00",
+     "end": "21:00",
+     "duration": 60,
+     "time_words": "then homework ugh like an hour",
+     "approximate": true,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "homework"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "tiktok",
+     "refer_as": "tiktok",
+     "type": "leisure",
+     "importance": "major",
+     "description": "in bed",
+     "start": "21:00",
+     "end": "22:00",
+     "duration": 60,
+     "time_words": "then tiktok in bed",
+     "approximate": true,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "tiktok"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "slept",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "at 11",
+     "start": "23:00",
+     "end": "23:00",
+     "duration": null,
+     "time_words": "slept at 11",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "sleeping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:20",
+     "end": null,
+     "duration": 100,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the team and coach Rivera",
+       "person": "Rivera"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like 30 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "like 30 min",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the fam",
+       "person": "the person's family"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my room alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "my room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "tiktok till i slept lol",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "20:00",
+     "end": "23:00",
+     "duration": 180,
+     "time_words": "tiktok till i slept lol",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "playing fortnite"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no lol",
+  "reading": {
+   "intent": "answer",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "20:00",
+     "end": null,
+     "duration": 180,
+     "time_words": "till i slept lol",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "ya thats it bye",
+  "reading": {
+   "intent": "finish",
+   "name": "Jayden",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

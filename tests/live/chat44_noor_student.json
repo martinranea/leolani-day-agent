@@ -1,0 +1,744 @@
+[
+ {
+  "text": "hi! Noor here",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "woke up 07:45 (snoozed twice lol), quick shower, then oat porridge with banana before running to the tram at 08:20",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up 07:45 (snoozed twice lol)",
+     "start": "07:45",
+     "end": null,
+     "duration": null,
+     "time_words": "woke up 07:45 (snoozed twice lol)",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "took a shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a quick shower",
+     "start": "07:45",
+     "end": "07:55",
+     "duration": 10,
+     "time_words": "quick",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "ate oat porridge with banana",
+     "refer_as": "the oat porridge with banana",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate oat porridge with banana",
+     "start": "07:55",
+     "end": "08:00",
+     "duration": 5,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "oat porridge",
+      "banana"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "took a tram",
+     "refer_as": "the tram ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took a tram",
+     "start": "08:20",
+     "end": "08:25",
+     "duration": 5,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking_up",
+     "correction": false,
+     "start": "07:45",
+     "end": null,
+     "duration": null,
+     "time_words": "woke up 07:45 (snoozed twice lol)",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after, 10 min. breakfast about 15 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:55",
+     "end": null,
+     "duration": 10,
+     "time_words": "right after, 10 min",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen of my student flat, my flatmate Zeynep was making eggs at the same time so kind of together",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "07:55",
+     "end": null,
+     "duration": 15,
+     "time_words": "15 min",
+     "approximate": false,
+     "where": [
+      "kitchen of my student flat"
+     ],
+     "what": [
+      "oat porridge with banana"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Zeynep",
+       "person": "Zeynep"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "tram about 25 min to campus. 09:00-10:45 lecture (econometrics, ugh), then 11:00-12:30 tutorial in a small group. lunch at the mensa with Sami and Ilse 12:30-13:15",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "travelling",
+     "refer_as": "the tram ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the tram to campus",
+     "start": "09:00",
+     "end": "09:25",
+     "duration": 25,
+     "time_words": "about 25 min",
+     "approximate": true,
+     "where": [
+      "tram",
+      "campus"
+     ],
+     "what": [
+      "travelling"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "lecture",
+     "refer_as": "the lecture",
+     "type": "study",
+     "importance": "major",
+     "description": "attended a 25-minute tram ride followed by a 1-hour and 45-minute lecture on econometrics",
+     "start": "09:00",
+     "end": "10:45",
+     "duration": 105,
+     "time_words": "25 min to campus, 1 hour and 45 minutes",
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [
+      "econometrics"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "tutorial",
+     "refer_as": "the tutorial",
+     "type": "study",
+     "importance": "major",
+     "description": "attended a 1-hour and 30-minute tutorial in a small group",
+     "start": "11:00",
+     "end": "12:30",
+     "duration": 90,
+     "time_words": "1 hour and 30 minutes",
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch at the mensa with Sami and Ilse from 12:30 to 13:15",
+     "start": "12:30",
+     "end": "13:15",
+     "duration": 45,
+     "time_words": "12:30-13:15",
+     "approximate": false,
+     "where": [
+      "mensa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sami",
+       "person": "Sami"
+      },
+      {
+       "mention": "Ilse",
+       "person": "Ilse"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "08:20",
+     "end": "09:00",
+     "duration": 40,
+     "time_words": "about 25 min to campus",
+     "approximate": true,
+     "where": [
+      "campus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "big lecture hall, like 200 people but I sat with Sami. tutorial same room-ish (seminar room 2.14), with my study group",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "09:00",
+     "end": "10:45",
+     "duration": 105,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "big lecture hall"
+     ],
+     "what": [
+      "econometrics"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sami",
+       "person": "Sami"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "11:00",
+     "end": "12:30",
+     "duration": 90,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "seminar room 2.14"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my study group",
+       "person": "Noor"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "library till 15:30 working on the group assignment (mostly alone tbh, Ilse joined for the last hour). then shift at the cafe 16:00-20:00",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "library",
+     "refer_as": "library",
+     "type": "study",
+     "importance": "major",
+     "description": "worked on the group assignment",
+     "start": "13:15",
+     "end": "15:30",
+     "duration": 135,
+     "time_words": "till 15:30",
+     "approximate": false,
+     "where": [
+      "library"
+     ],
+     "what": [
+      "group assignment"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ilse",
+       "person": "Ilse"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "working on the group assignment",
+     "refer_as": "the group assignment",
+     "type": "study",
+     "importance": "major",
+     "description": "working on the group assignment mostly alone",
+     "start": "13:30",
+     "end": "15:30",
+     "duration": null,
+     "time_words": "till 15:30",
+     "approximate": false,
+     "where": [
+      "library"
+     ],
+     "what": [
+      "group assignment"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ilse",
+       "person": "Ilse"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "shift at the cafe",
+     "refer_as": "shift at the cafe",
+     "type": "work",
+     "importance": "major",
+     "description": "worked at the cafe",
+     "start": "16:00",
+     "end": "20:00",
+     "duration": 240,
+     "time_words": "16:00-20:00",
+     "approximate": false,
+     "where": [
+      "cafe"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "with my coworker Femke. the cafe is 10 min by bike from the library btw, I went straight there",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "biking",
+     "refer_as": "biking to the cafe",
+     "type": "leisure",
+     "importance": "major",
+     "description": "biking to the cafe",
+     "start": "08:00",
+     "end": "08:10",
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "cafe"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my coworker Femke",
+       "person": "Femke"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "biked home (about 15 min), reheated leftover curry, ate it while on facetime with my mum in Amman about 45 min",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "biking home",
+     "refer_as": "biking home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "biked home (about 15 min)",
+     "start": null,
+     "end": null,
+     "duration": 15,
+     "time_words": "about 15 min",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "reheating curry",
+     "refer_as": "reheating leftover curry",
+     "type": "meal",
+     "importance": "minor",
+     "description": "reheated leftover curry",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating",
+     "type": "meal",
+     "importance": "minor",
+     "description": "ate it while on facetime with my mum in Amman",
+     "start": null,
+     "end": null,
+     "duration": 45,
+     "time_words": "about 45 min",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum in Amman",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "as soon as I got home, 5 min in the microwave",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "20:00",
+     "end": null,
+     "duration": 5,
+     "time_words": "as soon as I got home",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "reheating curry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, mum was on the phone the whole dinner",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "21:15-22:30 more econometrics problem sets 😩 then skincare + reading in bed, lights off about 23:30",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "doing homework",
+     "refer_as": "more econometrics problem sets",
+     "type": "study",
+     "importance": "minor",
+     "description": "did more econometrics problem sets",
+     "start": "21:15",
+     "end": "22:30",
+     "duration": 75,
+     "time_words": "21:15-22:30",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "econometrics problem sets"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "skincare",
+     "refer_as": "skincare",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "did skincare",
+     "start": "22:30",
+     "end": "22:30",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "reading",
+     "refer_as": "reading",
+     "type": "study",
+     "importance": "minor",
+     "description": "read",
+     "start": "22:30",
+     "end": "23:30",
+     "duration": 60,
+     "time_words": "reading in bed",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "econometrics"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "going to bed",
+     "start": "23:30",
+     "end": "23:30",
+     "duration": null,
+     "time_words": "lights off about 23:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "at my desk in my room, alone. skincare 10 min, then I read till lights off",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "skincare",
+     "refer_as": "the skincare routine",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "10 minutes of skincare",
+     "start": "22:00",
+     "end": "22:10",
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [
+      "my desk in my room"
+     ],
+     "what": [
+      "skincare routine"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "21:15-22:30",
+     "approximate": false,
+     "where": [
+      "my desk in my room"
+     ],
+     "what": [
+      "more econometrics problem sets"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "22:30",
+     "end": null,
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [
+      "my room"
+     ],
+     "what": [
+      "skincare"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "22:30",
+     "end": null,
+     "duration": null,
+     "time_words": "reading in bed",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "reading"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope that's my day, thanks!",
+  "reading": {
+   "intent": "finish",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

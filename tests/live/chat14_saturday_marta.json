@@ -1,0 +1,791 @@
+[
+ {
+  "text": "Saturday, so I slept in until 9:30, then Marta and I made pancakes and ate them on the balcony, which took about an hour because we were chatting.",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "slept in until 9:30",
+     "start": "09:30",
+     "end": null,
+     "duration": null,
+     "time_words": "until 9:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking pancakes",
+     "type": "meal",
+     "importance": "major",
+     "description": "made pancakes with Marta",
+     "start": "09:30",
+     "end": null,
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after waking up, so around 9:40",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "09:40",
+     "end": null,
+     "duration": null,
+     "time_words": "right after waking up, so around 9:40",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "After that I cycled to the market, bought vegetables and cheese, ran into my old teacher Mr. Vos and we talked for like 20 minutes, and I was back home by 12.",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "cycling to the market",
+     "refer_as": "the cycling to the market",
+     "type": "shopping",
+     "importance": "major",
+     "description": "cycled to the market",
+     "start": "09:00",
+     "end": "10:00",
+     "duration": 60,
+     "time_words": "After that",
+     "approximate": false,
+     "where": [
+      "market"
+     ],
+     "what": [
+      "vegetables",
+      "cheese"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "talking",
+     "refer_as": "the talk",
+     "type": "social",
+     "importance": "major",
+     "description": "ran into my old teacher Mr. Vos and we talked",
+     "start": "10:00",
+     "end": "10:20",
+     "duration": 20,
+     "time_words": "ran into my old teacher Mr. Vos and we talked for like 20 minutes",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my old teacher Mr. Vos",
+       "person": "Mr. Vos"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "we ate around 10, the cooking was quick",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "we ate around 10",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Lunch was just a sandwich at home around 1, alone because Marta went to her sister's. Then I watched a film from 2 to 4 and napped on the couch until half past 5.",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "a sandwich at home",
+     "start": "13:00",
+     "end": "15:00",
+     "duration": 120,
+     "time_words": "around 1",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "a sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching a film",
+     "refer_as": "the film",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watching a film",
+     "start": "14:00",
+     "end": "16:00",
+     "duration": 120,
+     "time_words": "from 2 to 4",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "a film"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "napping",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "major",
+     "description": "napping on the couch",
+     "start": "16:30",
+     "end": "17:30",
+     "duration": 60,
+     "time_words": "until half past 5",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "napping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "09:40",
+     "end": null,
+     "duration": null,
+     "time_words": "right after waking up, so around 9:40",
+     "approximate": false,
+     "where": [
+      "market"
+     ],
+     "what": [
+      "bought vegetables and cheese"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "Lunch was just a sandwich at home around 1, alone because Marta went to her sister's",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "a sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "left around 11, the ride is 10 minutes, shopping maybe half an hour, then the chat with Mr. Vos",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "chat",
+     "refer_as": "the chat",
+     "type": "social",
+     "importance": "major",
+     "description": "had a chat with Mr. Vos",
+     "start": "11:30",
+     "end": "12:00",
+     "duration": 30,
+     "time_words": "then the chat with Mr. Vos",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "chat"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mr. Vos",
+       "person": "Mr. Vos"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "11:10",
+     "end": null,
+     "duration": 30,
+     "time_words": "left around 11, the ride is 10 minutes, shopping maybe half an hour",
+     "approximate": true,
+     "where": [
+      "market"
+     ],
+     "what": [
+      "vegetables",
+      "cheese"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my old teacher Mr. Vos",
+       "person": "Mr. Vos"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "In the evening Marta came back at 7, we cooked risotto together and ate it with a glass of wine while watching a quiz show, and we went to bed around midnight.",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "cooking",
+     "refer_as": "cooking risotto",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked risotto together",
+     "start": "19:00",
+     "end": "20:30",
+     "duration": 90,
+     "time_words": "In the evening",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "risotto"
+     ],
+     "with_what": [
+      "glass of wine"
+     ],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching",
+     "refer_as": "watching a quiz show",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a quiz show",
+     "start": "20:30",
+     "end": "22:00",
+     "duration": 150,
+     "time_words": "while watching a quiz show",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "quiz show"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "00:00",
+     "end": "00:00",
+     "duration": null,
+     "time_words": "and we went to bed around midnight",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "about an hour, the cooking took 45 minutes, we ate around 8 in front of the TV until 9:30 or so",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "between the nap and 7 I called my mum for half an hour and then tidied the kitchen",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "calling my mum",
+     "refer_as": "the call",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "called my mum for half an hour",
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "between the nap and 7",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "my mum"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "tidying the kitchen",
+     "refer_as": "tidying",
+     "type": "household",
+     "importance": "major",
+     "description": "tidied the kitchen",
+     "start": "19:30",
+     "end": "20:00",
+     "duration": 30,
+     "time_words": "between the nap and 7",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "after the quiz we just read in bed, I don't know, an hour and a half maybe",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "reading in bed",
+     "refer_as": "the reading",
+     "type": "leisure",
+     "importance": "major",
+     "description": "reading in bed after the quiz",
+     "start": "23:00",
+     "end": "00:30",
+     "duration": 90,
+     "time_words": "an hour and a half maybe",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "books"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": 90,
+     "time_words": "an hour and a half maybe",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "watching a film"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the couch, alone",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "on the sofa as well, Marta wasn't back yet",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "18:00",
+     "end": null,
+     "duration": null,
+     "time_words": "on the sofa as well, Marta wasn't back yet",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I cycled back home after the chat, so around 12, and then I did some laundry until lunch",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "cycling back home",
+     "refer_as": "the cycling back home",
+     "type": "sport",
+     "importance": "major",
+     "description": "cycled back home after the chat",
+     "start": "12:00",
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "around 12",
+     "approximate": true,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "cycling"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "doing laundry",
+     "refer_as": "the laundry",
+     "type": "household",
+     "importance": "major",
+     "description": "did some laundry",
+     "start": "12:30",
+     "end": "13:00",
+     "duration": 30,
+     "time_words": "until lunch",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "laundry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "alone, it took like 40 minutes",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 40,
+     "time_words": "like 40 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes with Marta, she read too",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "we brushed our teeth and chatted a bit, nothing special, and the lights went off at midnight",
+  "reading": {
+   "intent": "answer",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "brushing teeth",
+     "refer_as": "brushing teeth",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "brushed our teeth",
+     "start": "23:00",
+     "end": "23:05",
+     "duration": 5,
+     "time_words": "we brushed our teeth",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "chatting",
+     "refer_as": "chatting",
+     "type": "social",
+     "importance": "minor",
+     "description": "chatted a bit",
+     "start": "23:05",
+     "end": "23:30",
+     "duration": 25,
+     "time_words": "chatted a bit",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marta",
+       "person": "Marta"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "lights went off",
+     "refer_as": "lights went off",
+     "type": "special",
+     "importance": "minor",
+     "description": "the lights went off at midnight",
+     "start": "23:59",
+     "end": "00:00",
+     "duration": 1,
+     "time_words": "the lights went off at midnight",
+     "approximate": false,
+     "where": [
+      "bedroom"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no, that's all, thanks!",
+  "reading": {
+   "intent": "decline",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

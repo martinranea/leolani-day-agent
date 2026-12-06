@@ -1,0 +1,738 @@
+[
+ {
+  "text": "Hello, I'm Marieke",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I work evening shifts at the hospital so I slept till 10. Took it slow, coffee and yoghurt on the balcony, then I did some laundry and went grocery shopping with my mum around noon",
+  "reading": {
+   "intent": "story",
+   "name": "Marieke",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had coffee and yoghurt on the balcony",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "took it slow, coffee and yoghurt on the balcony",
+     "approximate": false,
+     "where": [
+      "balcony"
+     ],
+     "what": [
+      "coffee",
+      "yoghurt"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "laundry",
+     "refer_as": "laundry",
+     "type": "household",
+     "importance": "minor",
+     "description": "did some laundry",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "did some laundry",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "slept",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "slept till 10",
+     "start": "10:00",
+     "end": "10:00",
+     "duration": null,
+     "time_words": "till 10",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "coffee",
+      "yoghurt"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shopping",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "went grocery shopping with my mum",
+     "start": "12:00",
+     "end": null,
+     "duration": null,
+     "time_words": "went grocery shopping with my mum around noon",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "my mum"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "went grocery shopping",
+     "refer_as": "grocery shopping",
+     "type": "shopping",
+     "importance": "major",
+     "description": "went grocery shopping with my mum",
+     "start": "12:00",
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "around noon",
+     "approximate": true,
+     "where": [
+      "local store"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "did some laundry",
+     "refer_as": "laundry",
+     "type": "household",
+     "importance": "major",
+     "description": "did some laundry",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "pretty much right after waking, half an hour or so, scrolling my phone. the laundry was quick, just put a load in and hung it up",
+  "reading": {
+   "intent": "story",
+   "name": "Marieke",
+   "new_activities": [
+    {
+     "label": "scrolling phone",
+     "refer_as": "scrolling my phone",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "scrolling phone",
+     "start": "06:30",
+     "end": "07:00",
+     "duration": 30,
+     "time_words": "half an hour or so",
+     "approximate": true,
+     "where": [
+      "bedroom"
+     ],
+     "what": [
+      "phone"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "doing laundry",
+     "refer_as": "the laundry",
+     "type": "household",
+     "importance": "major",
+     "description": "put a load in and hung it up",
+     "start": "07:00",
+     "end": "07:15",
+     "duration": 15,
+     "time_words": "quick",
+     "approximate": true,
+     "where": [
+      "laundry room"
+     ],
+     "what": [
+      "laundry"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": 30,
+     "time_words": "pretty much right after waking",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, my boyfriend Thijs was already at work",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:00",
+     "end": "10:30",
+     "duration": 30,
+     "time_words": "pretty much right after waking, half an hour or so",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [
+      "scrolling my phone"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "we went to the Albert Heijn and the market, took about an hour and a half. she drove us",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:30",
+     "end": "10:55",
+     "duration": 25,
+     "time_words": "pretty much right after waking, half an hour or so",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "12:00",
+     "end": "13:30",
+     "duration": 90,
+     "time_words": "took about an hour and a half",
+     "approximate": true,
+     "where": [
+      "Albert Heijn",
+      "market"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at home, alone. maybe 20 min in total",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:30",
+     "end": "10:50",
+     "duration": 20,
+     "time_words": "maybe 20 min in total",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "after shopping I had a late lunch at home and a nap of maybe 45 min, then I cycled to the hospital, my shift started at 3",
+  "reading": {
+   "intent": "story",
+   "name": "Marieke",
+   "new_activities": [
+    {
+     "label": "shopping",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "major",
+     "description": "went shopping",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "napping",
+     "refer_as": "nap",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "had a nap of maybe 45 min",
+     "start": null,
+     "end": null,
+     "duration": 45,
+     "time_words": null,
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "late lunch",
+     "refer_as": "the late lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a late lunch at home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "lunch",
+     "refer_as": "late lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a late lunch at home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "nap",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a nap of maybe 45 min",
+     "start": null,
+     "end": null,
+     "duration": 45,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "cycling",
+     "refer_as": "cycling to the hospital",
+     "type": "travel",
+     "importance": "minor",
+     "description": "cycled to the hospital",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shift",
+     "refer_as": "the shift",
+     "type": "work",
+     "importance": "major",
+     "description": "my shift started at 3",
+     "start": "15:00",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "12:00",
+     "end": null,
+     "duration": 90,
+     "time_words": "took about an hour and a half",
+     "approximate": true,
+     "where": [
+      "Albert Heijn",
+      "market"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like 20 min, just leftovers. the ride to the hospital is 15 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "no she dropped me off and went home",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "13:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "like 20 min, just leftovers",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "leftovers"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "it went until 11 at night. busy one, two admissions and a patient who fell. had a quick dinner break around 7 in the staff room with Joyce",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:00",
+     "end": "23:00",
+     "duration": 300,
+     "time_words": "until 11 at night",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [
+      "two admissions",
+      "a patient who fell"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joyce",
+       "person": "Joyce"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "the usual team, Joyce and two other nurses",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:00",
+     "end": "23:00",
+     "duration": 480,
+     "time_words": "until 11 at night",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [
+      "busy one, two admissions and a patient who fell"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joyce",
+       "person": "Joyce"
+      },
+      {
+       "mention": "two other nurses",
+       "person": "?"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "cycled home after handover, was home around 11.30, showered and was in bed by midnight",
+  "reading": {
+   "intent": "story",
+   "name": "Marieke",
+   "new_activities": [
+    {
+     "label": "cycling home",
+     "refer_as": "cycling home",
+     "type": "sport",
+     "importance": "major",
+     "description": "cycled home after handover",
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "after handover",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "cycling"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "showered",
+     "start": "11:30",
+     "end": "11:45",
+     "duration": 15,
+     "time_words": "after cycling home",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "showering"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "was in bed by midnight",
+     "start": "23:00",
+     "end": "23:00",
+     "duration": null,
+     "time_words": "by midnight",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "sleeping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "cycled home after handover, was home around 11.30, showered and was in bed by midnight",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "only 20 minutes, then back on the ward",
+  "reading": {
+   "intent": "answer",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "only 20 minutes",
+     "approximate": false,
+     "where": [
+      "staff room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joyce",
+       "person": "Joyce"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no that's my day",
+  "reading": {
+   "intent": "decline",
+   "name": "Marieke",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

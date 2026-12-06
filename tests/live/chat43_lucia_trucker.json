@@ -1,0 +1,923 @@
+[
+ {
+  "text": "Hola! I'm Lucia. I drive trucks, today I was on the road basically the whole day haha",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "At 5 in the truck actually, I sleep in the cab when I'm on long trips. Had a coffee from my thermos, checked the tires and the load, and I was driving by 5:40",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up in the truck cab",
+     "start": "05:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 5 in the truck",
+     "approximate": false,
+     "where": [
+      "truck cab"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping in the cab",
+     "type": "travel",
+     "importance": "major",
+     "description": "sleeping in the cab of the truck",
+     "start": "17:00",
+     "end": "05:40",
+     "duration": null,
+     "time_words": "At 5 in the truck",
+     "approximate": false,
+     "where": [
+      "truck cab"
+     ],
+     "what": [
+      "sleeping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drinking",
+     "refer_as": "drinking coffee",
+     "type": "meal",
+     "importance": "minor",
+     "description": "drinking coffee from a thermos",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "Had a coffee from my thermos",
+     "approximate": false,
+     "where": [
+      "truck cab"
+     ],
+     "what": [
+      "drinking coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "checking",
+     "refer_as": "checking tires and load",
+     "type": "special",
+     "importance": "minor",
+     "description": "checking the tires and the load",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "checked the tires and the load",
+     "approximate": false,
+     "where": [
+      "truck"
+     ],
+     "what": [
+      "checking tires and load"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving",
+     "type": "travel",
+     "importance": "major",
+     "description": "driving the truck",
+     "start": "05:40",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "truck"
+     ],
+     "what": [
+      "driving"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "05:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 5 in the truck",
+     "approximate": false,
+     "where": [
+      "truck cab"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after waking, 10 min. the checks maybe 20",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:00",
+     "end": null,
+     "duration": 10,
+     "time_words": "right after waking",
+     "approximate": false,
+     "where": [
+      "truck cab"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the cab, alone. always alone on the road except phone calls with my husband Rui",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:00",
+     "end": "05:10",
+     "duration": 10,
+     "time_words": "right after waking",
+     "approximate": false,
+     "where": [
+      "truck cab"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband Rui",
+       "person": "Rui"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "outside around the truck at the rest area near Burgos. like I said alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "05:10",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [
+      "rest area near Burgos"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "drove until 9:30 without stopping, then the mandatory break, 45 min. I had breakfast at a truck stop, tostada and a cafe con leche, and called Rui while eating",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "driving",
+     "refer_as": "driving",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove until 9:30 without stopping",
+     "start": "09:30",
+     "end": null,
+     "duration": null,
+     "time_words": "drove until 9:30 without stopping",
+     "approximate": false,
+     "where": [
+      "the road"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "break",
+     "refer_as": "the mandatory break",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "took a mandatory break, 45 min",
+     "start": "09:30",
+     "end": "10:15",
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "a truck stop"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had breakfast at a truck stop, tostada and a cafe con leche",
+     "start": "10:15",
+     "end": null,
+     "duration": null,
+     "time_words": "while eating",
+     "approximate": false,
+     "where": [
+      "a truck stop"
+     ],
+     "what": [
+      "tostada",
+      "cafe con leche"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Rui",
+       "person": "Rui"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "calling",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "major",
+     "description": "called Rui while eating",
+     "start": "10:15",
+     "end": "10:30",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "truck stop"
+     ],
+     "what": [
+      "calling Rui"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Rui",
+       "person": "Rui"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "the breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had breakfast at a truck stop, tostada and a cafe con leche",
+     "start": "10:15",
+     "end": "10:30",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "truck stop"
+     ],
+     "what": [
+      "tostada",
+      "cafe con leche"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no, alone at the counter, Rui was only on the phone. the call was like 15 min, during breakfast",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "09:30",
+     "end": "10:15",
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "truck stop"
+     ],
+     "what": [
+      "tostada",
+      "cafe con leche"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "back on the road till Zaragoza, got there around 1. unloading at the warehouse took ages because the forklift guy was on lunch, so I waited in the cab like an hour and then unloading was 40 min",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "driving",
+     "refer_as": "back on the road",
+     "type": "travel",
+     "importance": "minor",
+     "description": "back on the road till Zaragoza",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "till Zaragoza",
+     "approximate": false,
+     "where": [
+      "road to Zaragoza"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "unloading",
+     "refer_as": "unloading at the warehouse",
+     "type": "household",
+     "importance": "minor",
+     "description": "got there around 1. unloading at the warehouse took ages",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "got there around 1. unloading at the warehouse took ages",
+     "approximate": true,
+     "where": [
+      "warehouse"
+     ],
+     "what": [
+      "toweld guy on lunch"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "the warehouse guys, Paco and another one I don't know. waiting was alone obviously",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "13:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "the cab"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Paco",
+       "person": "Paco"
+      },
+      {
+       "mention": "another one I don't know",
+       "person": "?"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes I told you, Paco and his colleague",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "14:00",
+     "end": "14:40",
+     "duration": 40,
+     "time_words": "40 min",
+     "approximate": false,
+     "where": [
+      "warehouse"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Paco and his colleague",
+       "person": "Paco"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "finally lunch, menu del dia at a little bar next to the warehouse, from 3 to 4. then I loaded the return cargo and drove to a hotel in Lleida, arrived at 7:30",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch at a little bar next to the warehouse, menu del dia",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "from 3 to 4",
+     "approximate": false,
+     "where": [
+      "next to the warehouse"
+     ],
+     "what": [
+      "menu del dia"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Paco and his colleague",
+       "person": "Paco"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "loading",
+     "refer_as": "loading the return cargo",
+     "type": "work",
+     "importance": "major",
+     "description": "loaded the return cargo",
+     "start": "16:00",
+     "end": "16:40",
+     "duration": 40,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hotel in Lleida"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving to a hotel in Lleida",
+     "type": "travel",
+     "importance": "major",
+     "description": "drove to a hotel in Lleida",
+     "start": "16:40",
+     "end": "19:30",
+     "duration": 290,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "a hotel in Lleida"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no no, alone. loading took like an hour",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "from 3 to 4",
+     "approximate": false,
+     "where": [
+      "next to the warehouse"
+     ],
+     "what": [
+      "menu del dia at a little bar"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "same warehouse, Paco again. then the drive alone, stopped once for diesel",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "drive",
+     "refer_as": "the drive",
+     "type": "travel",
+     "importance": "major",
+     "description": "drove alone",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "then",
+     "approximate": false,
+     "where": [
+      "same warehouse"
+     ],
+     "what": [
+      "drive"
+     ],
+     "with_what": [
+      "diesel"
+     ],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "16:00",
+     "end": "17:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "warehouse"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Paco",
+       "person": "Paco"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "checked in, showered, then dinner in the hotel restaurant around 8:30 with two other drivers I know, Mateo and Jordi. we talked till like 10",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "checking in",
+     "refer_as": "checking in",
+     "type": "special",
+     "importance": "minor",
+     "description": "checked in at the hotel",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "showered",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a shower",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [
+      "showered"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "dinner in the hotel restaurant with Mateo and Jordi",
+     "start": "20:30",
+     "end": null,
+     "duration": 120,
+     "time_words": "around 8:30",
+     "approximate": true,
+     "where": [
+      "hotel restaurant"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mateo",
+       "person": "Mateo"
+      },
+      {
+       "mention": "Jordi",
+       "person": "Jordi"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "5 min, and the shower 15",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "19:30",
+     "end": "19:35",
+     "duration": 5,
+     "time_words": "5 min",
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": "19:35",
+     "end": "19:50",
+     "duration": 15,
+     "time_words": "15 min",
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "rested on the bed and watched youtube until dinner",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "resting",
+     "refer_as": "resting",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "rested on the bed",
+     "start": "19:50",
+     "end": "20:30",
+     "duration": 40,
+     "time_words": "until dinner",
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [
+      "watched youtube"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no. after dinner I called Rui again for a bit and slept at 10:30, tomorrow I drive back home to Valladolid",
+  "reading": {
+   "intent": "story",
+   "name": "Lucia",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate dinner",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "called",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "major",
+     "description": "called Rui",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Rui",
+       "person": "Rui"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "slept",
+     "refer_as": "sleep",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "22:30",
+     "end": null,
+     "duration": null,
+     "time_words": "at 10:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "19:50",
+     "end": "20:30",
+     "duration": 40,
+     "time_words": "between the shower and dinner (19:50–20:30)",
+     "approximate": false,
+     "where": [
+      "hotel"
+     ],
+     "what": [
+      "rested on the bed",
+      "watched youtube"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "all good, buenas noches!",
+  "reading": {
+   "intent": "finish",
+   "name": "Lucia",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

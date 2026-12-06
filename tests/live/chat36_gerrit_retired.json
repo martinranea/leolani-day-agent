@@ -1,0 +1,696 @@
+[
+ {
+  "text": "Good afternoon. Gerrit.",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "6:30, as always",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "6:30, as always",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Fed the chickens, then porridge with my wife Annie. Then I worked in the vegetable garden until noon.",
+  "reading": {
+   "intent": "story",
+   "name": "Gerrit",
+   "new_activities": [
+    {
+     "label": "feeding chickens",
+     "refer_as": "feeding the chickens",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "fed the chickens",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had porridge with my wife Annie",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "working in garden",
+     "refer_as": "working in the vegetable garden",
+     "type": "hobby",
+     "importance": "major",
+     "description": "worked in the vegetable garden until noon",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "vegetable garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "6:45. Ten minutes.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:45",
+     "end": null,
+     "duration": 10,
+     "time_words": "6:45, ten minutes",
+     "approximate": false,
+     "where": [
+      "chickens"
+     ],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "The coop in the back. Alone.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:45",
+     "end": "06:55",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [
+      "The coop in the back"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "half an hour, in the kitchen.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:55",
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone. Annie went to the market.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "07:25",
+     "end": null,
+     "duration": 275,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "vegetable garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Lunch at 12. Soup. Then a nap till 2:30.",
+  "reading": {
+   "intent": "story",
+   "name": "Gerrit",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch at 12 with soup",
+     "start": "12:00",
+     "end": null,
+     "duration": null,
+     "time_words": "Lunch at 12. Soup.",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "soup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "nap",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a nap from 2:30 to 14:30",
+     "start": "14:30",
+     "end": "16:30",
+     "duration": 120,
+     "time_words": "Then a nap till 2:30.",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "half an hour.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "12:00",
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "soup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Kitchen, with Annie. She was back by then.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "12:00",
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Drove to the doctor in town. Appointment at 3:15, my knee. Twenty minutes or so.",
+  "reading": {
+   "intent": "story",
+   "name": "Gerrit",
+   "new_activities": [
+    {
+     "label": "driving to the doctor",
+     "refer_as": "the doctor",
+     "type": "health",
+     "importance": "minor",
+     "description": "drove to the doctor in town",
+     "start": "15:15",
+     "end": "15:35",
+     "duration": 20,
+     "time_words": "appointment at 3:15, my knee. Twenty minutes or so",
+     "approximate": false,
+     "where": [
+      "town"
+     ],
+     "what": [
+      "knee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "No, alone. Annie doesn't drive.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:15",
+     "end": null,
+     "duration": 20,
+     "time_words": "at 3:15, my knee",
+     "approximate": false,
+     "where": [
+      "town"
+     ],
+     "what": [
+      "appointment"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Tea at 4 with Annie on the porch. Then my grandson called, half an hour.",
+  "reading": {
+   "intent": "story",
+   "name": "Gerrit",
+   "new_activities": [
+    {
+     "label": "tea",
+     "refer_as": "tea",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "had tea with Annie on the porch",
+     "start": "16:00",
+     "end": null,
+     "duration": 30,
+     "time_words": "at 4",
+     "approximate": false,
+     "where": [
+      "porch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "call",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "minor",
+     "description": "received a call from my grandson",
+     "start": "16:30",
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my grandson",
+       "person": "?"
+      }
+     ],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Twenty minutes.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "twenty minutes",
+     "approximate": false,
+     "where": [
+      "porch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Pottered in the shed. Dinner at 6, stew. TV after, bed by 9.",
+  "reading": {
+   "intent": "story",
+   "name": "Gerrit",
+   "new_activities": [
+    {
+     "label": "pottering in the shed",
+     "refer_as": "pottering in the shed",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "pottered in the shed",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "shed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "dinner at 6, stew",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "stew"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching TV",
+     "refer_as": "watching TV",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched TV",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "went to bed by 9",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Till dinner.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "16:50",
+     "end": "18:00",
+     "duration": 120,
+     "time_words": "Till dinner.",
+     "approximate": false,
+     "where": [
+      "shed"
+     ],
+     "what": [
+      "pottering"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "16:50",
+     "end": null,
+     "duration": null,
+     "time_words": "Till dinner",
+     "approximate": true,
+     "where": [
+      "shed"
+     ],
+     "what": [
+      "stew"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Forty minutes, with Annie, kitchen.",
+  "reading": {
+   "intent": "answer",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": "17:00",
+     "duration": 40,
+     "time_words": "Forty minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "stew"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Living room. Annie too, she fell asleep.",
+  "reading": {
+   "intent": "story",
+   "name": "Gerrit",
+   "new_activities": [
+    {
+     "label": "falling asleep",
+     "refer_as": "falling asleep",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "Annie fell asleep in the living room.",
+     "start": "22:00",
+     "end": "22:00",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "falling asleep"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Annie",
+       "person": "Annie"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "That's it.",
+  "reading": {
+   "intent": "nothing",
+   "name": "Gerrit",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

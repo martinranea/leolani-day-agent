@@ -1,0 +1,793 @@
+[
+ {
+  "text": "Noor",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "baby was up at 5.40 so me too",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "05:40",
+     "end": null,
+     "duration": null,
+     "time_words": "at 5.40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "fed her, changed her, she had a fever so I called the GP at 8 and got an appointment at 10.40",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "feeding",
+     "refer_as": "feeding",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "fed the baby",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "changing",
+     "refer_as": "changing",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "changed the baby",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "calling GP",
+     "refer_as": "calling the GP",
+     "type": "health",
+     "importance": "major",
+     "description": "called the GP about the baby's fever and got an appointment",
+     "start": "08:00",
+     "end": "08:00",
+     "duration": null,
+     "time_words": "called the GP at 8",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "fever"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "GP",
+       "person": "GP"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "appointment",
+     "refer_as": "the appointment",
+     "type": "health",
+     "importance": "major",
+     "description": "got an appointment at 10.40",
+     "start": "10:40",
+     "end": "10:40",
+     "duration": null,
+     "time_words": "got an appointment at 10.40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "straight away, took about 25 min. changing was quick",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:45",
+     "end": null,
+     "duration": 25,
+     "time_words": "straight away, took about 25 min",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after feeding, 5 minutes. then we both dozed on the couch till the call",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "dozing",
+     "refer_as": "dozing",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "dozing on the couch",
+     "start": null,
+     "end": null,
+     "duration": 15,
+     "time_words": "dozed on the couch till the call",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we both",
+       "person": "the person and their partner"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "05:45",
+     "end": null,
+     "duration": 5,
+     "time_words": "right after feeding, 5 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "baby",
+       "person": "baby"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my daughter Lina, she's 8 months. the call to the GP was like 5 minutes",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "06:10",
+     "end": "08:10",
+     "duration": 120,
+     "time_words": "dozed on the couch",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter Lina",
+       "person": "Lina"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "only 15 min, he said it's a virus, just paracetamol. before that I logged into work from home, answered emails with her on my lap",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "logging into work from home",
+     "refer_as": "the work log-in",
+     "type": "work",
+     "importance": "major",
+     "description": "logged into work from home",
+     "start": "09:00",
+     "end": "09:15",
+     "duration": 15,
+     "time_words": "for 15 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "work computer"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "answering emails",
+     "refer_as": "answering emails",
+     "type": "work",
+     "importance": "major",
+     "description": "answered emails with her on my lap",
+     "start": "09:15",
+     "end": "09:30",
+     "duration": 15,
+     "time_words": "for 15 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "laptop"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "her"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:40",
+     "end": "10:55",
+     "duration": 15,
+     "time_words": "only 15 min",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "GP",
+       "person": "GP"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "worked till about 10.15 then drove to the GP, it's 10 min away",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "working",
+     "refer_as": "work",
+     "type": "work",
+     "importance": "major",
+     "description": "continued working",
+     "start": "10:15",
+     "end": null,
+     "duration": null,
+     "time_words": "till about 10.15",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "driving",
+     "refer_as": "drove",
+     "type": "travel",
+     "importance": "major",
+     "description": "drove to the GP",
+     "start": "10:15",
+     "end": "10:25",
+     "duration": 10,
+     "time_words": "10 min away",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "08:05",
+     "end": "10:15",
+     "duration": 130,
+     "time_words": "worked till about 10.15",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "answered emails"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "her"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Lina was on my lap the whole time lol. after the GP we went to the pharmacy and then home, she slept most of the afternoon so I worked again from 12 to 4",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "working",
+     "refer_as": "the work",
+     "type": "work",
+     "importance": "major",
+     "description": "worked",
+     "start": "12:00",
+     "end": "16:00",
+     "duration": 240,
+     "time_words": "from 12 to 4",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "work"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going to the pharmacy",
+     "refer_as": "the pharmacy visit",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "went to the pharmacy",
+     "start": "16:00",
+     "end": "16:30",
+     "duration": 30,
+     "time_words": "after the GP",
+     "approximate": false,
+     "where": [
+      "pharmacy"
+     ],
+     "what": [
+      "went to the pharmacy"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "08:05",
+     "end": "10:15",
+     "duration": 130,
+     "time_words": "worked till about 10.15",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "answered emails"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lina",
+       "person": "Lina"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "the emails were part of the work log-in, same thing. pharmacy was maybe 20 min then we drove home",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "pharmacy",
+     "refer_as": "pharmacy",
+     "type": "work",
+     "importance": "major",
+     "description": "visit to the pharmacy",
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "driving home",
+     "refer_as": "driving home",
+     "type": "travel",
+     "importance": "major",
+     "description": "driving home after work",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "08:05",
+     "end": "10:15",
+     "duration": 130,
+     "time_words": "worked till about 10.15",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lina",
+       "person": "Lina"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just Lina. we got to the pharmacy around 11 and were home by 11.30",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:40",
+     "end": null,
+     "duration": 15,
+     "time_words": "at GP",
+     "approximate": false,
+     "where": [
+      "GP"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lina",
+       "person": "Lina"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my partner Sam came home at 6, he cooked, we ate at 7 and I put Lina down at 7.30. I was in bed at 9, exhausted",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "partner coming home",
+     "refer_as": "Sam coming home",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "Sam came home",
+     "start": "18:00",
+     "end": "18:00",
+     "duration": null,
+     "time_words": "came home",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "cooked"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my partner Sam",
+       "person": "Sam"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate dinner",
+     "start": "19:00",
+     "end": "19:00",
+     "duration": null,
+     "time_words": "ate at 7",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my partner Sam",
+       "person": "Sam"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "putting someone to bed",
+     "refer_as": "putting Lina to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "put Lina to bed",
+     "start": "19:30",
+     "end": "19:30",
+     "duration": null,
+     "time_words": "put Lina down at 7.30",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "put Lina to bed"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lina",
+       "person": "Lina"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "21:00",
+     "end": "21:00",
+     "duration": null,
+     "time_words": "was in bed at 9",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "went to bed"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Lina again",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "Lina again",
+     "approximate": false,
+     "where": [
+      "pharmacy"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lina",
+       "person": "Lina"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at home, she was napping next to me",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "between work and Sam coming home I just played with Lina",
+  "reading": {
+   "intent": "story",
+   "name": "Noor",
+   "new_activities": [
+    {
+     "label": "play",
+     "refer_as": "playing with Lina",
+     "type": "leisure",
+     "importance": "major",
+     "description": "played with Lina",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [
+      "Lina"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sam",
+       "person": "Sam"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "about an hour, then Sam did the dishes and I fed Lina. that's my day",
+  "reading": {
+   "intent": "answer",
+   "name": "Noor",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": "19:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my partner Sam",
+       "person": "Sam"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,607 @@
+[
+ {
+  "text": "hoi, Kees here",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "retired teacher. up at 6:15 as always, made porridge, then took the bus to my daughter's at 8 to look after my grandson Finn, she works on tuesdays",
+  "reading": {
+   "intent": "story",
+   "name": "Kees",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 6:15",
+     "start": "06:15",
+     "end": null,
+     "duration": null,
+     "time_words": "up at 6:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "making porridge",
+     "refer_as": "the porridge",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked porridge",
+     "start": "06:15",
+     "end": "06:30",
+     "duration": 15,
+     "time_words": "up at 6:15 as always",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "porridge"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking the bus",
+     "refer_as": "the bus ride",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the bus",
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "took the bus to my daughter's at 8",
+     "approximate": false,
+     "where": [
+      "bus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "06:15",
+     "end": null,
+     "duration": null,
+     "time_words": "up at 6:15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "porridge around 6:30, took 20 min, reading the paper",
+  "reading": {
+   "intent": "answer",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "porridge around 6:30, took 20 min",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "reading the paper"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone in the kitchen, my wife passed away two years ago. the bus ride is about half an hour",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "porridge around 6:30, took 20 min",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "reading the paper"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "all day really, until my daughter came home at half past five. we went to the playground in the morning, he napped from 1 to 3 and I made him pancakes",
+  "reading": {
+   "intent": "story",
+   "name": "Kees",
+   "new_activities": [
+    {
+     "label": "play at the playground",
+     "refer_as": "the playground",
+     "type": "leisure",
+     "importance": "major",
+     "description": "went to the playground in the morning",
+     "start": "09:30",
+     "end": "11:30",
+     "duration": 120,
+     "time_words": "in the morning",
+     "approximate": false,
+     "where": [
+      "the playground"
+     ],
+     "what": [
+      "play"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "make pancakes",
+     "refer_as": "the pancakes",
+     "type": "meal",
+     "importance": "major",
+     "description": "I made him pancakes",
+     "start": "15:15",
+     "end": "15:45",
+     "duration": 30,
+     "time_words": "at half past five",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "make pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "14:30",
+     "end": "17:30",
+     "duration": 180,
+     "time_words": "all day really, until my daughter came home at half past five",
+     "approximate": false,
+     "where": [
+      "playground"
+     ],
+     "what": [
+      "went to the playground"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "from about 10 till half 12. the pancakes were when he woke up, around 3",
+  "reading": {
+   "intent": "answer",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:00",
+     "end": "12:30",
+     "duration": 150,
+     "time_words": "from about 10 till half 12",
+     "approximate": true,
+     "where": [
+      "the playground"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my grandson Finn",
+       "person": "Finn"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just Finn and me",
+  "reading": {
+   "intent": "answer",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:00",
+     "end": "12:30",
+     "duration": 150,
+     "time_words": "from about 10 till half 12",
+     "approximate": true,
+     "where": [
+      "the playground"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my grandson Finn",
+       "person": "Finn"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my daughter drove me home, we were back by 6. had a sandwich for dinner and watched a football match on tv till 10, then bed",
+  "reading": {
+   "intent": "story",
+   "name": "Kees",
+   "new_activities": [
+    {
+     "label": "driving",
+     "refer_as": "the drive",
+     "type": "travel",
+     "importance": "major",
+     "description": "my daughter drove me home",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "back by 6",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "sandwich for dinner"
+     ],
+     "with_what": [
+      "football match on tv"
+     ],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching",
+     "refer_as": "the match",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a football match on tv",
+     "start": "18:30",
+     "end": "22:00",
+     "duration": 150,
+     "time_words": "till 10",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "football match on tv"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "22:00",
+     "end": "22:00",
+     "duration": null,
+     "time_words": "then bed",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "15:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 3",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my grandson Finn",
+       "person": "Finn"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "maybe half an hour, he loves them",
+  "reading": {
+   "intent": "answer",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "maybe half an hour",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "15 minutes, she had already left by then",
+  "reading": {
+   "intent": "answer",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": null,
+     "end": "18:15",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "washed up, fed the cat and read a bit",
+  "reading": {
+   "intent": "story",
+   "name": "Kees",
+   "new_activities": [
+    {
+     "label": "washing up",
+     "refer_as": "washing up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "washed up",
+     "start": "06:50",
+     "end": "07:00",
+     "duration": 10,
+     "time_words": "between breakfast and the bus ride",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "feeding the cat",
+     "refer_as": "feeding the cat",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "fed the cat",
+     "start": "07:00",
+     "end": "07:10",
+     "duration": 10,
+     "time_words": "between breakfast and the bus ride",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "reading",
+     "refer_as": "reading",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "read a bit",
+     "start": "07:10",
+     "end": "08:00",
+     "duration": 50,
+     "time_words": "between breakfast and the bus ride",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "10 minutes, the cat 5, and then I read until I had to leave for the bus",
+  "reading": {
+   "intent": "story",
+   "name": "Kees",
+   "new_activities": [
+    {
+     "label": "caring for pet",
+     "refer_as": "the cat",
+     "type": "pet_care",
+     "importance": "major",
+     "description": "caring for the cat",
+     "start": null,
+     "end": null,
+     "duration": 5,
+     "time_words": "5 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "the cat"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "06:50",
+     "end": "07:00",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in my armchair, alone. oh and I watched the football alone too, my daughter had gone home by then",
+  "reading": {
+   "intent": "answer",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "07:05",
+     "end": "08:00",
+     "duration": 55,
+     "time_words": "15 minutes, she had already left by then",
+     "approximate": false,
+     "where": [
+      "my armchair"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "that's right, thanks",
+  "reading": {
+   "intent": "nothing",
+   "name": "Kees",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

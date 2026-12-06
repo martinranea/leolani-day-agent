@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 import re
 from collections import defaultdict, deque
 from typing import Optional
@@ -37,13 +38,32 @@ class LLMService:
                     config_manager: ConfigurationManager):
         config = config_manager.get_config("cltl.llm")
         topic_object = config.get("topic_object") if "topic_object" in config else None
+        mode = config.get("mode") if "mode" in config else "chat"
+        if mode not in ("chat", "memory_preview", "day_dialogue", "day_agent"):
+            raise ValueError("Unknown LLM mode")
+        preview = None
+        if mode in ("memory_preview", "day_dialogue", "day_agent"):
+            from cltl.llm.day_preview import DayMemoryPreview
+            output = config.get("memory_dir")
+            if not output or "$" in output or not Path(output).is_absolute():
+                raise ValueError("Memory preview requires an absolute memory_dir")
+            if mode == "day_agent":
+                from cltl.llm.day_agent import DayAgent
+                preview = DayAgent(llm, output)
+            elif mode == "day_dialogue":
+                from cltl.llm.day_dialogue import DayDialogue
+                preview = DayDialogue(llm, output)
+            else:
+                preview = DayMemoryPreview(llm, output)
+            topic_object = None  # preview accepts text only
 
         return cls(config.get("topic_in"), config.get("topic_out"), topic_object,
-                   llm, event_bus, resource_manager)
+                   llm, event_bus, resource_manager, preview=preview)
 
     def __init__(self, input_topic: str, output_topic: str, object_topic: Optional[str], llm: LLM,
-                 event_bus: EventBus, resource_manager: ResourceManager):
+                 event_bus: EventBus, resource_manager: ResourceManager, preview=None):
         self._llm = llm
+        self._preview = preview
         self._event_bus = event_bus
         self._resource_manager = resource_manager
         self._input_topic = input_topic
@@ -85,7 +105,9 @@ class LLMService:
         scenario_id = extract_scenario_id(event)
         history = self._history[scenario_id]
 
-        if self._is_look_request(text, scenario_id):
+        if self._preview is not None:
+            response = self._preview.respond(scenario_id, text)
+        elif self._is_look_request(text, scenario_id):
             response = self._last_description.get(scenario_id) or NOTHING_SEEN
         else:
             response = self._llm.respond(text, list(history), self._observations.get(scenario_id, []))

@@ -1,0 +1,826 @@
+[
+ {
+  "text": "Henk",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "7",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "07:00",
+     "end": null,
+     "duration": null,
+     "time_words": "7",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "tea and the newspaper till 8, then the garden all morning, pruning roses",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "drinking tea",
+     "refer_as": "tea",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "drank tea and read the newspaper",
+     "start": "07:00",
+     "end": "08:00",
+     "duration": 60,
+     "time_words": "till 8",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "the newspaper"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "gardening",
+     "refer_as": "the garden",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "worked in the garden all morning, pruning roses",
+     "start": "08:00",
+     "end": null,
+     "duration": null,
+     "time_words": "all morning",
+     "approximate": false,
+     "where": [
+      "garden"
+     ],
+     "what": [
+      "pruning roses"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "straight after getting up",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:00",
+     "end": null,
+     "duration": null,
+     "time_words": "straight after getting up",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "the newspaper"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen, alone, my wife sleeps late",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:00",
+     "end": "08:00",
+     "duration": 60,
+     "time_words": "straight after getting up",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "tea",
+      "newspaper"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife",
+       "person": "wife"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "till about 12. then lunch with Ria, soup",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:00",
+     "end": "12:00",
+     "duration": 120,
+     "time_words": "till about 12",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": true,
+     "start": "08:00",
+     "end": "12:00",
+     "duration": 240,
+     "time_words": "till about 12",
+     "approximate": true,
+     "where": [
+      "garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "half an hour or so. afternoon I napped an hour then walked the dog to the dike",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "napping",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "took a nap",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "napping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "walking the dog",
+     "refer_as": "the walk",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "walked the dog to the dike",
+     "start": "16:00",
+     "end": "16:30",
+     "duration": 30,
+     "time_words": "half an hour or so",
+     "approximate": true,
+     "where": [
+      "the dike"
+     ],
+     "what": [
+      "walking the dog"
+     ],
+     "with_what": [
+      "the dog"
+     ],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": null,
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "half an hour or so",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my chair in the living room. Ria was out at her sister's",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "12:30",
+     "end": "13:30",
+     "duration": 60,
+     "time_words": "till about 12. then lunch with Ria, soup",
+     "approximate": true,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "about an hour, the wind was strong",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [
+      "the dike"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just the dog",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [
+      "the dike"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the dog",
+       "person": "the dog"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Ria came back at 5, she cooked, we ate at 6. tv news, bed at 10",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "dog came back",
+     "refer_as": "Ria",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "Ria came back at 5",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "at 5",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking",
+     "type": "meal",
+     "importance": "major",
+     "description": "Ria cooked",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "we ate at 6",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "at 6",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching tv",
+     "refer_as": "watching tv",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "tv news",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "tv news",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "bed at 10",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "at 10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "half an hour",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "living room, yes with her. news was just half an hour, after that we did a crossword",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "watching news",
+     "refer_as": "the news",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watching news",
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "news"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "her"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "doing crossword",
+     "refer_as": "the crossword",
+     "type": "leisure",
+     "importance": "major",
+     "description": "doing crossword",
+     "start": "15:30",
+     "end": "16:00",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "crossword"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "her"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "18:30",
+     "end": "20:00",
+     "duration": 90,
+     "time_words": "news was just half an hour",
+     "approximate": false,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "crossword"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "an hour maybe, then read till bed",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "reading",
+     "refer_as": "the reading",
+     "type": "leisure",
+     "importance": "major",
+     "description": "read a book",
+     "start": "23:00",
+     "end": "00:00",
+     "duration": 60,
+     "time_words": "an hour maybe",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "19:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour maybe, then read till bed",
+     "approximate": true,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen table, together with Ria",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "19:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour maybe",
+     "approximate": true,
+     "where": [
+      "kitchen table"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "fixed the shed door, took most of the afternoon",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "fixing the shed door",
+     "refer_as": "the shed door fix",
+     "type": "household",
+     "importance": "major",
+     "description": "repaired the shed door",
+     "start": "12:00",
+     "end": "15:00",
+     "duration": 180,
+     "time_words": "took most of the afternoon",
+     "approximate": false,
+     "where": [
+      "the shed"
+     ],
+     "what": [
+      "the shed door"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "after the walk, until Ria came home at 5",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "in the shed, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "14:30",
+     "end": "17:00",
+     "duration": 150,
+     "time_words": "after the walk, until Ria came home at 5",
+     "approximate": false,
+     "where": [
+      "shed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "helped Ria set the table, chatted",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "setting the table",
+     "refer_as": "setting the table",
+     "type": "meal",
+     "importance": "major",
+     "description": "helped Ria set the table",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "setting the table"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "chatting",
+     "refer_as": "chatting",
+     "type": "social",
+     "importance": "major",
+     "description": "chatted",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "chatting"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "after the walk, until Ria came home at 5",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ria",
+       "person": "Ria"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "that's it, good night",
+  "reading": {
+   "intent": "finish",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

@@ -1,0 +1,850 @@
+[
+ {
+  "text": "hi, its Jonas",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "got up around 7.30, went for a run, maybe 40 min, showered and had breakfast w my flatmate Ruben. an hour later i was at the dentist, appointment was at 10",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "got up",
+     "start": "07:30",
+     "end": null,
+     "duration": null,
+     "time_words": "around 7.30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "getting up",
+     "refer_as": "the time I got up",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "got up around 7.30",
+     "start": "07:30",
+     "end": "07:30",
+     "duration": null,
+     "time_words": "around 7.30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "running",
+     "refer_as": "the run",
+     "type": "sport",
+     "importance": "minor",
+     "description": "went for a run",
+     "start": "07:30",
+     "end": null,
+     "duration": 40,
+     "time_words": "maybe 40 min",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had breakfast with my flatmate Ruben",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my flatmate Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "having breakfast",
+     "refer_as": "the breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had breakfast w my flatmate Ruben",
+     "start": "09:00",
+     "end": "09:30",
+     "duration": 30,
+     "time_words": "an hour later",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my flatmate Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dentist appointment",
+     "refer_as": "the dentist appointment",
+     "type": "health",
+     "importance": "major",
+     "description": "was at the dentist",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "an hour later, appointment was at 10",
+     "approximate": true,
+     "where": [
+      "dentist"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "going to the dentist",
+     "refer_as": "the dentist appointment",
+     "type": "health",
+     "importance": "major",
+     "description": "was at the dentist, appointment was at 10",
+     "start": "10:00",
+     "end": "10:00",
+     "duration": null,
+     "time_words": "appointment was at 10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "like 10 min after i got up",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:40",
+     "end": null,
+     "duration": 40,
+     "time_words": "like 10 min after i got up",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just around the park near my place, alone. Ruben doesnt do mornings lol",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:45",
+     "end": null,
+     "duration": null,
+     "time_words": "like 10 min after i got up",
+     "approximate": true,
+     "where": [
+      "park near my place"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "straight after the run, quick one, 10 min. then breakfast till about 9",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "run",
+     "refer_as": "the run",
+     "type": "sport",
+     "importance": "major",
+     "description": "ran for 10 minutes",
+     "start": "08:00",
+     "end": "08:10",
+     "duration": 10,
+     "time_words": "straight after the run",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "07:50",
+     "end": null,
+     "duration": 10,
+     "time_words": "straight after the run, quick one, 10 min",
+     "approximate": false,
+     "where": [
+      "park near my place"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "ugh like 45 min, had a filling. biked there, took 15 min or so",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "filling",
+     "refer_as": "the filling",
+     "type": "health",
+     "importance": "major",
+     "description": "had a filling",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "filling"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:00",
+     "end": "10:45",
+     "duration": 45,
+     "time_words": "ugh like 45 min, had a filling",
+     "approximate": true,
+     "where": [
+      "dentist"
+     ],
+     "what": [
+      "filling"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no just me. after that i went to the office, worked on the website redesign till lunch. lunch was at 1 with Sanne and Bas from my team, at the thai place downstairs",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "went to the office",
+     "refer_as": "the office visit",
+     "type": "work",
+     "importance": "major",
+     "description": "worked on the website redesign",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the office"
+     ],
+     "what": [
+      "worked on the website redesign"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sanne",
+       "person": "Sanne"
+      },
+      {
+       "mention": "Bas",
+       "person": "Bas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "office work",
+     "refer_as": "the office work",
+     "type": "work",
+     "importance": "major",
+     "description": "worked on the website redesign",
+     "start": "10:00",
+     "end": "13:00",
+     "duration": 180,
+     "time_words": "till lunch",
+     "approximate": false,
+     "where": [
+      "office"
+     ],
+     "what": [
+      "website redesign"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sanne",
+       "person": "Sanne"
+      },
+      {
+       "mention": "Bas",
+       "person": "Bas"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch with Sanne and Bas at the thai place downstairs",
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "at 1",
+     "approximate": false,
+     "where": [
+      "thai place downstairs"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sanne",
+       "person": "Sanne"
+      },
+      {
+       "mention": "Bas",
+       "person": "Bas"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:00",
+     "end": "10:45",
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "dentist"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "mostly headphones on, but Sanne was there too. lunch took an hour, then i had a call with a client from 2 to 3 and fixed bugs for the rest of the afternoon, left around 5.30",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "call",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "major",
+     "description": "with a client from 2 to 3",
+     "start": "14:00",
+     "end": "15:00",
+     "duration": 60,
+     "time_words": "from 2 to 3",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "call"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "a client",
+       "person": "client"
+      }
+     ],
+     "alone": true
+    },
+    {
+     "label": "fixing bugs",
+     "refer_as": "fixing bugs",
+     "type": "work",
+     "importance": "major",
+     "description": "for the rest of the afternoon",
+     "start": "15:00",
+     "end": "17:30",
+     "duration": 150,
+     "time_words": "for the rest of the afternoon",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "fixing bugs"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "10:45",
+     "end": null,
+     "duration": 135,
+     "time_words": "worked on the website redesign till lunch",
+     "approximate": false,
+     "where": [
+      "the office"
+     ],
+     "what": [
+      "website redesign"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Sanne",
+       "person": "Sanne"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at my desk, Bas was in another meeting. then biked home, picked up groceries on the way, got home like 6.15",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "biking home",
+     "refer_as": "the bike ride home",
+     "type": "leisure",
+     "importance": "major",
+     "description": "rode a bike from the office to home",
+     "start": "18:00",
+     "end": "18:15",
+     "duration": 15,
+     "time_words": "picked up groceries on the way",
+     "approximate": false,
+     "where": [
+      "home",
+      "office"
+     ],
+     "what": [
+      "groceries"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "15:00",
+     "end": "20:30",
+     "duration": 150,
+     "time_words": "fixed bugs for the rest of the afternoon, left around 5.30",
+     "approximate": false,
+     "where": [
+      "my desk"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Bas",
+       "person": "Bas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "hmm just answered some emails on the couch i think",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "answering emails",
+     "refer_as": "answering emails",
+     "type": "study",
+     "importance": "minor",
+     "description": "answered some emails on the couch",
+     "start": "09:00",
+     "end": "09:45",
+     "duration": 45,
+     "time_words": "between breakfast and biking to dentist",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [
+      "emails"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "nah he'd already left for uni",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "09:00",
+     "end": "09:45",
+     "duration": 45,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "evening: cooked pasta, ate around 7 with Ruben, then we played FIFA for like 2 hours and i went to bed at 11.30",
+  "reading": {
+   "intent": "story",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "cooking pasta",
+     "refer_as": "cooking pasta",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked pasta",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate around 7 with Ruben",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "playing FIFA",
+     "refer_as": "playing FIFA",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "played FIFA for like 2 hours",
+     "start": null,
+     "end": null,
+     "duration": 120,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [
+      "FIFA"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "went to bed at 11.30",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "no, Ruben came home when it was almost ready",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 45,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "cooking pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "maybe half an hour, we ate in front of the tv",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked pasta and ate in front of the tv with Ruben",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "maybe half an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ruben",
+       "person": "Ruben"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "watched some youtube in bed, nothing special",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [
+    {
+     "label": "watching youtube",
+     "refer_as": "watching youtube",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched some youtube in bed",
+     "start": "21:30",
+     "end": "23:30",
+     "duration": 120,
+     "time_words": "between 9 and 11, before bed",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "youtube"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "nope, he stayed up gaming",
+  "reading": {
+   "intent": "answer",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "21:30",
+     "end": null,
+     "duration": 120,
+     "time_words": "21:30–23:30",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "thats it i think",
+  "reading": {
+   "intent": "nothing",
+   "name": "Jonas",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

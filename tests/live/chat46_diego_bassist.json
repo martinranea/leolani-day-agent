@@ -1,0 +1,879 @@
+[
+ {
+  "text": "yo whats up, im diego. i play bass in a wedding band",
+  "reading": {
+   "intent": "small_talk",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "late lol, like 11. had a gig last nite so i slept in. made eggs and coffee, ate on the balcony",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up late",
+     "start": "11:00",
+     "end": null,
+     "duration": null,
+     "time_words": "11.00",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "11:00",
+     "end": null,
+     "duration": null,
+     "time_words": "11.00",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after i got up, took me maybe 30 min cuz i was scrolling my phone the whole time",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "scrolling phone",
+     "refer_as": "scrolling my phone",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "scrolling phone",
+     "start": "00:00",
+     "end": "00:30",
+     "duration": 30,
+     "time_words": "right after i got up",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "scrolling phone"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "11:00",
+     "end": null,
+     "duration": 30,
+     "time_words": "right after i got up, took me maybe 30 min cuz i was scrolling my phone the whole time",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [
+      "eggs",
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nah solo, my gf was already at work. then i practiced bass for like 2 hours, new setlist for saturday",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "practiced bass",
+     "refer_as": "the bass practice",
+     "type": "hobby",
+     "importance": "major",
+     "description": "new setlist for saturday",
+     "start": null,
+     "end": null,
+     "duration": 120,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "bass"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "right after i got up, took me maybe 30 min",
+     "approximate": true,
+     "where": [
+      "balcony"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "loaded the van with my amp and cables and drove to the venue, its a castle thing outside utrecht, about 1 hour drive. soundcheck at 4",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "loading the van",
+     "refer_as": "the van loading",
+     "type": "leisure",
+     "importance": "major",
+     "description": "loaded the van with my amp and cables",
+     "start": "00:00",
+     "end": "01:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "amp",
+      "cables"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "the drive",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to the venue, its a castle thing outside utrecht",
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "about 1 hour drive",
+     "approximate": true,
+     "where": [
+      "outside utrecht"
+     ],
+     "what": [
+      "van",
+      "amp",
+      "cables"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "soundcheck",
+     "refer_as": "the soundcheck",
+     "type": "leisure",
+     "importance": "major",
+     "description": "soundcheck at 4",
+     "start": "16:00",
+     "end": "16:30",
+     "duration": 30,
+     "time_words": "at 4",
+     "approximate": false,
+     "where": [
+      "venue"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "nah more like 2, i had a quick shower first and ate a sandwich. loading was 20 min tops, left at 3",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a quick shower",
+     "start": "14:00",
+     "end": "14:20",
+     "duration": 20,
+     "time_words": "20 min tops",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating",
+     "refer_as": "the sandwich",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate a sandwich",
+     "start": "14:20",
+     "end": "14:30",
+     "duration": 10,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "loading",
+     "refer_as": "loading",
+     "type": "household",
+     "importance": "major",
+     "description": "loading was 20 min tops",
+     "start": "14:30",
+     "end": "14:50",
+     "duration": 20,
+     "time_words": "20 min tops",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "loading"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "13:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min tops",
+     "approximate": false,
+     "where": [
+      "van"
+     ],
+     "what": [
+      "amp",
+      "cables"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after practice, 10 min. sandwich took like 15. between loading and leaving i just chilled on the couch",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "practice",
+     "refer_as": "the practice",
+     "type": "sport",
+     "importance": "major",
+     "description": "had practice",
+     "start": "16:00",
+     "end": "16:10",
+     "duration": 10,
+     "time_words": "right after practice",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "10 min. sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "chilling",
+     "refer_as": "chilling on the couch",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "chilled on the couch",
+     "start": "16:10",
+     "end": "16:25",
+     "duration": 15,
+     "time_words": "between loading and leaving",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "13:30",
+     "end": null,
+     "duration": 10,
+     "time_words": "right after practice, 10 min",
+     "approximate": false,
+     "where": [
+      "van"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen, alone. the chilling was till i left obviously",
+  "reading": {
+   "intent": "answer",
+   "name": "Diego",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "13:40",
+     "end": null,
+     "duration": 15,
+     "time_words": "a quick sandwich",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the street in front of my place, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Diego",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min tops",
+     "approximate": false,
+     "where": [
+      "the street in front of my place"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "soundcheck was like 45 min with the whole band, then we had dinner at the venue, they gave us pasta. gig started at 8 and we played till 1:30 with breaks",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "soundcheck",
+     "refer_as": "the soundcheck",
+     "type": "hobby",
+     "importance": "major",
+     "description": "soundcheck with the whole band",
+     "start": "16:45",
+     "end": "17:30",
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "the venue"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the band"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "dinner at the venue, they gave us pasta",
+     "start": "17:30",
+     "end": "18:00",
+     "duration": 30,
+     "time_words": "30 min",
+     "approximate": false,
+     "where": [
+      "the venue"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the band"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "gig",
+     "refer_as": "the gig",
+     "type": "hobby",
+     "importance": "major",
+     "description": "gig started at 8 and we played till 1:30 with breaks",
+     "start": "20:00",
+     "end": "01:30",
+     "duration": 210,
+     "time_words": "from 8 to 1:30",
+     "approximate": false,
+     "where": [
+      "the venue"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the band"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": null,
+     "end": "20:45",
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "venue"
+     ],
+     "what": [
+      "soundcheck"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the whole band"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "14:20",
+     "end": "15:00",
+     "duration": 40,
+     "time_words": "till i left obviously",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "dinner at the venue, they gave us pasta",
+     "approximate": false,
+     "where": [
+      "venue"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the whole band"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone yeah",
+  "reading": {
+   "intent": "answer",
+   "name": "Diego",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "dinner was 30 min. after that we just hung out backstage till the gig",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "had dinner",
+     "start": "18:30",
+     "end": "19:00",
+     "duration": 30,
+     "time_words": "was 30 min.",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "hang out",
+     "refer_as": "hanging out",
+     "type": "leisure",
+     "importance": "major",
+     "description": "just hung out",
+     "start": "19:00",
+     "end": "21:00",
+     "duration": 120,
+     "time_words": "till the gig",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "16:45",
+     "end": null,
+     "duration": 30,
+     "time_words": "30 min",
+     "approximate": false,
+     "where": [
+      "venue"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yep the band. after the gig we packed up, took forever, like 45 min, then i drove home and was in bed around 3:30",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "driving home",
+     "refer_as": "driving home",
+     "type": "leisure",
+     "importance": "major",
+     "description": "drove after packing up from the gig",
+     "start": "03:30",
+     "end": "03:30",
+     "duration": null,
+     "time_words": "around",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed after driving home",
+     "start": "03:30",
+     "end": "03:30",
+     "duration": null,
+     "time_words": "around",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "16:45",
+     "end": null,
+     "duration": 165,
+     "time_words": "around 17:15",
+     "approximate": false,
+     "where": [
+      "backstage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the band"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at the castle, with the band ofc. the drive home was an hour, then i ate some leftover pasta in the kitchen before bed",
+  "reading": {
+   "intent": "story",
+   "name": "Diego",
+   "new_activities": [
+    {
+     "label": "drive home",
+     "refer_as": "the drive home",
+     "type": "leisure",
+     "importance": "major",
+     "description": "a drive from the castle to home",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "leftover pasta"
+     ],
+     "with_what": [
+      "pasta"
+     ],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eat",
+     "refer_as": "eating leftover pasta",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating leftover pasta in the kitchen",
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "before bed",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "leftover pasta"
+     ],
+     "with_what": [
+      "pasta"
+     ],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "go to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "going to bed",
+     "start": "20:30",
+     "end": "21:00",
+     "duration": 30,
+     "time_words": "before bed",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "20:00",
+     "end": null,
+     "duration": 330,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the castle"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the whole band"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "same, castle with the band",
+  "reading": {
+   "intent": "answer",
+   "name": "Diego",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "01:30",
+     "end": null,
+     "duration": 45,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "castle"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole band",
+       "person": "the whole band"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, like 15 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Diego",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "nope thats it. night",
+  "reading": {
+   "intent": "finish",
+   "name": "Diego",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

@@ -1,0 +1,585 @@
+[
+ {
+  "text": "Good evening. My name is Henk.",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I woke up at 6:30, as I always do. My wife Truus was still asleep, so I made coffee and sat in the conservatory with the newspaper until about 7:30.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 6:30",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "at 6:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "prepared coffee",
+     "start": "06:30",
+     "end": "07:30",
+     "duration": 60,
+     "time_words": "until about 7:30",
+     "approximate": true,
+     "where": [
+      "conservatory"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "at 6:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Straight after getting up. The coffee machine is slow, perhaps ten minutes.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "making coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "waiting for the coffee machine to brew",
+     "start": "08:00",
+     "end": "08:10",
+     "duration": 10,
+     "time_words": "ten minutes",
+     "approximate": false,
+     "where": [
+      "coffee machine"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:40",
+     "end": null,
+     "duration": 10,
+     "time_words": "straight after getting up. The coffee machine is slow, perhaps ten minutes",
+     "approximate": false,
+     "where": [
+      "conservatory"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "No, alone, as I said Truus was asleep. Then we had breakfast together at 8, boiled eggs and rye bread.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "breakfast",
+     "refer_as": "the breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "boiled eggs and rye bread",
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "together",
+     "approximate": false,
+     "where": [
+      "together"
+     ],
+     "what": [
+      "boiled eggs",
+      "rye bread"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:30",
+     "end": "06:40",
+     "duration": 10,
+     "time_words": "straight after getting up",
+     "approximate": false,
+     "where": [
+      "conservatory"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "half an hour. Afterwards I worked in the vegetable garden, the leeks needed digging up. That took the whole morning, until lunch at 12:30.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "working in the vegetable garden",
+     "refer_as": "the work in the garden",
+     "type": "hobby",
+     "importance": "major",
+     "description": "digging up leeks",
+     "start": "09:30",
+     "end": "12:30",
+     "duration": 180,
+     "time_words": "the whole morning",
+     "approximate": false,
+     "where": [
+      "vegetable garden"
+     ],
+     "what": [
+      "digging up leeks"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": null,
+     "end": "08:30",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "boiled eggs and rye bread"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone, Truus does not like the garden much. Lunch was at home with her, soup and a sandwich, maybe 45 minutes. After that I had a nap on the sofa until about 3.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "soup and a sandwich",
+     "start": "12:45",
+     "end": "13:30",
+     "duration": 45,
+     "time_words": "maybe 45 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "soup",
+      "a sandwich"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "her",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "nap",
+     "refer_as": "nap",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "on the sofa",
+     "start": "13:30",
+     "end": "15:00",
+     "duration": 90,
+     "time_words": "until about 3",
+     "approximate": true,
+     "where": [
+      "sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "08:30",
+     "end": null,
+     "duration": 240,
+     "time_words": "until lunch at 12:30",
+     "approximate": false,
+     "where": [
+      "vegetable garden"
+     ],
+     "what": [
+      "digging up leeks"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "12:30",
+     "end": null,
+     "duration": 45,
+     "time_words": "soup and a sandwich",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Then I cycled to the allotment club for the board meeting, it started at 3:30 and went on till 5. Jan and Wim were there too.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "cycling to the allotment club",
+     "refer_as": "the cycling",
+     "type": "travel",
+     "importance": "minor",
+     "description": "cycled to the allotment club for the board meeting",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "allotment club"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:30",
+     "end": null,
+     "duration": 120,
+     "time_words": "3:30 to 5",
+     "approximate": false,
+     "where": [
+      "allotment club"
+     ],
+     "what": [
+      "board meeting"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Jan",
+       "person": "Jan"
+      },
+      {
+       "mention": "Wim",
+       "person": "Wim"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I cycled home, and Truus had made stamppot with sausage, we ate around 6. Then we watched the news and a quiz on television until 9:30, and I went to bed at 10.",
+  "reading": {
+   "intent": "story",
+   "name": "Henk",
+   "new_activities": [
+    {
+     "label": "cycling home",
+     "refer_as": "the cycling",
+     "type": "travel",
+     "importance": "minor",
+     "description": "cycled home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "allotment club",
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate stamppot with sausage at home with Truus",
+     "start": "18:00",
+     "end": "19:30",
+     "duration": 90,
+     "time_words": "around 6",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "stamppot with sausage"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating stamppot with sausage",
+     "refer_as": "eating stamppot with sausage",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate stamppot with sausage",
+     "start": "18:30",
+     "end": "19:00",
+     "duration": 30,
+     "time_words": "ate around 6",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "stamppot with sausage"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching TV",
+     "refer_as": "watching TV",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched the news and a quiz on television",
+     "start": "19:30",
+     "end": "21:30",
+     "duration": 120,
+     "time_words": "until 9:30",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "the news",
+      "a quiz"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching news and a quiz on television",
+     "refer_as": "watching news and a quiz on television",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched news and a quiz on television",
+     "start": "19:00",
+     "end": "21:30",
+     "duration": 150,
+     "time_words": "watched the news and a quiz on television until 9:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "watching news and a quiz on television"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "went to bed",
+     "start": "21:30",
+     "end": null,
+     "duration": null,
+     "time_words": "at 10",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "About an hour, we are slow eaters.",
+  "reading": {
+   "intent": "answer",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "About an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "stamppot with sausage"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Truus",
+       "person": "Truus"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "No, that is all. Thank you, young man.",
+  "reading": {
+   "intent": "finish",
+   "name": "Henk",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

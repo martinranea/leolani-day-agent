@@ -1,0 +1,777 @@
+[
+ {
+  "text": "hi, it's Pieter",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Pieter",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "night shift baker here, so my day is upside down: I got up at 2:15 am, biked to the bakery in 10 minutes, started the dough at 2:30 with Femke and the oven was going by 4",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "biking to the bakery",
+     "refer_as": "biking to the bakery",
+     "type": "sport",
+     "importance": "major",
+     "description": "biked to the bakery in 10 minutes",
+     "start": "02:15",
+     "end": "02:25",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "biked to the bakery"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "got up at 2:15 am",
+     "start": "02:15",
+     "end": null,
+     "duration": null,
+     "time_words": "2:15 am",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "starting the dough",
+     "refer_as": "starting the dough",
+     "type": "work",
+     "importance": "major",
+     "description": "started the dough with Femke",
+     "start": "02:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [
+      "started the dough"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "operating the oven",
+     "refer_as": "operating the oven",
+     "type": "work",
+     "importance": "major",
+     "description": "oven was going",
+     "start": "04:00",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [
+      "operating the oven"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "02:15",
+     "end": null,
+     "duration": null,
+     "time_words": "2:15 am",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "the dough took until about 3:45, then we shaped the loaves for half an hour, and we baked from 4 till 7, with a coffee break at 5:30 on the bench outside",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "shaping the loaves",
+     "refer_as": "shaping the loaves",
+     "type": "hobby",
+     "importance": "major",
+     "description": "we shaped the loaves for half an hour",
+     "start": "15:45",
+     "end": "16:15",
+     "duration": 30,
+     "time_words": "until about 3:45",
+     "approximate": true,
+     "where": [
+      "bench outside"
+     ],
+     "what": [
+      "loaves"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "coffee break",
+     "refer_as": "coffee break",
+     "type": "leisure",
+     "importance": "major",
+     "description": "we had a coffee break at 5:30 on the bench outside",
+     "start": "17:30",
+     "end": "17:45",
+     "duration": 15,
+     "time_words": "at 5:30",
+     "approximate": false,
+     "where": [
+      "bench outside"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "02:30",
+     "end": "03:45",
+     "duration": 115,
+     "time_words": "until about 3:45",
+     "approximate": true,
+     "where": [
+      "bakery"
+     ],
+     "what": [
+      "dough"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes Femke, at the big table in the back. oh wait, I got that wrong, the shaping was only 15 minutes. the break was 20 minutes and I had a croissant and an espresso",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "shaping",
+     "refer_as": "the shaping",
+     "type": "hobby",
+     "importance": "major",
+     "description": "shaping something",
+     "start": "15:00",
+     "end": "15:15",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "the big table in the back"
+     ],
+     "what": [
+      "croissant",
+      "espresso"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "break",
+     "refer_as": "the break",
+     "type": "leisure",
+     "importance": "major",
+     "description": "taking a break",
+     "start": "15:15",
+     "end": "15:35",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [
+      "the big table in the back"
+     ],
+     "what": [
+      "croissant",
+      "espresso"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": true,
+     "start": "03:45",
+     "end": "04:15",
+     "duration": 15,
+     "time_words": "shaping was only 15 minutes",
+     "approximate": false,
+     "where": [
+      "big table in the back"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event6",
+     "correction": true,
+     "start": "05:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "coffee break was 20 minutes",
+     "approximate": false,
+     "where": [
+      "bench outside"
+     ],
+     "what": [
+      "croissant",
+      "espresso"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at the bakery, Femke was there and our boss Ruud came in at 6. after the oven I cleaned up until 7:30, biked home, slept from 8 to 2 in the afternoon, and then had a big lunch with my wife Ilse around 2:30",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "cleaning up",
+     "refer_as": "cleaning up",
+     "type": "household",
+     "importance": "major",
+     "description": "cleaned up after the oven",
+     "start": "06:30",
+     "end": "07:30",
+     "duration": 60,
+     "time_words": "after the oven",
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [
+      "cleaning up"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "biking home",
+     "refer_as": "biking home",
+     "type": "leisure",
+     "importance": "major",
+     "description": "biked home",
+     "start": "07:30",
+     "end": "08:00",
+     "duration": 30,
+     "time_words": "biked home",
+     "approximate": false,
+     "where": [
+      "bakery",
+      "back home"
+     ],
+     "what": [
+      "biking"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "slept",
+     "start": "08:00",
+     "end": "14:00",
+     "duration": 600,
+     "time_words": "slept from 8 to 2 in the afternoon",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "sleeping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had a big lunch",
+     "start": "14:30",
+     "end": "15:00",
+     "duration": 30,
+     "time_words": "had a big lunch with my wife Ilse around 2:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "lunch"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Ilse",
+       "person": "Ilse"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "04:00",
+     "end": "07:00",
+     "duration": 180,
+     "time_words": "from 4 till 7",
+     "approximate": false,
+     "where": [
+      "bakery"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      },
+      {
+       "mention": "Ruud",
+       "person": "Ruud"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Ruud wasn't really at the break, I was alone there. after lunch Ilse and I took the dog to the vet at 4, it took an hour because of the waiting room, then I did groceries at the Albert Heijn on my own and cooked stamppot for dinner at 6:30",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "coffee break",
+     "refer_as": "the coffee break",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "was alone during the coffee break",
+     "start": "05:30",
+     "end": "05:50",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [
+      "bench outside"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking the dog to the vet",
+     "refer_as": "taking the dog to the vet",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "took the dog to the vet with Ilse",
+     "start": "16:00",
+     "end": "17:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "vet"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Ilse",
+       "person": "Ilse"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "groceries",
+     "refer_as": "groceries",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "did groceries at Albert Heijn on own",
+     "start": "17:00",
+     "end": "18:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "Albert Heijn"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "doing groceries",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "major",
+     "description": "did groceries at the Albert Heijn",
+     "start": "18:30",
+     "end": "19:30",
+     "duration": 60,
+     "time_words": "then",
+     "approximate": false,
+     "where": [
+      "Albert Heijn"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "cooking stamppot",
+     "refer_as": "cooking stamppot",
+     "type": "household",
+     "importance": "minor",
+     "description": "cooked stamppot at home",
+     "start": "18:30",
+     "end": "19:30",
+     "duration": 60,
+     "time_words": "about 20 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "stamppot"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": true,
+     "start": "05:30",
+     "end": "05:50",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [
+      "bench outside"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, in the bakery kitchen",
+  "reading": {
+   "intent": "answer",
+   "name": "Pieter",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "07:00",
+     "end": "07:30",
+     "duration": 30,
+     "time_words": "from 7 to 7:30",
+     "approximate": false,
+     "where": [
+      "bakery kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "the groceries were right after the vet, maybe 40 minutes, and then I biked home",
+  "reading": {
+   "intent": "answer",
+   "name": "Pieter",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "an hour. cooking was 40 minutes, we ate at 7:10 at the kitchen table, Ilse and me and her brother Joost who dropped by, and I was in bed by 8:30 because the alarm goes at 2 again",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "cooking",
+     "refer_as": "cooking",
+     "type": "meal",
+     "importance": "major",
+     "description": "preparing food for the meal",
+     "start": "19:30",
+     "end": "20:10",
+     "duration": 40,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "kitchen table"
+     ],
+     "what": [
+      "food"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ilse",
+       "person": "Ilse"
+      },
+      {
+       "mention": "her brother Joost",
+       "person": "Joost"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "the meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "sharing the prepared food",
+     "start": "20:10",
+     "end": "20:30",
+     "duration": 20,
+     "time_words": "we ate at 7:10",
+     "approximate": false,
+     "where": [
+      "kitchen table"
+     ],
+     "what": [
+      "food"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ilse",
+       "person": "Ilse"
+      },
+      {
+       "mention": "her brother Joost",
+       "person": "Joost"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "preparing for sleep",
+     "start": "20:30",
+     "end": "20:30",
+     "duration": null,
+     "time_words": "I was in bed by 8:30",
+     "approximate": false,
+     "where": [
+      "bedroom"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Ilse",
+       "person": "Ilse"
+      },
+      {
+       "mention": "her brother Joost",
+       "person": "Joost"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in our kitchen, alone, Ilse was walking the dog. dinner was only 40 minutes, after that we watched the news until about 8:20",
+  "reading": {
+   "intent": "story",
+   "name": "Pieter",
+   "new_activities": [
+    {
+     "label": "watching the news",
+     "refer_as": "watching the news",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched the news",
+     "start": "20:20",
+     "end": "20:20",
+     "duration": null,
+     "time_words": "until about 8:20",
+     "approximate": true,
+     "where": [
+      "our kitchen"
+     ],
+     "what": [
+      "watching the news"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "18:30",
+     "end": "19:10",
+     "duration": 40,
+     "time_words": "40 minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "cooking stamppot"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ilse",
+       "person": "Ilse"
+      },
+      {
+       "mention": "her brother Joost",
+       "person": "Joost"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the couch with Ilse, Joost had gone home by then",
+  "reading": {
+   "intent": "answer",
+   "name": "Pieter",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "nope, that's it, goodnight",
+  "reading": {
+   "intent": "finish",
+   "name": "Pieter",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

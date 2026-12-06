@@ -1,0 +1,1141 @@
+[
+ {
+  "text": "Anna",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "alarm at 5:10, I made coffee, drove to the hospital at 5:40 and my shift started at 6:30, the handover took 20 minutes and then I did the morning rounds with Dr. Patel until 9",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up to alarm at 5:10",
+     "start": "05:10",
+     "end": null,
+     "duration": null,
+     "time_words": "alarm at 5:10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "setting alarm",
+     "refer_as": "the alarm",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "set the alarm at 5:10",
+     "start": "05:10",
+     "end": "05:10",
+     "duration": null,
+     "time_words": "at 5:10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "made coffee",
+     "start": "05:40",
+     "end": "05:40",
+     "duration": null,
+     "time_words": "at 5:40",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving to the hospital",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to the hospital at 5:40",
+     "start": "05:40",
+     "end": null,
+     "duration": null,
+     "time_words": "drove to the hospital at 5:40",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shift",
+     "refer_as": "the shift",
+     "type": "work",
+     "importance": "major",
+     "description": "shift started at 6:30",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "shift started at 6:30",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "handover",
+     "refer_as": "the handover",
+     "type": "special",
+     "importance": "minor",
+     "description": "handover took 20 minutes",
+     "start": "06:50",
+     "end": "07:10",
+     "duration": 20,
+     "time_words": "20 minutes",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "morning rounds",
+     "refer_as": "morning rounds",
+     "type": "work",
+     "importance": "major",
+     "description": "did the morning rounds with Dr. Patel until 9",
+     "start": "07:10",
+     "end": "09:00",
+     "duration": 110,
+     "time_words": "until 9",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Dr. Patel",
+       "person": "Dr. Patel"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after the alarm, I drank it standing in the kitchen, maybe 15 minutes, then I got dressed",
+  "reading": {
+   "intent": "story",
+   "name": null,
+   "new_activities": [
+    {
+     "label": "getting dressed",
+     "refer_as": "getting dressed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "got dressed",
+     "start": "07:00",
+     "end": null,
+     "duration": null,
+     "time_words": "then",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:10",
+     "end": null,
+     "duration": 15,
+     "time_words": "right after the alarm, I drank it standing in the kitchen",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, everyone was asleep. oh and actually I left at 5:45, not 5:40, the drive is about 25 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "leaving",
+     "refer_as": "the leaving",
+     "type": "travel",
+     "importance": "major",
+     "description": "left the place",
+     "start": "05:45",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": true,
+     "start": "05:15",
+     "end": null,
+     "duration": 15,
+     "time_words": "right after the alarm, I drank it standing in the kitchen, maybe 15 minutes",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event3",
+     "correction": true,
+     "start": "05:45",
+     "end": null,
+     "duration": 25,
+     "time_words": "actually I left at 5:45, the drive is about 25 minutes",
+     "approximate": true,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "a 12 hour shift, until 6:30 pm. after the rounds I gave medication until 11, lunch break at 12:30 in the cafeteria with my colleague Jenny for half an hour, then I admitted two new patients and wrote reports until the evening handover at 6",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "12 hour shift",
+     "refer_as": "the shift",
+     "type": "work",
+     "importance": "major",
+     "description": "worked for 12 hours",
+     "start": "13:30",
+     "end": "19:30",
+     "duration": null,
+     "time_words": "until 6:30 pm",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [
+      "gave medication",
+      "admitted patients",
+      "wrote reports"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "morning rounds",
+     "refer_as": "the rounds",
+     "type": "work",
+     "importance": "major",
+     "description": "performed morning rounds",
+     "start": "13:30",
+     "end": "14:30",
+     "duration": null,
+     "time_words": "after the rounds",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "lunch break",
+     "refer_as": "lunch break",
+     "type": "meal",
+     "importance": "minor",
+     "description": "took a lunch break",
+     "start": "12:30",
+     "end": "13:00",
+     "duration": 30,
+     "time_words": "at 12:30 in the cafeteria with my colleague Jenny for half an hour",
+     "approximate": false,
+     "where": [
+      "hospital cafeteria"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my colleague Jenny",
+       "person": "Jenny"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "admitted new patients",
+     "refer_as": "admitting new patients",
+     "type": "work",
+     "importance": "major",
+     "description": "admitted two new patients",
+     "start": "13:00",
+     "end": "16:00",
+     "duration": null,
+     "time_words": "then I admitted two new patients and wrote reports until the evening handover at 6",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [
+      "admitted patients",
+      "wrote reports"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "evening handover",
+     "refer_as": "evening handover",
+     "type": "work",
+     "importance": "major",
+     "description": "participated in the evening handover",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": null,
+     "time_words": "at 6",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "14:30",
+     "end": null,
+     "duration": null,
+     "time_words": "a 12 hour shift, until 6:30 pm",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "the whole team, mostly with Jenny and Marco",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "06:30",
+     "end": null,
+     "duration": 720,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole team",
+       "person": "the whole team"
+      },
+      {
+       "mention": "Jenny",
+       "person": "Jenny"
+      },
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the nurses station with the night nurse, Tom",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "06:30",
+     "end": "06:50",
+     "duration": 20,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "nurses station"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the night nurse, Tom",
+       "person": "Tom"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, just me and the patients. between 11 and lunch I had a quick break and called my daughter",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "working with patients",
+     "refer_as": "the work with patients",
+     "type": "work",
+     "importance": "major",
+     "description": "interacting with patients",
+     "start": "11:00",
+     "end": "13:00",
+     "duration": null,
+     "time_words": "between 11 and lunch",
+     "approximate": true,
+     "where": [
+      "the hospital"
+     ],
+     "what": [
+      "patients"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking a break",
+     "refer_as": "the break",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "having a quick break",
+     "start": "12:00",
+     "end": "12:15",
+     "duration": 15,
+     "time_words": "I had a quick break",
+     "approximate": false,
+     "where": [
+      "the hospital"
+     ],
+     "what": [
+      "break"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "calling my daughter",
+     "refer_as": "the call with my daughter",
+     "type": "social",
+     "importance": "minor",
+     "description": "calling my daughter",
+     "start": "12:15",
+     "end": "12:30",
+     "duration": 15,
+     "time_words": "I called my daughter",
+     "approximate": false,
+     "where": [
+      "the hospital"
+     ],
+     "what": [
+      "call"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my daughter",
+       "person": "my daughter"
+      }
+     ],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "between 11 and lunch",
+     "approximate": true,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "about 30 minutes, 11 to 11:30 in the break room. I called my daughter at 11:15 for like 10 minutes, she had a fever so she stayed home with my husband",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "about 30 minutes, 11 to 11:30 in the break room",
+     "approximate": true,
+     "where": [
+      "break room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the break room, I was alone there",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "being alone",
+     "refer_as": "being alone",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "in the break room",
+     "start": "12:00",
+     "end": "12:15",
+     "duration": 15,
+     "time_words": "in the break room",
+     "approximate": false,
+     "where": [
+      "break room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "about 2 hours, both of them were elderly patients with pneumonia. then the reports until the handover",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "reviewing reports",
+     "refer_as": "the reports",
+     "type": "work",
+     "importance": "major",
+     "description": "going through the medical reports of the patients",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "about 2 hours",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "13:00",
+     "end": null,
+     "duration": 120,
+     "time_words": "about 2 hours",
+     "approximate": true,
+     "where": [
+      "hospital"
+     ],
+     "what": [
+      "elderly patients with pneumonia"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "with Marco, he helped me with the admissions. the reports I did alone at the nurses station",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "helping",
+     "refer_as": "the help",
+     "type": "work",
+     "importance": "major",
+     "description": "helped me with the admissions",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the nurses station"
+     ],
+     "what": [
+      "admissions"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "nurses station"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "until 6:30, then I drove home, got there at 7, my husband had made soup so we ate together with the kids at 7:30, I bathed the little one and was in bed by 9:30",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "driving home",
+     "refer_as": "the drive home",
+     "type": "travel",
+     "importance": "major",
+     "description": "drove home",
+     "start": "18:30",
+     "end": "19:00",
+     "duration": 30,
+     "time_words": "until 6:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      },
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating together",
+     "refer_as": "the meal",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate together with the kids",
+     "start": "19:30",
+     "end": "19:30",
+     "duration": null,
+     "time_words": "at 7:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      },
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "bathing",
+     "refer_as": "the bath",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "bathed the little one",
+     "start": "21:30",
+     "end": "21:30",
+     "duration": null,
+     "time_words": "at 9:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "the little one"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "was in bed",
+     "start": "21:30",
+     "end": "21:30",
+     "duration": null,
+     "time_words": "at 9:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "18:00",
+     "end": "20:30",
+     "duration": 150,
+     "time_words": "until 6:30, then I drove home, got there at 7, my husband had made soup so we ate together with the kids at 7:30, I bathed the little one and was in bed by 9:30",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "husband"
+      },
+      {
+       "mention": "the kids",
+       "person": "kids"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "with Marco and the night nurses",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "until 6:30, then I drove home, got there at 7, my husband had made soup so we ate together with the kids at 7:30, I bathed the little one and was in bed by 9:30",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      },
+      {
+       "mention": "the night nurses",
+       "person": "the night nurses"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "maybe 40 minutes, then I gave Lucas his bath, he is 3",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "giving bath",
+     "refer_as": "giving Lucas his bath",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "gave Lucas his bath",
+     "start": "16:00",
+     "end": "16:40",
+     "duration": 40,
+     "time_words": "maybe 40 minutes",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "bath"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lucas",
+       "person": "Lucas"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 40,
+     "time_words": "maybe 40 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband, the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "half an hour, then I read him a story, put him to bed and watched some tv with my husband until I went to bed",
+  "reading": {
+   "intent": "story",
+   "name": "Anna",
+   "new_activities": [
+    {
+     "label": "reading a story",
+     "refer_as": "the story",
+     "type": "leisure",
+     "importance": "major",
+     "description": "read him a story",
+     "start": "21:30",
+     "end": "22:00",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "a story"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "putting to bed",
+     "refer_as": "putting him to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "put him to bed",
+     "start": "22:00",
+     "end": "22:00",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "him"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "watching tv",
+     "refer_as": "watching some tv",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched some tv with my husband",
+     "start": "22:00",
+     "end": "23:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "some tv"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "23:00",
+     "end": "23:00",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "20:10",
+     "end": "20:40",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "bathing Lucas"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "about 20 minutes, he fell asleep fast",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event19",
+     "correction": false,
+     "start": "20:40",
+     "end": null,
+     "duration": 20,
+     "time_words": "about 20 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lucas",
+       "person": "Lucas"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after the story, so around 9. the tv was from like 9:10 until I went to bed",
+  "reading": {
+   "intent": "answer",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event20",
+     "correction": false,
+     "start": "20:40",
+     "end": "21:00",
+     "duration": 20,
+     "time_words": "right after the story, so around 9",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "putting Lucas to bed"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, that's everything, thanks!",
+  "reading": {
+   "intent": "nothing",
+   "name": "Anna",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

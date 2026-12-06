@@ -1,0 +1,771 @@
+[
+ {
+  "text": "Hello, my name is Rosa, I am cleaner in the hospital",
+  "reading": {
+   "intent": "small_talk",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I wake up at 5 o'clock, very early. I take a shower and drink coffee, twenty minutes, and then I take the tram at 5:30",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 5 o'clock",
+     "start": "05:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 5 o'clock",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking a shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "taking a shower",
+     "start": "05:00",
+     "end": "05:15",
+     "duration": 15,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drinking coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "drinking coffee",
+     "start": "05:15",
+     "end": "05:30",
+     "duration": 15,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking the tram",
+     "refer_as": "the tram",
+     "type": "travel",
+     "importance": "major",
+     "description": "taking the tram",
+     "start": "05:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "05:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 5 o'clock",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "After I wake up, ten minutes shower and ten minutes coffee in the kitchen",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "a ten minute shower",
+     "start": "06:00",
+     "end": "06:10",
+     "duration": 10,
+     "time_words": "ten minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "make coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "a ten minute coffee in the kitchen",
+     "start": "06:10",
+     "end": "06:20",
+     "duration": 10,
+     "time_words": "ten minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:10",
+     "end": null,
+     "duration": 10,
+     "time_words": "ten minutes shower",
+     "approximate": false,
+     "where": [
+      "shower"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "No, alone, my husband is sleeping still. The tram is 25 minutes to the hospital, I start work at 6",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "05:10",
+     "end": null,
+     "duration": 10,
+     "time_words": "ten minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Until 2. First I clean the operating rooms with my colleague Fatima, then at 10 we have a break of fifteen minutes, then the corridors and the toilets",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "cleaning",
+     "refer_as": "the cleaning",
+     "type": "household",
+     "importance": "major",
+     "description": "clean the operating rooms",
+     "start": "14:00",
+     "end": "15:00",
+     "duration": 60,
+     "time_words": "Until 2.",
+     "approximate": false,
+     "where": [
+      "operating rooms"
+     ],
+     "what": [
+      "cleaning supplies"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my colleague Fatima",
+       "person": "Fatima"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "break",
+     "refer_as": "the break",
+     "type": "leisure",
+     "importance": "major",
+     "description": "have a break",
+     "start": "10:00",
+     "end": "10:15",
+     "duration": 15,
+     "time_words": "at 10",
+     "approximate": false,
+     "where": [
+      "operating rooms"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my colleague Fatima",
+       "person": "Fatima"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cleaning",
+     "refer_as": "the cleaning",
+     "type": "household",
+     "importance": "major",
+     "description": "clean the corridors and the toilets",
+     "start": "15:15",
+     "end": "16:00",
+     "duration": 45,
+     "time_words": "then the corridors and the toilets",
+     "approximate": false,
+     "where": [
+      "corridors",
+      "toilets"
+     ],
+     "what": [
+      "cleaning supplies"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my colleague Fatima",
+       "person": "Fatima"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "06:00",
+     "end": "14:00",
+     "duration": 800,
+     "time_words": "Until 2. First I clean the operating rooms with my colleague Fatima, then at 10 we have a break of fifteen minutes, then the corridors and the toilets",
+     "approximate": false,
+     "where": [
+      "hospital"
+     ],
+     "what": [
+      "cleaning operating rooms",
+      "cleaning corridors",
+      "cleaning toilets"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Fatima",
+       "person": "Fatima"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "After work I go home with the tram, I am home at 2:30. I eat soup and bread, then I sleep one hour on the sofa",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "going home",
+     "refer_as": "going home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "go home with the tram",
+     "start": "14:00",
+     "end": "14:30",
+     "duration": 30,
+     "time_words": "After work I go home with the tram, I am home at 2:30",
+     "approximate": false,
+     "where": [
+      "tram"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating soup and bread",
+     "type": "meal",
+     "importance": "major",
+     "description": "eat soup and bread",
+     "start": "14:30",
+     "end": "15:00",
+     "duration": 30,
+     "time_words": "I eat soup and bread",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "soup",
+      "bread"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "resting",
+     "refer_as": "resting on the sofa",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "sleep one hour on the sofa",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "then I sleep one hour on the sofa",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "sleep on the sofa",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "After work",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "on the sofa"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "half an hour maybe. My husband Luis was eating with me, he works nights",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour maybe",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "soup and bread"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband Luis",
+       "person": "Luis"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "At four I go to the supermarket, twenty minutes walking, and at six I cook dinner for the family. We eat at 7, with Luis and my son Mateo",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "going to the supermarket",
+     "refer_as": "the supermarket",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "go to the supermarket",
+     "start": "16:00",
+     "end": "16:20",
+     "duration": 20,
+     "time_words": "twenty minutes walking",
+     "approximate": false,
+     "where": [
+      "supermarket"
+     ],
+     "what": [
+      "soup",
+      "bread"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shopping",
+     "refer_as": "the trip to the supermarket",
+     "type": "shopping",
+     "importance": "major",
+     "description": "went to the supermarket",
+     "start": "16:00",
+     "end": "16:20",
+     "duration": 20,
+     "time_words": "twenty minutes walking",
+     "approximate": false,
+     "where": [
+      "the supermarket"
+     ],
+     "what": [
+      "groceries"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Luis",
+       "person": "Luis"
+      },
+      {
+       "mention": "my son Mateo",
+       "person": "Mateo"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cooking dinner",
+     "refer_as": "cooking dinner",
+     "type": "household",
+     "importance": "major",
+     "description": "cook dinner for the family",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "at six I cook dinner for the family",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Luis",
+       "person": "Luis"
+      },
+      {
+       "mention": "Mateo",
+       "person": "Mateo"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "meal",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked dinner for the family",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Luis",
+       "person": "Luis"
+      },
+      {
+       "mention": "my son Mateo",
+       "person": "Mateo"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "No, alone. I buy vegetables and chicken, I am back home at 5, then I watch a telenovela until 6",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "shopping",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "major",
+     "description": "buy vegetables and chicken",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "vegetables",
+      "chicken"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching TV",
+     "refer_as": "the telenovela",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watch a telenovela",
+     "start": "17:00",
+     "end": "18:00",
+     "duration": 60,
+     "time_words": "until 6",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "telenovela"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "16:00",
+     "end": null,
+     "duration": 20,
+     "time_words": "twenty minutes walking",
+     "approximate": false,
+     "where": [
+      "the supermarket"
+     ],
+     "what": [
+      "vegetables",
+      "chicken"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Right after I arrive, maybe twenty minutes in the shop. The walk back is also twenty minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "walking",
+     "refer_as": "the walk back",
+     "type": "leisure",
+     "importance": "major",
+     "description": "walked back",
+     "start": "09:40",
+     "end": "09:50",
+     "duration": 10,
+     "time_words": "the walk back is also twenty minutes",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "walking"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "16:00",
+     "end": null,
+     "duration": 20,
+     "time_words": "Right after I arrive, maybe twenty minutes in the shop",
+     "approximate": true,
+     "where": [
+      "supermarket"
+     ],
+     "what": [
+      "vegetables",
+      "chicken"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "In the Lidl near my house, alone. After dinner Mateo washes the dishes and I go to bed at 9:30, I am very tired",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "go to bed after dinner",
+     "start": "21:30",
+     "end": "21:30",
+     "duration": null,
+     "time_words": "at 9:30",
+     "approximate": false,
+     "where": [
+      "my house"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "16:20",
+     "end": null,
+     "duration": 20,
+     "time_words": "right after I arrive, maybe twenty minutes in the shop",
+     "approximate": true,
+     "where": [
+      "Lidl near my house"
+     ],
+     "what": [
+      "vegetables",
+      "chicken"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Yes that is all, thank you",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "In the kitchen, alone, Mateo was doing homework in his room",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mateo",
+       "person": "Mateo"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ }
+]

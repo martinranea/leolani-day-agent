@@ -1,0 +1,910 @@
+[
+ {
+  "text": "heyy im mei",
+  "reading": {
+   "intent": "small_talk",
+   "name": "mei",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "like 10ish? had no class til 13:00 so i slept in lol. made toast and coffee and watched an episode of a kdrama",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "like 10ish",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "slept",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "slept in",
+     "start": "10:00",
+     "end": "13:00",
+     "duration": 180,
+     "time_words": "like 10ish to 13:00",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "made toast and coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watched",
+     "refer_as": "the kdrama",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched an episode of a kdrama",
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "made toast and coffee and watched an episode of a kdrama",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "like 10ish",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "right after i got up, 20 min maybe. then the episode was like an hour, then i biked to campus for my 1pm lecture",
+  "reading": {
+   "intent": "story",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "getting up",
+     "refer_as": "the morning",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "woke up",
+     "start": "08:00",
+     "end": "08:20",
+     "duration": 20,
+     "time_words": "right after i got up",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watching an episode",
+     "refer_as": "the episode",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a show",
+     "start": "08:20",
+     "end": "09:20",
+     "duration": 60,
+     "time_words": "then the episode was like an hour",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "biking to campus",
+     "refer_as": "the bike ride",
+     "type": "leisure",
+     "importance": "major",
+     "description": "rode a bike to campus",
+     "start": "09:20",
+     "end": "09:40",
+     "duration": 20,
+     "time_words": "then i biked to campus",
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [
+      "biked"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "attending a lecture",
+     "refer_as": "the lecture",
+     "type": "study",
+     "importance": "major",
+     "description": "attended a lecture",
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "for my 1pm lecture",
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [
+      "attended"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": 20,
+     "time_words": "right after i got up, 20 min maybe",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "toast",
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in my room at the dorm, alone. my roommate was still asleep haha",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:00",
+     "end": "10:20",
+     "duration": 20,
+     "time_words": "right after i got up, 20 min maybe",
+     "approximate": true,
+     "where": [
+      "my room at the dorm"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yep same, in bed with my laptop. the bike ride is 15 min. oh wait no, i actually left at 12:30 not right after the episode, i showered first",
+  "reading": {
+   "intent": "story",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "bike ride",
+     "refer_as": "the bike ride",
+     "type": "hobby",
+     "importance": "major",
+     "description": "15 min ride",
+     "start": "12:30",
+     "end": "12:45",
+     "duration": 15,
+     "time_words": "left at 12:30",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "bike ride"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "shower",
+     "start": "12:00",
+     "end": "12:30",
+     "duration": 30,
+     "time_words": "showered first",
+     "approximate": false,
+     "where": [
+      "bathroom"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "bed",
+     "refer_as": "in bed",
+     "type": "leisure",
+     "importance": "major",
+     "description": "with my laptop",
+     "start": "23:00",
+     "end": null,
+     "duration": null,
+     "time_words": "in bed with my laptop",
+     "approximate": false,
+     "where": [
+      "bedroom"
+     ],
+     "what": [
+      "laptop"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "12:30",
+     "end": null,
+     "duration": null,
+     "time_words": "15 min",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "around 12, it was quick. before that i just scrolled tiktok in bed tbh",
+  "reading": {
+   "intent": "story",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "scrolling TikTok",
+     "refer_as": "scrolling TikTok",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "scrolled through TikTok in bed",
+     "start": "12:00",
+     "end": "12:15",
+     "duration": 15,
+     "time_words": "around 12, it was quick",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "scrolling TikTok"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": true,
+     "start": "12:00",
+     "end": null,
+     "duration": 10,
+     "time_words": "around 12, it was quick",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "11:20",
+     "end": null,
+     "duration": 40,
+     "time_words": "around 11:20, 40 min",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "2 hours, macroeconomics. sat with Femke and Yara like always. after that we got bubble tea and i went back to the dorm around 4 to study for my midterm until dinner",
+  "reading": {
+   "intent": "story",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "scrolling TikTok",
+     "refer_as": "scrolling TikTok",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "scrolled TikTok in bed",
+     "start": "11:20",
+     "end": "12:00",
+     "duration": 40,
+     "time_words": "around 12, it was quick",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a quick shower",
+     "start": "12:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 12",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "lecture",
+     "refer_as": "the lecture",
+     "type": "study",
+     "importance": "major",
+     "description": "attended a 2-hour macroeconomics lecture",
+     "start": "13:00",
+     "end": "15:00",
+     "duration": 120,
+     "time_words": "2 hours, macroeconomics",
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [
+      "macroeconomics"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      },
+      {
+       "mention": "Yara",
+       "person": "Yara"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "bubble tea",
+     "refer_as": "bubble tea",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "got bubble tea with Femke and Yara",
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [
+      "bubble tea"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      },
+      {
+       "mention": "Yara",
+       "person": "Yara"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "studying",
+     "refer_as": "studying",
+     "type": "study",
+     "importance": "major",
+     "description": "studied for the midterm until dinner",
+     "start": "16:00",
+     "end": "18:00",
+     "duration": 120,
+     "time_words": "after that we got bubble tea and i went back to the dorm around 4 to study for my midterm until dinner",
+     "approximate": false,
+     "where": [
+      "dorm"
+     ],
+     "what": [
+      "midterm"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "getting bubble tea",
+     "refer_as": "the bubble tea",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "drinking bubble tea with friends",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back of the dorm"
+     ],
+     "what": [
+      "bubble tea"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      },
+      {
+       "mention": "Yara",
+       "person": "Yara"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to sleep",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "going to bed to rest",
+     "start": "20:00",
+     "end": "20:00",
+     "duration": null,
+     "time_words": "around 4 to",
+     "approximate": true,
+     "where": [
+      "dorm"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "12:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 12, it was quick",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "13:00",
+     "end": "15:00",
+     "duration": 120,
+     "time_words": "2 hours, macroeconomics",
+     "approximate": false,
+     "where": [
+      "campus"
+     ],
+     "what": [
+      "macroeconomics"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      },
+      {
+       "mention": "Yara",
+       "person": "Yara"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like half an hour, then 20 min walk back",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": "like half an hour",
+     "approximate": true,
+     "where": [
+      "campus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Femke",
+       "person": "Femke"
+      },
+      {
+       "mention": "Yara",
+       "person": "Yara"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "until dinner at 7, so 3 hours. dinner was instant ramen with my roommate Lin in the common kitchen, then i called my mom for a bit and was asleep by 23:30",
+  "reading": {
+   "intent": "story",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "instant ramen",
+     "start": "19:00",
+     "end": "22:00",
+     "duration": 180,
+     "time_words": "until dinner at 7, so 3 hours",
+     "approximate": false,
+     "where": [
+      "common kitchen"
+     ],
+     "what": [
+      "instant ramen"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Lin",
+       "person": "Lin"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "call",
+     "refer_as": "the call",
+     "type": "communication",
+     "importance": "major",
+     "description": "called my mom",
+     "start": "22:00",
+     "end": "22:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "common kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mom",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": "20:00",
+     "duration": 180,
+     "time_words": "until dinner at 7, so 3 hours",
+     "approximate": false,
+     "where": [
+      "dorm"
+     ],
+     "what": [
+      "studying for my midterm"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, Lin was at work",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 180,
+     "time_words": "until dinner at 7, so 3 hours",
+     "approximate": false,
+     "where": [
+      "dorm"
+     ],
+     "what": [
+      "studying for my midterm"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "dinner like 30 min, the call maybe an hour, from my bed",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "19:00",
+     "end": null,
+     "duration": 30,
+     "time_words": "like 30 min",
+     "approximate": true,
+     "where": [
+      "common kitchen"
+     ],
+     "what": [
+      "instant ramen"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lin",
+       "person": "Lin"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "maybe an hour",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mom",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "more studying honestly, flashcards till like 11 then skincare and bed",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [
+    {
+     "label": "studying",
+     "refer_as": "more studying",
+     "type": "study",
+     "importance": "minor",
+     "description": "studied, doing flashcards",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "till like 11",
+     "approximate": true,
+     "where": [
+      "dorm"
+     ],
+     "what": [
+      "flashcards"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "skincare",
+     "refer_as": "skincare",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "did skincare",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "and skincare",
+     "approximate": true,
+     "where": [
+      "dorm"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "16:00",
+     "end": "20:00",
+     "duration": 180,
+     "time_words": "180 min",
+     "approximate": false,
+     "where": [
+      "dorm"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lin",
+       "person": "Lin"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone, she was asleep",
+  "reading": {
+   "intent": "answer",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 150,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "dorm"
+     ],
+     "what": [
+      "flashcards"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope thats it, thanks!",
+  "reading": {
+   "intent": "finish",
+   "name": "Mei",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

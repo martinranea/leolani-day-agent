@@ -1,0 +1,770 @@
+[
+ {
+  "text": "hey, I'm Femke",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Femke",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "my phone woke me at 4:10, a farmer had a cow with a difficult calving, so I drove out to his farm, 25 minutes, and we got the calf out by 5:30. then I went home and slept again until 8",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up at 4:10 due to a farmer's call",
+     "start": "04:10",
+     "end": null,
+     "duration": null,
+     "time_words": "my phone woke me at 4:10, a farmer had a cow with a difficult calving, so I drove out to his farm, 25 minutes",
+     "approximate": false,
+     "where": [
+      "farmer's farm"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "woke up",
+     "refer_as": "the wake up",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "my phone woke me at 4:10",
+     "start": "04:10",
+     "end": "04:10",
+     "duration": null,
+     "time_words": "at 4:10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drove to a farm",
+     "refer_as": "the drive to the farm",
+     "type": "travel",
+     "importance": "major",
+     "description": "drove out to his farm, 25 minutes",
+     "start": "04:10",
+     "end": "04:35",
+     "duration": 25,
+     "time_words": "25 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "assisted with calving",
+     "refer_as": "the calving assistance",
+     "type": "health",
+     "importance": "major",
+     "description": "a farmer had a cow with a difficult calving, so I drove out to his farm, 25 minutes, and we got the calf out by 5:30",
+     "start": "04:35",
+     "end": "05:30",
+     "duration": 55,
+     "time_words": "by 5:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "went home",
+     "refer_as": "the drive home",
+     "type": "travel",
+     "importance": "major",
+     "description": "then I went home",
+     "start": "05:30",
+     "end": "05:30",
+     "duration": null,
+     "time_words": "then I went home",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "went to sleep",
+     "refer_as": "the sleep",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "and slept again until 8",
+     "start": "05:30",
+     "end": "08:00",
+     "duration": 150,
+     "time_words": "until 8",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "went home and slept again until 8",
+     "start": "05:30",
+     "end": "08:00",
+     "duration": 150,
+     "time_words": "and we got the calf out by 5:30. then I went home and slept again until 8",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "I left at 4:25 so I was there at 4:50. the drive home was the same 25 minutes",
+  "reading": {
+   "intent": "answer",
+   "name": "Femke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "04:50",
+     "end": null,
+     "duration": null,
+     "time_words": "I left at 4:25 so I was there at 4:50",
+     "approximate": false,
+     "where": [
+      "farm"
+     ],
+     "what": [
+      "assisting with calving"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the barn, with the farmer Henk. after my nap I had a quick coffee and cycled to the clinic, started consults at 9:30, did surgery on a dog from 11 to 12:15 with my assistant Lotte, and had lunch at my desk",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "cycling to the clinic",
+     "refer_as": "the cycling to the clinic",
+     "type": "travel",
+     "importance": "major",
+     "description": "cycled to the clinic",
+     "start": "09:30",
+     "end": "09:45",
+     "duration": 15,
+     "time_words": "after my nap",
+     "approximate": false,
+     "where": [
+      "barn"
+     ],
+     "what": [
+      "cycling to the clinic"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the farmer Henk",
+       "person": "Henk"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "consults",
+     "refer_as": "consults",
+     "type": "work",
+     "importance": "major",
+     "description": "started consults at the clinic",
+     "start": "09:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "clinic"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "surgery",
+     "refer_as": "surgery",
+     "type": "work",
+     "importance": "major",
+     "description": "did surgery on a dog with my assistant Lotte",
+     "start": "11:00",
+     "end": "12:15",
+     "duration": 95,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "clinic"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my assistant Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "calving assistance",
+     "refer_as": "the calving assistance",
+     "type": "special",
+     "importance": "major",
+     "description": "assisted with calving at the farm",
+     "start": "04:50",
+     "end": "05:30",
+     "duration": 40,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "barn"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "farmer Henk",
+       "person": "Henk"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch at my desk",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "desk"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "04:50",
+     "end": "05:30",
+     "duration": 40,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "barn"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "farmer Henk",
+       "person": "Henk"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like 15 minutes, and the ride is 20 minutes. consults went on until 10:45, and lunch was a sandwich, 20 minutes, alone",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "consulting",
+     "refer_as": "the consulting",
+     "type": "work",
+     "importance": "major",
+     "description": "consults went on until 10:45",
+     "start": "10:45",
+     "end": "10:45",
+     "duration": null,
+     "time_words": "until 10:45",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "like 15 minutes",
+     "approximate": false,
+     "where": [
+      "clinic"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the clinic kitchen, with Lotte. in the afternoon I vaccinated puppies from 1:30 to 3, then drove to a stable to check a lame horse, about 40 minutes there, and was back home by 5:15",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "minor",
+     "description": "had a quick coffee in the clinic kitchen with Lotte",
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "like 15 minutes",
+     "approximate": false,
+     "where": [
+      "clinic kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "vaccinating puppies",
+     "refer_as": "vaccinating puppies",
+     "type": "health",
+     "importance": "minor",
+     "description": "vaccinated puppies from 1:30 to 3",
+     "start": "13:30",
+     "end": "15:00",
+     "duration": 90,
+     "time_words": "from 1:30 to 3",
+     "approximate": false,
+     "where": [
+      "stable"
+     ],
+     "what": [
+      "puppies"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "checking a lame horse",
+     "refer_as": "checking a lame horse",
+     "type": "health",
+     "importance": "minor",
+     "description": "drove to a stable to check a lame horse, about 40 minutes there",
+     "start": "15:00",
+     "end": "15:40",
+     "duration": 40,
+     "time_words": "about 40 minutes there",
+     "approximate": true,
+     "where": [
+      "stable"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "08:00",
+     "end": "08:15",
+     "duration": 15,
+     "time_words": "like 15 minutes",
+     "approximate": false,
+     "where": [
+      "clinic kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in my consult room, with the pet owners of course. the drive to the stable was half an hour",
+  "reading": {
+   "intent": "answer",
+   "name": "Femke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "09:30",
+     "end": "10:45",
+     "duration": 75,
+     "time_words": "until 10:45",
+     "approximate": false,
+     "where": [
+      "consult room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the pet owners",
+       "person": "the pet owners"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes Lotte helped, in the treatment room. between lunch and the puppies I wrote up patient records. in the evening I cooked pasta at 6:30, ate with my boyfriend Daan at 7 and fell asleep on the couch around 9:30, I was exhausted",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "writing up patient records",
+     "refer_as": "the records",
+     "type": "work",
+     "importance": "major",
+     "description": "wrote up patient records",
+     "start": "12:00",
+     "end": "13:00",
+     "duration": null,
+     "time_words": "between lunch and the puppies",
+     "approximate": false,
+     "where": [
+      "treatment room"
+     ],
+     "what": [
+      "patient records"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cooking pasta",
+     "refer_as": "the pasta",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked pasta",
+     "start": "18:30",
+     "end": "19:00",
+     "duration": 30,
+     "time_words": "at 6:30 in the evening",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pasta"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "eating dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate with my boyfriend Daan",
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "at 7",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my boyfriend Daan",
+       "person": "Daan"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "13:30",
+     "end": "15:00",
+     "duration": 90,
+     "time_words": "from 1:30 to 3",
+     "approximate": false,
+     "where": [
+      "treatment room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my assistant Lotte",
+       "person": "Lotte"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "until the puppies started. oh and dinner wasn't that long, 45 minutes, then we watched TV on the couch until I fell asleep",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "watching TV",
+     "refer_as": "watching TV",
+     "type": "leisure",
+     "importance": "major",
+     "description": "on the couch",
+     "start": "22:45",
+     "end": "23:30",
+     "duration": 45,
+     "time_words": "until I fell asleep",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [
+      "TV"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "12:35",
+     "end": "13:30",
+     "duration": 55,
+     "time_words": "until the puppies started",
+     "approximate": false,
+     "where": [
+      "consult room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone. and when I got home I took a long shower, maybe 30 minutes, and then just lay on the bed until I started cooking",
+  "reading": {
+   "intent": "story",
+   "name": "Femke",
+   "new_activities": [
+    {
+     "label": "taking a shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a long shower",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "when I got home",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "lying on the bed",
+     "refer_as": "lying on the bed",
+     "type": "leisure",
+     "importance": "major",
+     "description": "lay on the bed",
+     "start": "18:30",
+     "end": "19:00",
+     "duration": 30,
+     "time_words": "until I started cooking",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "12:35",
+     "end": null,
+     "duration": null,
+     "time_words": "alone",
+     "approximate": false,
+     "where": [
+      "consult room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "the owner, Mrs. de Vries, held the horse for me. that's my whole day, I'm off to sleep again",
+  "reading": {
+   "intent": "answer",
+   "name": "Femke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "15:30",
+     "end": "16:10",
+     "duration": 40,
+     "time_words": "40 minutes",
+     "approximate": false,
+     "where": [
+      "stable"
+     ],
+     "what": [
+      "checking a lame horse"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mrs. de Vries",
+       "person": "Mrs. de Vries"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope, just me. that's all, bye!",
+  "reading": {
+   "intent": "finish",
+   "name": "Femke",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event21",
+     "correction": false,
+     "start": "17:45",
+     "end": null,
+     "duration": 45,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, all good. good night",
+  "reading": {
+   "intent": "finish",
+   "name": "Femke",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

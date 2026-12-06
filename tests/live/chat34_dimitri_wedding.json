@@ -1,0 +1,687 @@
+[
+ {
+  "text": "hi, Dimitri here",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Dimitri",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "about 6:30, I had a wedding to shoot today so I got up early to charge batteries and check all my gear",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "wedding shoot",
+     "refer_as": "the wedding shoot",
+     "type": "work",
+     "importance": "major",
+     "description": "shot a wedding",
+     "start": "06:30",
+     "end": "07:00",
+     "duration": 30,
+     "time_words": "about 6:30",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "wedding"
+     ],
+     "with_what": [
+      "batteries",
+      "gear"
+     ],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up",
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "about 6:30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "new",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "about 6:30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "The ceremony was at 11 but I had to be at the bride's house at 9 for the getting ready shots. Shoot ended around 10 at night after the first dance.",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "getting ready shots",
+     "refer_as": "the getting ready shots",
+     "type": "special",
+     "importance": "major",
+     "description": "being at the bride's house for getting ready shots",
+     "start": "09:00",
+     "end": "22:00",
+     "duration": 1300,
+     "time_words": "from 9 to 10 at night",
+     "approximate": false,
+     "where": [
+      "the bride's house"
+     ],
+     "what": [
+      "getting ready shots"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the bride",
+       "person": "the bride"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "ceremony",
+     "refer_as": "the ceremony",
+     "type": "special",
+     "importance": "major",
+     "description": "attending the ceremony",
+     "start": "11:00",
+     "end": "11:30",
+     "duration": 30,
+     "time_words": "at 11",
+     "approximate": false,
+     "where": [
+      "the ceremony location"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "09:00",
+     "end": "22:00",
+     "duration": 130,
+     "time_words": "The ceremony was at 11 but I had to be at the bride's house at 9 for the getting ready shots. Shoot ended around 10 at night after the first dance.",
+     "approximate": true,
+     "where": [
+      "bride's house"
+     ],
+     "what": [
+      "getting ready shots",
+      "first dance"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Yeah my second shooter Anouk was with me the whole day. The ceremony and reception were at a castle near Utrecht.",
+  "reading": {
+   "intent": "answer",
+   "name": "Dimitri",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "09:00",
+     "end": "22:00",
+     "duration": 900,
+     "time_words": "The ceremony was at 11 but I had to be at the bride's house at 9 for the getting ready shots. Shoot ended around 10 at night after the first dance.",
+     "approximate": false,
+     "where": [
+      "bride's house",
+      "castle near Utrecht"
+     ],
+     "what": [
+      "ceremony",
+      "reception"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my second shooter Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "charged batteries and cleaned lenses for maybe 45 minutes, quick shower, then I drove to Amersfoort to pick up Anouk at 8:15 and we went to the bride's place together",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "charging batteries and cleaning lenses",
+     "refer_as": "charging batteries and cleaning lenses",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "charged batteries and cleaned lenses for maybe 45 minutes",
+     "start": "06:30",
+     "end": "07:15",
+     "duration": 45,
+     "time_words": "about 45 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "batteries",
+      "lenses"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a quick shower",
+     "start": "07:15",
+     "end": "07:30",
+     "duration": 15,
+     "time_words": "quick shower",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving to Amersfoort",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to Amersfoort to pick up Anouk at 8:15",
+     "start": "07:30",
+     "end": "08:15",
+     "duration": 45,
+     "time_words": "drove to Amersfoort",
+     "approximate": false,
+     "where": [
+      "Amersfoort"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving to the bride's place",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to the bride's place together with Anouk",
+     "start": "08:15",
+     "end": "09:00",
+     "duration": 45,
+     "time_words": "drove to the bride's place",
+     "approximate": false,
+     "where": [
+      "bride's house, castle near Utrecht"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "picking up",
+     "refer_as": "picking up Anouk",
+     "type": "social",
+     "importance": "major",
+     "description": "picked up Anouk at 8:15",
+     "start": "08:15",
+     "end": "08:15",
+     "duration": null,
+     "time_words": "at 8:15",
+     "approximate": false,
+     "where": [
+      "Amersfoort"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to the bride's place",
+     "refer_as": "going to the bride's place",
+     "type": "leisure",
+     "importance": "major",
+     "description": "went to the bride's place together",
+     "start": "08:15",
+     "end": "09:15",
+     "duration": 60,
+     "time_words": "together",
+     "approximate": false,
+     "where": [
+      "bride's place"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after the gear, so like 7:15, ten minutes. Left home at 7:30, it's a 40 minute drive",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "drive",
+     "refer_as": "the drive",
+     "type": "travel",
+     "importance": "major",
+     "description": "40 minute drive",
+     "start": "07:30",
+     "end": "08:10",
+     "duration": 40,
+     "time_words": "right after the gear, so like 7:15, ten minutes",
+     "approximate": true,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "car"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "07:15",
+     "end": null,
+     "duration": 10,
+     "time_words": "right after the gear, so like 7:15, ten minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just a couple of minutes, she was waiting outside. Then 45 min to the bride's place in Zeist",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "waiting",
+     "refer_as": "waiting outside",
+     "type": "social",
+     "importance": "minor",
+     "description": "waiting for someone",
+     "start": "00:00",
+     "end": "00:45",
+     "duration": 45,
+     "time_words": "a couple of minutes",
+     "approximate": false,
+     "where": [
+      "outside"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "travel",
+     "refer_as": "to the bride's place",
+     "type": "travel",
+     "importance": "minor",
+     "description": "traveling to the bride's place in Zeist",
+     "start": "00:45",
+     "end": "01:30",
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "Zeist"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "08:15",
+     "end": "08:20",
+     "duration": 5,
+     "time_words": "just a couple of minutes",
+     "approximate": true,
+     "where": [
+      "Amersfoort"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "08:20",
+     "end": "09:00",
+     "duration": 40,
+     "time_words": "45 min to the bride's place in Zeist",
+     "approximate": true,
+     "where": [
+      "Amersfoort",
+      "bride's place in Zeist"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Drove Anouk home and got back to my place around midnight. Backed up all the cards before bed, took like half an hour, so bed around 12:30",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "driving home",
+     "refer_as": "driving Anouk home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove Anouk home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "backing up cards",
+     "refer_as": "backing up all the cards",
+     "type": "household",
+     "importance": "minor",
+     "description": "backed up all the cards before bed",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "took like half an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "cards"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took like half an hour to back up cards before bed, went to bed around 12:30",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "took like half an hour, so bed around 12:30",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone, Anouk was already home by then",
+  "reading": {
+   "intent": "answer",
+   "name": "Dimitri",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "took like half an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "we packed up and left the castle around 10:45, dropped her off in Amersfoort and then home",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "leaving",
+     "refer_as": "leaving the castle",
+     "type": "travel",
+     "importance": "major",
+     "description": "packed up and left the castle",
+     "start": "10:45",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the castle",
+      "Amersfoort",
+      "home"
+     ],
+     "what": [
+      "packed up"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "10:45",
+     "end": null,
+     "duration": null,
+     "time_words": "packed up and left the castle around 10:45, dropped her off in Amersfoort and then home",
+     "approximate": false,
+     "where": [
+      "castle near Utrecht",
+      "Amersfoort",
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Anouk",
+       "person": "Anouk"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "packing up the gear and saying bye to the couple, that was the 45 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Dimitri",
+   "new_activities": [
+    {
+     "label": "packing up",
+     "refer_as": "packing up the gear",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "packed up the gear and said bye to the couple",
+     "start": "10:45",
+     "end": "11:30",
+     "duration": 45,
+     "time_words": "45 minutes",
+     "approximate": false,
+     "where": [
+      "bride's house, castle near Utrecht"
+     ],
+     "what": [
+      "gear"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "looks right, thanks!",
+  "reading": {
+   "intent": "nothing",
+   "name": "Dimitri",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

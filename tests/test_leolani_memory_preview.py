@@ -1,0 +1,90 @@
+"""Local preview/service integration checks; no broker, Docker or LLM calls."""
+
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from cltl.llm.day_preview import DayMemoryPreview
+from cltl.llm.service import LLMService
+
+
+class FakeExtractor:
+    last_attempts = []
+
+    def propose(self, text, memory):
+        return {"events": [{"ref": "new1", "event_type": "meal", "event_label": "breakfast",
+                            "evidence": text, "fields": {}}], "after": []}
+
+
+class MemoryPreviewTests(unittest.TestCase):
+    def test_no_activity_message_does_not_create_a_pending_proposal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            preview = self.preview(folder)
+            preview._extractor = Mock()
+            preview._extractor.propose.return_value = {"events": [], "after": []}
+            self.assertIn("No new activity", preview.respond("scenario-a", "Thank you."))
+            self.assertIn("No proposal", preview.respond("scenario-a", "/save"))
+            self.assertIn("No activities", preview.respond("scenario-a", "/memory"))
+
+    def preview(self, folder):
+        preview = DayMemoryPreview(None, folder)
+        preview._extractor = FakeExtractor()
+        return preview
+
+    def test_save_requires_explicit_command_and_survives_reload(self):
+        with tempfile.TemporaryDirectory() as folder:
+            preview = self.preview(folder)
+            self.assertIn("NOT saved", preview.respond("scenario-a", "I had breakfast."))
+            self.assertFalse((preview._folder("scenario-a") / "session_state.json").exists())
+            self.assertIn("No activities", preview.respond("scenario-a", "/memory"))
+            self.assertIn("Saved", preview.respond("scenario-a", "/save"))
+            restored = self.preview(folder)
+            self.assertIn("breakfast", restored.respond("scenario-a", "/memory"))
+            restored.respond("scenario-a", "Another breakfast.")
+            self.assertTrue((restored._folder("scenario-a") / "proposal-2.json").exists())
+
+    def test_discard_and_pending_message_do_not_change_saved_memory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            preview = self.preview(folder)
+            preview.respond("scenario-a", "I had breakfast.")
+            self.assertIn("not been processed", preview.respond("scenario-a", "I went out."))
+            self.assertIn("discarded", preview.respond("scenario-a", "/discard"))
+            self.assertIn("No activities", preview.respond("scenario-a", "/memory"))
+            self.assertIn("No proposal", preview.respond("scenario-a", "/save"))
+
+    def test_scenarios_are_isolated_and_paths_cannot_traverse(self):
+        with tempfile.TemporaryDirectory() as folder:
+            preview = self.preview(folder)
+            preview.respond("../../scenario-a", "I had breakfast.")
+            preview.respond("../../scenario-a", "/save")
+            self.assertIn("No activities", preview.respond("scenario-b", "/memory"))
+            self.assertEqual(preview._folder("../../scenario-a").parent, Path(folder))
+
+    def test_service_routes_to_preview_and_publishes_one_reply(self):
+        bus, llm, preview = Mock(), Mock(), Mock()
+        preview.respond.return_value = "[Memory preview] response"
+        service = LLMService("text-in", "text-out", None, llm, bus, None, preview=preview)
+        event = SimpleNamespace(payload=SimpleNamespace(signal=SimpleNamespace(text="I had breakfast.")))
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
+             patch.object(service, "_create_payload", return_value="payload"), \
+             patch("cltl.llm.service.Event.for_scenario_payload", return_value="out-event"):
+            service._process_text(event)
+        preview.respond.assert_called_once_with("scenario-a", "I had breakfast.")
+        llm.respond.assert_not_called()
+        bus.publish.assert_called_once_with("text-out", "out-event")
+
+    def test_original_chat_mode_still_uses_model(self):
+        bus, llm = Mock(), Mock()
+        llm.respond.return_value = "Hello"
+        service = LLMService("text-in", "text-out", None, llm, bus, None)
+        event = SimpleNamespace(payload=SimpleNamespace(signal=SimpleNamespace(text="hello")))
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
+             patch.object(service, "_create_payload", return_value="payload"), \
+             patch("cltl.llm.service.Event.for_scenario_payload", return_value="out-event"):
+            service._process_text(event)
+        llm.respond.assert_called_once()
+        bus.publish.assert_called_once()

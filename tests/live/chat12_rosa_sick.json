@@ -1,0 +1,700 @@
+[
+ {
+  "text": "Rosa",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I was sick today so I woke up late, like 10, took my temperature, made tea, called in sick to work and went back to bed until noon",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up late, like 10, took my temperature, made tea",
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "10",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "temperature",
+      "tea"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking temperature",
+     "refer_as": "taking my temperature",
+     "type": "health",
+     "importance": "major",
+     "description": "took my temperature",
+     "start": "10:00",
+     "end": "10:00",
+     "duration": null,
+     "time_words": "10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making tea",
+     "refer_as": "making tea",
+     "type": "meal",
+     "importance": "major",
+     "description": "made tea",
+     "start": "10:00",
+     "end": "10:00",
+     "duration": null,
+     "time_words": "10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "calling in sick",
+     "refer_as": "calling in sick",
+     "type": "work",
+     "importance": "major",
+     "description": "called in sick to work",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "resting",
+     "refer_as": "resting",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "went back to bed until noon",
+     "start": "12:00",
+     "end": null,
+     "duration": null,
+     "time_words": "until noon",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going back to bed",
+     "refer_as": "going back to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went back to bed",
+     "start": "12:00",
+     "end": "12:00",
+     "duration": null,
+     "time_words": "noon",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after waking up I guess, I don't remember exactly. I was back in bed by like 10:30",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "Person woke up",
+     "start": "00:00",
+     "end": "10:30",
+     "duration": null,
+     "time_words": "right after waking up",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "right after waking up",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just after the temperature, and I called work around 10:15",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "called work",
+     "refer_as": "the call to work",
+     "type": "work",
+     "importance": "major",
+     "description": "called work",
+     "start": "10:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": null,
+     "time_words": "right after waking up",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:15",
+     "end": null,
+     "duration": null,
+     "time_words": "just after the temperature",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I watched a series on the couch, ordered soup around 1 and ate it, then at 3 my mom brought medicine and stayed until 5, I slept again from 6 to 7 and at 9 I went to bed for real",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "watching series",
+     "refer_as": "watching a series",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched a series on the couch",
+     "start": "10:30",
+     "end": null,
+     "duration": null,
+     "time_words": "right after going back to bed",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "ordering soup",
+     "refer_as": "ordering soup",
+     "type": "meal",
+     "importance": "major",
+     "description": "ordered soup",
+     "start": "13:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 1",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "eating soup",
+     "refer_as": "eating soup",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate soup",
+     "start": "13:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 1",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "receiving medicine",
+     "refer_as": "receiving medicine",
+     "type": "health",
+     "importance": "minor",
+     "description": "my mom brought medicine and stayed until 5",
+     "start": "15:00",
+     "end": "17:00",
+     "duration": 120,
+     "time_words": "at 3",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mom",
+       "person": "my mom"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "slept again from 6 to 7",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": "from 6 to 7",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "at 9 I went to bed for real",
+     "start": "21:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 9",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "10:30",
+     "end": "11:00",
+     "duration": 90,
+     "time_words": "from 10:30 to 11:00",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "until lunch basically, I don't know, I dozed off a few times",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "12:00",
+     "end": "13:00",
+     "duration": 60,
+     "time_words": "until lunch basically, I dozed off a few times",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [
+      "watched a series",
+      "ordered soup",
+      "ate soup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone. lunch took like 20 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate",
+     "start": "12:00",
+     "end": "12:20",
+     "duration": 20,
+     "time_words": "took like 20 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "nothing really, I lay on the couch and scrolled on my phone",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "scrolling on phone",
+     "refer_as": "scrolling on my phone",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "lay on the couch and scrolled on my phone",
+     "start": "13:20",
+     "end": "15:00",
+     "duration": 90,
+     "time_words": "nothing really, I lay on the couch and scrolled on my phone",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I took a shower and made some toast. and after the nap I just read in bed until 9 when I turned off the light",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a shower",
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": "after the visit from my mom",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making toast",
+     "refer_as": "making toast",
+     "type": "meal",
+     "importance": "minor",
+     "description": "made some toast",
+     "start": "15:30",
+     "end": "15:40",
+     "duration": 10,
+     "time_words": "after the shower",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "toast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "make toast",
+     "refer_as": "the toast",
+     "type": "meal",
+     "importance": "major",
+     "description": "made some toast",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "nap",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "major",
+     "description": "took a nap",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "reading",
+     "refer_as": "reading in bed",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "read in bed",
+     "start": "15:40",
+     "end": "18:00",
+     "duration": 180,
+     "time_words": "until 9 when I turned off the light",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "maybe 15 minutes. the toast was more like a snack, I wasn't really hungry",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 15,
+     "time_words": "maybe 15 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "10 minutes or so, then I just sat by the window with some tea until the nap",
+  "reading": {
+   "intent": "story",
+   "name": "Rosa",
+   "new_activities": [
+    {
+     "label": "sitting by the window",
+     "refer_as": "sitting by the window",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "sat by the window with some tea",
+     "start": "10:00",
+     "end": "10:10",
+     "duration": 10,
+     "time_words": "10 minutes or so",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "some tea"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "17:15",
+     "end": "17:25",
+     "duration": 10,
+     "time_words": "10 minutes or so",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "sat by the window",
+      "with some tea"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the kitchen, alone, my mom had left already",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "17:15",
+     "end": "17:25",
+     "duration": 10,
+     "time_words": "10 minutes or so",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "toast",
+      "tea"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "living room, also alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "no, just me and my book",
+  "reading": {
+   "intent": "answer",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": "19:00",
+     "end": null,
+     "duration": 120,
+     "time_words": "120 min",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no that's everything, thanks!",
+  "reading": {
+   "intent": "nothing",
+   "name": "Rosa",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

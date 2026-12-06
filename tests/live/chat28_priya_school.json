@@ -1,0 +1,697 @@
+[
+ {
+  "text": "heyy im priya",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "ugh school day. alarm at 6:45 but i snoozed til 7:10 lol, quick shower, mom drove me to school bc i was late",
+  "reading": {
+   "intent": "story",
+   "name": "Priya",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up to the alarm at 6:45 but snoozed til 7:10",
+     "start": "07:10",
+     "end": null,
+     "duration": null,
+     "time_words": "alarm at 6:45 but i snoozed til 7:10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "snoozing",
+     "refer_as": "the snoozing",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "snoozing the alarm",
+     "start": "06:45",
+     "end": "07:10",
+     "duration": 25,
+     "time_words": "from 06:45 to 07:10",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "alarm clock"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "taking a quick shower",
+     "start": "07:10",
+     "end": "07:25",
+     "duration": 15,
+     "time_words": "from 07:10 to 07:25",
+     "approximate": false,
+     "where": [
+      "bathroom"
+     ],
+     "what": [
+      "shower"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "the drive",
+     "type": "travel",
+     "importance": "minor",
+     "description": "mom driving to school",
+     "start": "07:25",
+     "end": "07:45",
+     "duration": 20,
+     "time_words": "from 07:25 to 07:45",
+     "approximate": false,
+     "where": [
+      "from home to school"
+     ],
+     "what": [
+      "car"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "mom",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "07:10",
+     "end": null,
+     "duration": null,
+     "time_words": "alarm at 6:45 but i snoozed til 7:10",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "like right after i woke up, 10 min maybe",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "07:20",
+     "end": null,
+     "duration": 10,
+     "time_words": "like right after i woke up, 10 min maybe",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "school from 8:15 to 3. math test 2nd period which went ok i think. lunch w Zoe and Mila in the cafeteria",
+  "reading": {
+   "intent": "story",
+   "name": "Priya",
+   "new_activities": [
+    {
+     "label": "math test",
+     "refer_as": "the math test",
+     "type": "study",
+     "importance": "minor",
+     "description": "took a math test in the second period",
+     "start": "10:00",
+     "end": "10:30",
+     "duration": 30,
+     "time_words": "2nd period",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "math test"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch with Zoe and Mila in the cafeteria",
+     "start": "12:15",
+     "end": "12:45",
+     "duration": 30,
+     "time_words": "lunch w Zoe and Mila in the cafeteria",
+     "approximate": false,
+     "where": [
+      "school cafeteria"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Zoe",
+       "person": "Zoe"
+      },
+      {
+       "mention": "Mila",
+       "person": "Mila"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "08:15",
+     "end": "15:00",
+     "duration": 300,
+     "time_words": "school from 8:15 to 3",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "mom",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "lol no mom just drops me off. my class ofc",
+  "reading": {
+   "intent": "story",
+   "name": "Priya",
+   "new_activities": [
+    {
+     "label": "dropping off",
+     "refer_as": "mom dropping me off",
+     "type": "travel",
+     "importance": "major",
+     "description": "mom drops me off",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "me"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "mom",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "08:15",
+     "end": "13:00",
+     "duration": 405,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "2nd period is like 9:05 to 9:55",
+  "reading": {
+   "intent": "story",
+   "name": "Priya",
+   "new_activities": [
+    {
+     "label": "period",
+     "refer_as": "the period",
+     "type": "study",
+     "importance": "major",
+     "description": "a period",
+     "start": "09:05",
+     "end": "09:55",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "yea room 204 w everyone",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "09:05",
+     "end": "09:55",
+     "duration": 50,
+     "time_words": "2nd period which went ok i think",
+     "approximate": false,
+     "where": [
+      "room 204"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my class",
+       "person": "my class"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "12:20, 40 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "12:20",
+     "end": null,
+     "duration": 40,
+     "time_words": "12:20, 40 min",
+     "approximate": false,
+     "where": [
+      "school cafeteria"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Zoe",
+       "person": "Zoe"
+      },
+      {
+       "mention": "Mila",
+       "person": "Mila"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "volleyball practice till 5 in the gym. then bus home w Zoe, got home like 5:40 and literally passed out on my bed for an hour",
+  "reading": {
+   "intent": "story",
+   "name": "Priya",
+   "new_activities": [
+    {
+     "label": "volleyball practice",
+     "refer_as": "volleyball practice",
+     "type": "sport",
+     "importance": "minor",
+     "description": "volleyball practice till 5 in the gym",
+     "start": "13:05",
+     "end": "17:00",
+     "duration": 235,
+     "time_words": "till 5",
+     "approximate": false,
+     "where": [
+      "gym"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Zoe",
+       "person": "Zoe"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "riding bus",
+     "refer_as": "the bus",
+     "type": "travel",
+     "importance": "minor",
+     "description": "bus home w Zoe",
+     "start": "17:00",
+     "end": "17:10",
+     "duration": 10,
+     "time_words": "w Zoe",
+     "approximate": false,
+     "where": [
+      "bus"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Zoe",
+       "person": "Zoe"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "taking the bus",
+     "refer_as": "the bus ride",
+     "type": "travel",
+     "importance": "minor",
+     "description": "taking the bus home",
+     "start": "17:00",
+     "end": "17:30",
+     "duration": 30,
+     "time_words": "then bus home",
+     "approximate": false,
+     "where": [
+      "bus"
+     ],
+     "what": [
+      "taking the bus"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Zoe",
+       "person": "Zoe"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "resting",
+     "refer_as": "resting",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "passed out on my bed for an hour",
+     "start": "17:10",
+     "end": "18:10",
+     "duration": 60,
+     "time_words": "like 5:40 and literally passed out on my bed for an hour",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to sleep",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "passed out on my bed",
+     "start": "18:40",
+     "end": "19:50",
+     "duration": 70,
+     "time_words": "got home like 5:40 and literally passed out on my bed for an hour",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "passed out"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "the team + Zoe. coach made us run so much",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "15:00",
+     "end": "17:00",
+     "duration": 120,
+     "time_words": "5 in the gym",
+     "approximate": false,
+     "where": [
+      "gym"
+     ],
+     "what": [
+      "run"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the team",
+       "person": "the team"
+      },
+      {
+       "mention": "Zoe",
+       "person": "Zoe"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "then dinner w my fam at 7, homework till 10 and tiktok in bed till like midnight oops",
+  "reading": {
+   "intent": "story",
+   "name": "Priya",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "dinner with my fam",
+     "start": "19:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 7",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my fam",
+       "person": "mom"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "homework",
+     "refer_as": "homework",
+     "type": "study",
+     "importance": "minor",
+     "description": "homework till 10",
+     "start": "21:00",
+     "end": "22:00",
+     "duration": 120,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "tiktok",
+     "refer_as": "tiktok",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "tiktok in bed till like midnight",
+     "start": "22:00",
+     "end": "00:00",
+     "duration": 120,
+     "time_words": "in bed till like midnight oops",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "half hr",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "half hr",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my fam",
+       "person": "my fam"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "my desk, alone ugh",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 150,
+     "time_words": "19:30",
+     "approximate": false,
+     "where": [
+      "my desk"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone obvs",
+  "reading": {
+   "intent": "answer",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "22:00",
+     "end": null,
+     "duration": 120,
+     "time_words": "at bed till like midnight oops",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nah thats it gn",
+  "reading": {
+   "intent": "finish",
+   "name": "Priya",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

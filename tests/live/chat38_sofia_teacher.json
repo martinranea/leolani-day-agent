@@ -1,0 +1,1232 @@
+[
+ {
+  "text": "Hey! Sofia here :)",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "ugh, alarm at 5:45am. I'm a teacher so early days. showered, coffee, no time for breakfast honestly, and drove to school around 6:40, it's like 25 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up to alarm at 5:45am",
+     "start": "05:45",
+     "end": null,
+     "duration": null,
+     "time_words": "alarm at 5:45am",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "alarm",
+     "refer_as": "the alarm",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went off at 5:45am",
+     "start": "05:45",
+     "end": "05:45",
+     "duration": null,
+     "time_words": "at 5:45am",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": "06:00",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "showered",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a shower",
+     "start": "05:45",
+     "end": "06:00",
+     "duration": 15,
+     "time_words": "after the alarm",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drank coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "drank coffee",
+     "start": "06:00",
+     "end": "06:15",
+     "duration": 15,
+     "time_words": "after the shower",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving to school",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove to school around 6:40, it's like 25 minutes",
+     "start": "06:40",
+     "end": null,
+     "duration": 25,
+     "time_words": "drove to school around 6:40, it's like 25 minutes",
+     "approximate": true,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "drove to school",
+     "refer_as": "the drive to school",
+     "type": "travel",
+     "importance": "major",
+     "description": "drove to school",
+     "start": "06:40",
+     "end": "06:55",
+     "duration": 15,
+     "time_words": "around 6:40",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after the alarm, 15 min. then coffee in the kitchen, maybe 10 min, while checking my lesson plans",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "drink coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "drank coffee in the kitchen",
+     "start": "06:15",
+     "end": "06:25",
+     "duration": 10,
+     "time_words": "maybe 10 min",
+     "approximate": true,
+     "where": [
+      "the kitchen"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "check lesson plans",
+     "refer_as": "the lesson plans",
+     "type": "study",
+     "importance": "major",
+     "description": "checked lesson plans",
+     "start": "06:25",
+     "end": "06:35",
+     "duration": 10,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the kitchen"
+     ],
+     "what": [
+      "lesson plans"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "05:45",
+     "end": null,
+     "duration": 15,
+     "time_words": "right after the alarm, 15 min",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nope, everyone asleep",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "06:00",
+     "end": "06:10",
+     "duration": 10,
+     "time_words": "maybe 10 min",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "checking lesson plans"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "first period starts 7:30, I taught 3 classes back to back until 10:15. then a 20 min break in the staff room with Marco, then two more classes till 12:30",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "teaching",
+     "refer_as": "teaching",
+     "type": "work",
+     "importance": "major",
+     "description": "taught 3 classes back to back until 10:15",
+     "start": "07:30",
+     "end": "10:15",
+     "duration": 165,
+     "time_words": "first period starts 7:30, I taught 3 classes back to back until 10:15",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "lesson plans"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "teaching",
+     "refer_as": "teaching",
+     "type": "work",
+     "importance": "major",
+     "description": "taught two more classes till 12:30",
+     "start": "10:35",
+     "end": "12:30",
+     "duration": 115,
+     "time_words": "then two more classes till 12:30",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "taught classes",
+     "refer_as": "the classes",
+     "type": "work",
+     "importance": "major",
+     "description": "taught 3 classes back to back",
+     "start": "07:30",
+     "end": "10:15",
+     "duration": 165,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the school"
+     ],
+     "what": [
+      "classes"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "taught classes",
+     "refer_as": "the classes",
+     "type": "work",
+     "importance": "major",
+     "description": "taught two more classes",
+     "start": "10:35",
+     "end": "12:30",
+     "duration": 115,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the school"
+     ],
+     "what": [
+      "classes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "break",
+     "refer_as": "the break",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "had a 20 min break in the staff room with Marco",
+     "start": "10:15",
+     "end": "10:35",
+     "duration": 20,
+     "time_words": "then a 20 min break in the staff room with Marco",
+     "approximate": false,
+     "where": [
+      "staff room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "took a break",
+     "refer_as": "the break",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a 20 min break in the staff room with Marco",
+     "start": "10:15",
+     "end": "10:35",
+     "duration": 20,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the staff room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Marco",
+       "person": "Marco"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "just me and like 28 teenagers lol",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "07:30",
+     "end": "10:15",
+     "duration": 165,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yep different class but same chaos haha",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "10:35",
+     "end": null,
+     "duration": 115,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "28 teenagers",
+       "person": "the teenagers"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "lunch at my desk, a salad, while grading essays. then a department meeting at 1:30pm, lasted forever, til 3",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "lunch at my desk, a salad, while grading essays",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "my desk"
+     ],
+     "what": [
+      "grading essays"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "department meeting",
+     "refer_as": "the department meeting",
+     "type": "special",
+     "importance": "major",
+     "description": "a department meeting at 1:30pm, lasted forever, til 3",
+     "start": null,
+     "end": null,
+     "duration": 120,
+     "time_words": "at 1:30pm, lasted forever, til 3",
+     "approximate": true,
+     "where": [
+      "department meeting room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "half an hour maybe, then I prepped tomorrow's lesson until the meeting",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "prepping",
+     "refer_as": "prepping tomorrow's lesson",
+     "type": "study",
+     "importance": "major",
+     "description": "prepped tomorrow's lesson",
+     "start": "22:30",
+     "end": "23:00",
+     "duration": 30,
+     "time_words": "half an hour maybe",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "tomorrow's lesson"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": null,
+     "end": "13:00",
+     "duration": 30,
+     "time_words": "half an hour maybe",
+     "approximate": true,
+     "where": [
+      "my desk"
+     ],
+     "what": [
+      "grading essays"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": false,
+     "start": "12:30",
+     "end": null,
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": true,
+     "where": [
+      "my desk"
+     ],
+     "what": [
+      "a salad",
+      "grading essays"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "nah the kids were gone by then, just me in my classroom",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "being in the classroom",
+     "refer_as": "the classroom",
+     "type": "work",
+     "importance": "major",
+     "description": "being alone in the classroom",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "my classroom"
+     ],
+     "what": [
+      "being alone"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "until the meeting",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [
+      "prepping tomorrow's lesson"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "library, with the whole english department. after that I drove home and had a private tutoring session online from 4 to 5",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "library session",
+     "refer_as": "the library session",
+     "type": "study",
+     "importance": "major",
+     "description": "studied with the whole english department",
+     "start": "14:00",
+     "end": "15:00",
+     "duration": 60,
+     "time_words": "after that",
+     "approximate": false,
+     "where": [
+      "library"
+     ],
+     "what": [
+      "whole english department"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "driving",
+     "refer_as": "driving home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove home",
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "private tutoring session",
+     "refer_as": "the private tutoring session",
+     "type": "study",
+     "importance": "major",
+     "description": "had a private tutoring session online",
+     "start": "16:00",
+     "end": "17:00",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "online"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "13:30",
+     "end": "15:00",
+     "duration": 90,
+     "time_words": "half an hour",
+     "approximate": true,
+     "where": [
+      "library"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the whole english department",
+       "person": "the whole english department"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "one student, Emma, on zoom",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "one student, Emma, on zoom",
+     "approximate": false,
+     "where": [
+      "online"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Emma",
+       "person": "Emma"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "yoga class at 6:30 with my sister Lucia at the studio, an hour. then we grabbed sushi together, back home around 9, some netflix and bed by 10:30",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "yoga class",
+     "refer_as": "yoga class",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "took a yoga class with my sister Lucia at the studio",
+     "start": "18:30",
+     "end": "19:30",
+     "duration": 60,
+     "time_words": "at 6:30 with my sister Lucia at the studio, an hour",
+     "approximate": false,
+     "where": [
+      "studio"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Lucia",
+       "person": "Lucia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "grabbing sushi",
+     "refer_as": "grabbing sushi",
+     "type": "leisure",
+     "importance": "major",
+     "description": "grabbing sushi together",
+     "start": "07:30",
+     "end": "09:00",
+     "duration": 150,
+     "time_words": "then we grabbed sushi together, back home around 9",
+     "approximate": false,
+     "where": [
+      "back home"
+     ],
+     "what": [
+      "sushi"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Lucia",
+       "person": "Lucia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating sushi",
+     "refer_as": "eating sushi",
+     "type": "meal",
+     "importance": "minor",
+     "description": "grabbed sushi together",
+     "start": "19:30",
+     "end": "20:00",
+     "duration": 30,
+     "time_words": "back home around 9",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Lucia",
+       "person": "Lucia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "watching netflix",
+     "refer_as": "watching netflix",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "some netflix",
+     "start": "20:00",
+     "end": "21:30",
+     "duration": 90,
+     "time_words": "back home around 9",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Lucia",
+       "person": "Lucia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "went to bed",
+     "start": "21:30",
+     "end": "22:30",
+     "duration": 60,
+     "time_words": "bed by 10:30",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my sister Lucia",
+       "person": "Lucia"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "couch, alone, Lucia went home",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "graded the rest of the essays and had a snack, then walked to the studio, it's 10 min",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "grading essays",
+     "refer_as": "grading the essays",
+     "type": "study",
+     "importance": "minor",
+     "description": "graded the rest of the essays and had a snack",
+     "start": "17:00",
+     "end": "17:10",
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "essays"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "walking",
+     "refer_as": "walking to the studio",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "walked to the studio",
+     "start": "17:10",
+     "end": "17:20",
+     "duration": 10,
+     "time_words": "10 min",
+     "approximate": false,
+     "where": [
+      "studio"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "an hour, at the kitchen table",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "17:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "grading essays"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "like 10 min, an apple and some crackers",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "17:00",
+     "end": null,
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": "18:00",
+     "end": null,
+     "duration": 10,
+     "time_words": "like 10 min, an apple and some crackers",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "an apple",
+      "some crackers"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yeah same spot, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 10,
+     "time_words": "like 10 min, an apple and some crackers",
+     "approximate": true,
+     "where": [
+      "kitchen table"
+     ],
+     "what": [
+      "apple",
+      "some crackers"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "the drive home was only 25 min, same as the morning",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "21:00",
+     "end": "22:30",
+     "duration": 90,
+     "time_words": "at couch",
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "just changed clothes and set up my laptop for the tutoring",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "changing clothes",
+     "refer_as": "the change of clothes",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "put on new clothes",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "setting up laptop",
+     "refer_as": "the laptop setup",
+     "type": "study",
+     "importance": "major",
+     "description": "arrange laptop for tutoring",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [
+      "laptop"
+     ],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "around 3:45, took maybe 10 minutes, then I just chilled till the tutoring",
+  "reading": {
+   "intent": "story",
+   "name": "Sofia",
+   "new_activities": [
+    {
+     "label": "chilling",
+     "refer_as": "chilling",
+     "type": "leisure",
+     "importance": "major",
+     "description": "relaxing",
+     "start": "15:45",
+     "end": "16:05",
+     "duration": 20,
+     "time_words": "around 3:45, took maybe 10 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event21",
+     "correction": false,
+     "start": "15:25",
+     "end": null,
+     "duration": 10,
+     "time_words": "around 3:45, took maybe 10 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "at home in my room, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event21",
+     "correction": false,
+     "start": "15:45",
+     "end": null,
+     "duration": 10,
+     "time_words": "around 3:45, took maybe 10 minutes",
+     "approximate": true,
+     "where": [
+      "home, in my room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the couch, alone too",
+  "reading": {
+   "intent": "answer",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event22",
+     "correction": false,
+     "start": "15:55",
+     "end": null,
+     "duration": 5,
+     "time_words": "around 3:55, took maybe 5 minutes",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "that's all, thanks",
+  "reading": {
+   "intent": "finish",
+   "name": "Sofia",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

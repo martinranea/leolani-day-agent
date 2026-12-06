@@ -1,0 +1,671 @@
+[
+ {
+  "text": "sam",
+  "reading": {
+   "intent": "answer",
+   "name": "sam",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "honestly not much. woke up late morning, like 10:30. was going to go to the gym but didn't. made coffee and applied to jobs on my laptop till lunchtime",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up late morning",
+     "start": "10:30",
+     "end": null,
+     "duration": null,
+     "time_words": "10:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to the gym",
+     "refer_as": "the gym",
+     "type": "sport",
+     "importance": "minor",
+     "description": "was going to go to the gym but didn't",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "made coffee",
+     "refer_as": "making coffee",
+     "type": "meal",
+     "importance": "minor",
+     "description": "made coffee",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "making coffee",
+     "refer_as": "making coffee",
+     "type": "meal",
+     "importance": "minor",
+     "description": "made coffee",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "applying to jobs",
+     "refer_as": "applying to jobs",
+     "type": "work",
+     "importance": "minor",
+     "description": "applied to jobs on my laptop till lunchtime",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "applied to jobs",
+     "refer_as": "applying to jobs",
+     "type": "study",
+     "importance": "minor",
+     "description": "applied to jobs on my laptop till lunchtime",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right after waking up i guess",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "started the day",
+     "start": "08:00",
+     "end": "08:05",
+     "duration": null,
+     "time_words": "right after waking up",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "10:30",
+     "end": null,
+     "duration": null,
+     "time_words": "right after waking up",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no idea, a couple hours maybe",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": "10:30",
+     "end": null,
+     "duration": 120,
+     "time_words": "a couple hours maybe",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the couch, by myself",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event3",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 120,
+     "time_words": "a couple hours maybe",
+     "approximate": true,
+     "where": [
+      "the couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "had leftover pasta for lunch, then i had a video interview at 2 which i was super nervous about. it went ok? lasted 45 min",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had leftover pasta for lunch",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [
+      "leftover pasta"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "video interview",
+     "refer_as": "the video interview",
+     "type": "work",
+     "importance": "major",
+     "description": "had a video interview at 2 which i was super nervous about. it went ok? lasted 45 min",
+     "start": "14:00",
+     "end": "14:45",
+     "duration": 45,
+     "time_words": "at 2",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "around half 12, 20 min",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "12:00",
+     "end": null,
+     "duration": 20,
+     "time_words": "around half 12, 20 min",
+     "approximate": true,
+     "where": [
+      "couch"
+     ],
+     "what": [
+      "leftover pasta"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "kitchen, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "just doomscrolled and prepped for the interview",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "doomscrolling",
+     "refer_as": "doomscrolling",
+     "type": "special",
+     "importance": "major",
+     "description": "scrolled through social media",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "prepping",
+     "refer_as": "prepping",
+     "type": "work",
+     "importance": "major",
+     "description": "preparing for the interview",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "ugh like an hour. prep was only 10 min lol",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "12:50",
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "bed, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "12:50",
+     "end": "13:50",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "same, couch alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 10,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "my room, just me and the recruiter on zoom",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": 45,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "my room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the recruiter on zoom",
+       "person": "recruiter"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "after that i went for a run to clear my head, 5k, about 30 min. then my roommate Kai cooked curry and we ate together at 7",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "run",
+     "refer_as": "the run",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "went for a run to clear my head",
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "about 30 min",
+     "approximate": true,
+     "where": [
+      "outside"
+     ],
+     "what": [
+      "5k"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking curry",
+     "type": "household",
+     "importance": "minor",
+     "description": "cooked curry",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "curry"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Kai",
+       "person": "Kai"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating together",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate together",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my roommate Kai",
+       "person": "Kai"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "along the river, alone with my music",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "nah not really, i watched youtube until kai got home",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "watching youtube",
+     "refer_as": "the youtube videos",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched videos on youtube",
+     "start": "21:00",
+     "end": "21:15",
+     "duration": 15,
+     "time_words": "until",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "youtube videos"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "kai",
+       "person": "Kai"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "an hour, we talked a lot",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "19:00",
+     "end": "20:00",
+     "duration": 60,
+     "time_words": "an hour, we talked a lot",
+     "approximate": false,
+     "where": [
+      "kai's place"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kai",
+       "person": "Kai"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "bed around 12, that's my day",
+  "reading": {
+   "intent": "story",
+   "name": "Sam",
+   "new_activities": [
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": null,
+     "end": "00:00",
+     "duration": null,
+     "time_words": "around 12",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "dunno, an hour?",
+  "reading": {
+   "intent": "answer",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "20:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Kai",
+       "person": "Kai"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no that's it, bye",
+  "reading": {
+   "intent": "decline",
+   "name": "Sam",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

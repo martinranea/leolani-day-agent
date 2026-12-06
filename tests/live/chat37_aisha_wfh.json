@@ -1,0 +1,928 @@
+[
+ {
+  "text": "Hello, I am Aisha",
+  "reading": {
+   "intent": "small_talk",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I wake up 6.15 because of the kids. I make breakfast for them and me, we eat all together until 7",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "wakes up at 6:15 because of the kids",
+     "start": "06:15",
+     "end": null,
+     "duration": null,
+     "time_words": "6.15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "new",
+     "correction": false,
+     "start": "06:15",
+     "end": null,
+     "duration": null,
+     "time_words": "6.15",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "6.30 maybe",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "06:30",
+     "end": null,
+     "duration": null,
+     "time_words": "6.30 maybe",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I bring the kids to school by bike, 7.45 we leave, is 15 minutes. After I come back home and start working at 8.30, I work from home",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "bring kids to school",
+     "refer_as": "the trip to school",
+     "type": "leisure",
+     "importance": "major",
+     "description": "biking to school with kids",
+     "start": "07:45",
+     "end": "08:00",
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "kids"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cycling to school",
+     "refer_as": "cycling to school",
+     "type": "travel",
+     "importance": "minor",
+     "description": "bring the kids to school by bike",
+     "start": "07:45",
+     "end": null,
+     "duration": 15,
+     "time_words": "15 minutes",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "working",
+     "refer_as": "working",
+     "type": "work",
+     "importance": "major",
+     "description": "start working at home",
+     "start": "08:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Until 12.30. In middle I have standup meeting at 9.30 on teams with my team, 15 min",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "standup meeting",
+     "refer_as": "the standup meeting",
+     "type": "work",
+     "importance": "major",
+     "description": "standup meeting on teams with my team",
+     "start": "09:30",
+     "end": "09:45",
+     "duration": 15,
+     "time_words": "15 min",
+     "approximate": false,
+     "where": [
+      "teams"
+     ],
+     "what": [
+      "standup meeting"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my team",
+       "person": "my team"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "08:30",
+     "end": "12:30",
+     "duration": 210,
+     "time_words": "Until 12.30. In middle I have standup meeting at 9.30 on teams with my team, 15 min",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone, husband is at office",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": false,
+     "start": "08:30",
+     "end": "12:30",
+     "duration": 240,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "I get the kids dressed and I shower quick, 10 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "getting ready",
+     "refer_as": "getting ready",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "get the kids dressed and shower quick",
+     "start": "07:00",
+     "end": "07:10",
+     "duration": 10,
+     "time_words": "10 minutes",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "kids"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Right after breakfast, 7. Takes 20 min, they are slow",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "eating breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating",
+     "start": "07:00",
+     "end": "07:20",
+     "duration": 20,
+     "time_words": "Right after breakfast, 7. Takes 20 min",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "breakfast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "06:50",
+     "end": null,
+     "duration": 20,
+     "time_words": "Right after breakfast, 7. Takes 20 min, they are slow",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Lunch fast in kitchen, leftovers, 20 min. Then again work until 15.00, I pick up the kids at 15.15",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch fast in kitchen, leftovers",
+     "start": null,
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "leftovers"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "work",
+     "refer_as": "work",
+     "type": "work",
+     "importance": "major",
+     "description": "worked until 15.00",
+     "start": null,
+     "end": null,
+     "duration": 300,
+     "time_words": "until 15.00",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "picking up kids",
+     "refer_as": "picking up the kids",
+     "type": "travel",
+     "importance": "minor",
+     "description": "picked up the kids at 15.15",
+     "start": null,
+     "end": null,
+     "duration": 15,
+     "time_words": "15.15",
+     "approximate": false,
+     "where": [
+      "school"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "No, alone",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "12:30",
+     "end": null,
+     "duration": 20,
+     "time_words": "20 min",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "leftovers"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Alone also",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "We go to the park with bikes until 17.00. After I cook dinner, my husband come home at 18.00 and we eat all 4",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "cycling to the park",
+     "refer_as": "cycling to the park",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "go to the park with bikes",
+     "start": null,
+     "end": "17:00",
+     "duration": 180,
+     "time_words": "until 17.00",
+     "approximate": false,
+     "where": [
+      "park"
+     ],
+     "what": [
+      "bikes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "biking to the park",
+     "refer_as": "the biking",
+     "type": "hobby",
+     "importance": "major",
+     "description": "biking to the park",
+     "start": "15:00",
+     "end": "17:00",
+     "duration": 120,
+     "time_words": "until 17.00",
+     "approximate": false,
+     "where": [
+      "the park"
+     ],
+     "what": [
+      "bikes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cooking dinner",
+     "refer_as": "cooking dinner",
+     "type": "household",
+     "importance": "major",
+     "description": "cook dinner",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "eat dinner",
+     "start": "18:00",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "eating dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating dinner",
+     "start": "18:00",
+     "end": "18:00",
+     "duration": null,
+     "time_words": "we eat all 4",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "husband coming home",
+     "refer_as": "husband coming home",
+     "type": "social",
+     "importance": "minor",
+     "description": "husband come home",
+     "start": "18:00",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Directly from school, so 15.30",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "15:30",
+     "end": null,
+     "duration": null,
+     "time_words": "Directly from school, so 15.30",
+     "approximate": false,
+     "where": [
+      "park"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Kitchen, alone, kids are playing",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "45 min. Then bath for the kids and at 20.00 they go to bed. I read a book and sleep at 22.30",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "bath",
+     "refer_as": "the bath",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "bath for the kids",
+     "start": "20:00",
+     "end": "20:45",
+     "duration": 45,
+     "time_words": "45 min.",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "bath"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "read a book",
+     "refer_as": "the book",
+     "type": "leisure",
+     "importance": "major",
+     "description": "read a book",
+     "start": "20:45",
+     "end": "22:30",
+     "duration": 90,
+     "time_words": "until 22.30",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "book"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleep",
+     "refer_as": "sleep",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "sleep",
+     "start": "22:30",
+     "end": null,
+     "duration": null,
+     "time_words": "at 22.30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Right after dinner, half an hour",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "had dinner",
+     "start": "19:00",
+     "end": "19:30",
+     "duration": 30,
+     "time_words": "Right after dinner",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dinner"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "18:45",
+     "end": null,
+     "duration": null,
+     "time_words": "Right after dinner, half an hour",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "No, first I put the kids in bed until 20.00. The book is from 20.30 until I sleep",
+  "reading": {
+   "intent": "story",
+   "name": "Aisha",
+   "new_activities": [
+    {
+     "label": "put the kids in bed",
+     "refer_as": "putting the kids in bed",
+     "type": "household",
+     "importance": "major",
+     "description": "Putting the kids to bed",
+     "start": "20:00",
+     "end": "20:00",
+     "duration": null,
+     "time_words": "until 20.00",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "read a book",
+     "refer_as": "the book",
+     "type": "leisure",
+     "importance": "major",
+     "description": "Reading a book",
+     "start": "20:30",
+     "end": null,
+     "duration": null,
+     "time_words": "until I sleep",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": true,
+     "start": "20:30",
+     "end": "22:30",
+     "duration": 120,
+     "time_words": "from 20.30 until I sleep",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "reading a book"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "In bed, alone, kids sleep already",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "20:30",
+     "end": null,
+     "duration": 120,
+     "time_words": "from 20.30 until I sleep",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "alone",
+       "person": "?"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "After the bath, 19.15. Pyjamas, story, all that",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": "19:15",
+     "end": null,
+     "duration": null,
+     "time_words": "After the bath, 19:15",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "pyjamas",
+      "story"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "The kids of course, and my husband helps",
+  "reading": {
+   "intent": "answer",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event18",
+     "correction": false,
+     "start": "19:15",
+     "end": null,
+     "duration": 45,
+     "time_words": "After the bath, 19.15",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "pyjamas",
+      "story"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my husband",
+       "person": "my husband"
+      },
+      {
+       "mention": "the kids",
+       "person": "the kids"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Yes that is all, thank you",
+  "reading": {
+   "intent": "decline",
+   "name": "Aisha",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

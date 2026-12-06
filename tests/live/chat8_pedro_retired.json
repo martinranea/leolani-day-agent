@@ -1,0 +1,1218 @@
+[
+ {
+  "text": "good morning, Pedro",
+  "reading": {
+   "intent": "small_talk",
+   "name": null,
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "I get up early, today at 6:45. I had breakfast with my wife Carmen, read the newspaper and then walked the dog around the lake for an hour",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "got up at 6:45",
+     "start": "06:45",
+     "end": null,
+     "duration": null,
+     "time_words": "at 6:45",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "having breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "have breakfast with my wife Carmen",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "reading the newspaper",
+     "refer_as": "reading the newspaper",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "read the newspaper",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "walking the dog",
+     "refer_as": "walking the dog",
+     "type": "leisure",
+     "importance": "major",
+     "description": "walk the dog around the lake for an hour",
+     "start": null,
+     "end": null,
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the lake"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "06:45",
+     "end": null,
+     "duration": null,
+     "time_words": "at 6:45",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "at 7:15, it took half an hour. oh no wait, I walked the dog first, before breakfast, and then breakfast at 8:15",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "having breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had breakfast",
+     "start": "08:15",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": true,
+     "start": "08:15",
+     "end": null,
+     "duration": 30,
+     "time_words": "at 7:15, it took half an hour",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my wife Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "just me and Toby, our labrador. after breakfast I read the paper on the balcony until about 9:30, then Carmen and I drove to the market, bought fish and vegetables, and had a coffee with our friends Luis and Ana there",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "walking the dog",
+     "refer_as": "walking the dog",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "walked the dog around the lake with Toby",
+     "start": "07:15",
+     "end": "08:15",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the lake"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Toby",
+       "person": "Toby"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "reading the newspaper",
+     "refer_as": "reading the newspaper",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "read the newspaper on the balcony",
+     "start": "08:15",
+     "end": "09:30",
+     "duration": 90,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the balcony"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "reading the paper",
+     "refer_as": "reading the paper",
+     "type": "leisure",
+     "importance": "major",
+     "description": "read the paper on the balcony",
+     "start": "09:00",
+     "end": "09:30",
+     "duration": 30,
+     "time_words": "until about 9:30",
+     "approximate": true,
+     "where": [
+      "the balcony"
+     ],
+     "what": [
+      "the paper"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shopping",
+     "refer_as": "the market",
+     "type": "shopping",
+     "importance": "minor",
+     "description": "drove to the market, bought fish and vegetables, and had a coffee with friends",
+     "start": "09:30",
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "market"
+     ],
+     "what": [
+      "fish",
+      "vegetables"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Luis and Ana",
+       "person": "Luis and Ana"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "driving to the market",
+     "refer_as": "driving to the market",
+     "type": "shopping",
+     "importance": "major",
+     "description": "drove to the market",
+     "start": "09:30",
+     "end": "10:00",
+     "duration": 30,
+     "time_words": "then",
+     "approximate": false,
+     "where": [
+      "the market"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "buying fish and vegetables",
+     "refer_as": "buying fish and vegetables",
+     "type": "shopping",
+     "importance": "major",
+     "description": "bought fish and vegetables",
+     "start": "10:00",
+     "end": "10:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the market"
+     ],
+     "what": [
+      "fish",
+      "vegetables"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "having coffee",
+     "refer_as": "having coffee",
+     "type": "leisure",
+     "importance": "major",
+     "description": "had a coffee",
+     "start": "10:30",
+     "end": "11:00",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the market"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our friends Luis and Ana",
+       "person": "Luis and Ana"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": true,
+     "start": "07:15",
+     "end": "08:15",
+     "duration": 60,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "the lake"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Toby",
+       "person": "Toby"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "we got there around 10, shopping took maybe 45 minutes, and then coffee with Luis and Ana until 11:30",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "shopping",
+     "refer_as": "the shopping",
+     "type": "shopping",
+     "importance": "major",
+     "description": "bought items",
+     "start": "10:00",
+     "end": "10:45",
+     "duration": 45,
+     "time_words": "around 10, and then 45 minutes",
+     "approximate": true,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "items"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event6",
+     "correction": false,
+     "start": "10:00",
+     "end": null,
+     "duration": 45,
+     "time_words": "we got there around 10, shopping took maybe 45 minutes",
+     "approximate": true,
+     "where": [
+      "market"
+     ],
+     "what": [
+      "fish and vegetables"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "we drove home, Carmen cooked the fish for lunch at 1:30, then I took a nap, and at 5 our daughter dropped off our granddaughter Emma, we took her to the playground until dinner",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "taking a nap",
+     "refer_as": "the nap",
+     "type": "leisure",
+     "importance": "major",
+     "description": "took a nap",
+     "start": "15:00",
+     "end": "16:00",
+     "duration": 60,
+     "time_words": "at 5",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "napping"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "dropping off",
+     "refer_as": "dropping off our granddaughter",
+     "type": "special",
+     "importance": "major",
+     "description": "our daughter dropped off our granddaughter Emma",
+     "start": "17:00",
+     "end": "18:00",
+     "duration": 60,
+     "time_words": "at 5",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dropping off granddaughter"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our daughter",
+       "person": "our daughter"
+      },
+      {
+       "mention": "our granddaughter Emma",
+       "person": "Emma"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "taking to the playground",
+     "refer_as": "taking her to the playground",
+     "type": "leisure",
+     "importance": "major",
+     "description": "took her to the playground",
+     "start": "18:00",
+     "end": "19:00",
+     "duration": 60,
+     "time_words": "until dinner",
+     "approximate": false,
+     "where": [
+      "playground"
+     ],
+     "what": [
+      "playing"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our daughter",
+       "person": "our daughter"
+      },
+      {
+       "mention": "our granddaughter Emma",
+       "person": "Emma"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "driving home",
+     "refer_as": "driving home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "drove home with Carmen",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking the fish",
+     "type": "household",
+     "importance": "major",
+     "description": "Carmen cooked the fish for lunch at 1:30",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "fish"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "napping",
+     "refer_as": "taking a nap",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a nap",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "visiting granddaughter",
+     "refer_as": "visiting granddaughter",
+     "type": "leisure",
+     "importance": "major",
+     "description": "our daughter dropped off our granddaughter Emma, we took her to the playground until dinner",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "playground"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our daughter",
+       "person": "our daughter"
+      },
+      {
+       "mention": "our granddaughter Emma",
+       "person": "Emma"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "had dinner",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our daughter",
+       "person": "our daughter"
+      },
+      {
+       "mention": "our granddaughter Emma",
+       "person": "Emma"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "about an hour, and I napped from 3 to 4 on the sofa",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "13:30",
+     "end": "14:30",
+     "duration": 60,
+     "time_words": "about an hour",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "until about 6:30, then we had dinner at 7, the three of us, and her mom picked her up at 8",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "17:00",
+     "end": "18:30",
+     "duration": 90,
+     "time_words": "until about 6:30",
+     "approximate": true,
+     "where": [
+      "playground"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our granddaughter Emma",
+       "person": "Emma"
+      },
+      {
+       "mention": "our daughter",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "about 45 minutes. after Emma left we watched the news, and I went to bed at 10:30, Carmen stayed up reading",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "watching the news",
+     "refer_as": "watching the news",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched the news after Emma left",
+     "start": "22:30",
+     "end": "23:15",
+     "duration": 45,
+     "time_words": "about 45 minutes",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "the news"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Emma",
+       "person": "Emma"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "22:30",
+     "end": "22:30",
+     "duration": null,
+     "time_words": "at 10:30",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": null,
+     "end": "21:30",
+     "duration": 45,
+     "time_words": "about 45 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "our granddaughter Emma",
+       "person": "Emma"
+      },
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the living room with Carmen, from 8 until about 9, then I did the crossword in bed",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "doing the crossword",
+     "refer_as": "the crossword",
+     "type": "leisure",
+     "importance": "major",
+     "description": "working on a crossword puzzle",
+     "start": "20:00",
+     "end": "21:00",
+     "duration": 60,
+     "time_words": "from 8 until about 9",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "crossword"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "20:00",
+     "end": "21:00",
+     "duration": 60,
+     "time_words": "from 8 until about 9",
+     "approximate": true,
+     "where": [
+      "living room"
+     ],
+     "what": [
+      "did the crossword"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "maybe half an hour, until I got sleepy, and then lights off around 10:30",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 30,
+     "time_words": "maybe half an hour, until I got sleepy, and then lights off around 10:30",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, Carmen was already asleep next to me",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event15",
+     "correction": false,
+     "start": "21:00",
+     "end": "21:30",
+     "duration": 30,
+     "time_words": "maybe half an hour, until I got sleepy",
+     "approximate": true,
+     "where": [
+      "living room"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I watered the tomatoes in the garden for an hour, then helped Carmen in the kitchen and set the table",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "watering the tomatoes",
+     "refer_as": "watering the tomatoes",
+     "type": "household",
+     "importance": "minor",
+     "description": "watered the tomatoes in the garden for an hour",
+     "start": "12:00",
+     "end": "13:00",
+     "duration": 60,
+     "time_words": "an hour",
+     "approximate": false,
+     "where": [
+      "garden"
+     ],
+     "what": [
+      "tomatoes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "helping in the kitchen",
+     "refer_as": "helping in the kitchen",
+     "type": "household",
+     "importance": "minor",
+     "description": "helped Carmen in the kitchen",
+     "start": "13:00",
+     "end": "13:30",
+     "duration": 30,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "setting the table",
+     "refer_as": "setting the table",
+     "type": "household",
+     "importance": "minor",
+     "description": "set the table",
+     "start": "13:30",
+     "end": "13:30",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "right when we got home, around 12",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event16",
+     "correction": false,
+     "start": "12:00",
+     "end": null,
+     "duration": 60,
+     "time_words": "right when we got home, around 12",
+     "approximate": true,
+     "where": [
+      "garden"
+     ],
+     "what": [
+      "tomatoes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone, Carmen was cooking",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "about 20 minutes, and then I set the table, we ate at 1:30",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event17",
+     "correction": false,
+     "start": "13:00",
+     "end": null,
+     "duration": 20,
+     "time_words": "about 20 minutes",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "on the terrace, just me",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "after the nap I had a coffee with Carmen in the kitchen and then fixed the bike in the garage until our daughter arrived",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "coffee",
+     "refer_as": "the coffee",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "had a coffee with Carmen in the kitchen",
+     "start": "15:00",
+     "end": "15:30",
+     "duration": 30,
+     "time_words": "after the nap",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "fixing the bike",
+     "refer_as": "fixing the bike",
+     "type": "hobby",
+     "importance": "minor",
+     "description": "fixed the bike in the garage",
+     "start": "15:30",
+     "end": "16:00",
+     "duration": 30,
+     "time_words": "until our daughter arrived",
+     "approximate": true,
+     "where": [
+      "garage"
+     ],
+     "what": [
+      "bike"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "just 15 minutes",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event19",
+     "correction": false,
+     "start": "16:00",
+     "end": null,
+     "duration": 15,
+     "time_words": "just 15 minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no, alone, Carmen was watching her series",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event20",
+     "correction": false,
+     "start": "16:15",
+     "end": null,
+     "duration": 45,
+     "time_words": "45 min",
+     "approximate": false,
+     "where": [
+      "garage"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "I read a bit of my novel, a detective story, until the lights went off",
+  "reading": {
+   "intent": "story",
+   "name": "Pedro",
+   "new_activities": [
+    {
+     "label": "reading",
+     "refer_as": "the reading",
+     "type": "hobby",
+     "importance": "major",
+     "description": "read a bit of my novel, a detective story",
+     "start": "22:00",
+     "end": "23:00",
+     "duration": 60,
+     "time_words": "until the lights went off",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "my novel, a detective story"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "still in bed, Carmen was sleeping already",
+  "reading": {
+   "intent": "answer",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event21",
+     "correction": false,
+     "start": "21:30",
+     "end": null,
+     "duration": 30,
+     "time_words": "still in bed, Carmen was sleeping already",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "reading a bit of my novel, a detective story"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Carmen",
+       "person": "Carmen"
+      }
+     ],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "yes that's all, thank you Leolani",
+  "reading": {
+   "intent": "finish",
+   "name": "Pedro",
+   "new_activities": [],
+   "updates": []
+  }
+ }
+]

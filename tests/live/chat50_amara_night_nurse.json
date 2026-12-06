@@ -1,0 +1,797 @@
+[
+ {
+  "text": "Hey! I'm Amara, I'm a nurse, I work nights this week so my day is a bit upside down",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Amara",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "Around 2 in the afternoon. I got home from my shift at 8 this morning and slept from 9 to 2. Then I made pancakes and ate them watching the news",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "slept",
+     "refer_as": "the nap",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "slept from 9 to 2",
+     "start": "09:00",
+     "end": "14:00",
+     "duration": 300,
+     "time_words": "from 9 to 2",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [
+      "news"
+     ],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up",
+     "start": "14:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 2 in the afternoon",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "made pancakes",
+     "refer_as": "the pancakes",
+     "type": "meal",
+     "importance": "major",
+     "description": "made pancakes",
+     "start": "14:00",
+     "end": "14:30",
+     "duration": 30,
+     "time_words": "14:00 to 14:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [
+      "news"
+     ],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "watched the news",
+     "refer_as": "the news",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched the news",
+     "start": "14:30",
+     "end": "15:00",
+     "duration": 30,
+     "time_words": "15:00",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "news"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "new",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": null,
+     "time_words": "around 2 in the afternoon",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Right after I woke up, cooking and eating took like 40 minutes",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "cooking and eating",
+     "refer_as": "the cooking and eating",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooking and eating took like 40 minutes",
+     "start": "08:00",
+     "end": "08:40",
+     "duration": 40,
+     "time_words": "Right after I woke up",
+     "approximate": true,
+     "where": [],
+     "what": [
+      "cooking",
+      "eating"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "14:00",
+     "end": null,
+     "duration": 40,
+     "time_words": "Right after I woke up, cooking and eating took like 40 minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "At the kitchen counter, alone, my flatmate Joy was at uni. After that I went for a run in the park, from 3:30 to 4:15",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "run",
+     "refer_as": "the run",
+     "type": "sport",
+     "importance": "major",
+     "description": "ran in the park",
+     "start": "15:30",
+     "end": "16:15",
+     "duration": 45,
+     "time_words": "from 3:30 to 4:15",
+     "approximate": false,
+     "where": [
+      "the park"
+     ],
+     "what": [
+      "run"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "14:00",
+     "end": "14:40",
+     "duration": 40,
+     "time_words": "right after I woke up",
+     "approximate": false,
+     "where": [
+      "kitchen counter"
+     ],
+     "what": [
+      "pancakes"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "No, I watched the news while I was eating, not after. Just the 20 minute bulletin",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "watching the news",
+     "refer_as": "the news",
+     "type": "study",
+     "importance": "major",
+     "description": "watched the 20 minute news bulletin while eating",
+     "start": "18:00",
+     "end": "18:20",
+     "duration": 20,
+     "time_words": "while eating",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "the news"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event5",
+     "correction": true,
+     "start": "14:40",
+     "end": "15:00",
+     "duration": 20,
+     "time_words": "No, I watched the news while I was eating, not after. Just the 20 minute bulletin",
+     "approximate": false,
+     "where": [
+      "kitchen counter"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "My shift ended at 7:30, then I took the bus home, so around 7:35 I guess. At home I showered and had a cup of tea before bed",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "shift end",
+     "refer_as": "my shift",
+     "type": "work",
+     "importance": "major",
+     "description": "shift ended",
+     "start": "19:30",
+     "end": "19:30",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking bus",
+     "refer_as": "the bus",
+     "type": "travel",
+     "importance": "minor",
+     "description": "took the bus",
+     "start": "19:35",
+     "end": "19:35",
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "showering",
+     "refer_as": "your shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "having tea",
+     "refer_as": "a cup of tea",
+     "type": "meal",
+     "importance": "minor",
+     "description": "had a cup of tea",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "19:45",
+     "end": "23:00",
+     "duration": 30,
+     "time_words": "before bed",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event1",
+     "correction": false,
+     "start": "19:35",
+     "end": null,
+     "duration": null,
+     "time_words": "My shift ended at 7:30, then I took the bus home, so around 7:35 I guess",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "As soon as I got in, like ten minutes, then the tea in bed, and I was asleep by 9",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "getting in",
+     "refer_as": "getting in",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "entered the place",
+     "start": "21:00",
+     "end": "21:10",
+     "duration": 10,
+     "time_words": "ten minutes",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drinking tea",
+     "refer_as": "the tea",
+     "type": "meal",
+     "importance": "minor",
+     "description": "drank tea in bed",
+     "start": "21:10",
+     "end": "21:15",
+     "duration": 5,
+     "time_words": "five minutes",
+     "approximate": false,
+     "where": [
+      "bed"
+     ],
+     "what": [
+      "tea"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event8",
+     "correction": true,
+     "start": "14:15",
+     "end": null,
+     "duration": 10,
+     "time_words": "As soon as I got in, like ten minutes",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "Until I fell asleep, so till about 9",
+  "reading": {
+   "intent": "answer",
+   "name": "Amara",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "08:10",
+     "end": "09:00",
+     "duration": 50,
+     "time_words": "Until I fell asleep, so till about 9",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "No, alone. Joy was already gone",
+  "reading": {
+   "intent": "answer",
+   "name": "Amara",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": "08:10",
+     "end": "09:00",
+     "duration": 50,
+     "time_words": "until I fell asleep, so till about 9",
+     "approximate": true,
+     "where": [
+      "bed"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "That was last night, it started at 8 pm yesterday, so not really today. Tonight I start again at 8, I leave the house at 7:15",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "leaving the house",
+     "refer_as": "leaving the house",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "leaving the house",
+     "start": "19:15",
+     "end": null,
+     "duration": null,
+     "time_words": "at 7:15",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event7",
+     "correction": false,
+     "start": "20:00",
+     "end": null,
+     "duration": null,
+     "time_words": "last night, it started at 8 pm yesterday, so not really today. Tonight I start again at 8",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "It's the bus again, about 30 minutes to the hospital. Before that, after my run I showered and cooked a big pot of lentil soup for the week, and Joy and I ate some together at 6",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "showering",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "showered after run",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "after my run",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "lentil soup"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "cooking",
+     "refer_as": "cooking lentil soup",
+     "type": "meal",
+     "importance": "major",
+     "description": "cooked a big pot of lentil soup for the week",
+     "start": "17:30",
+     "end": "18:00",
+     "duration": 30,
+     "time_words": "after my run",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "lentil soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joy",
+       "person": "Joy"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "eating",
+     "refer_as": "eating lentil soup",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate some lentil soup together",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "together at 6",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "lentil soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joy",
+       "person": "Joy"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "19:15",
+     "end": null,
+     "duration": 30,
+     "time_words": "30 minutes to the hospital",
+     "approximate": false,
+     "where": [
+      "bus",
+      "hospital"
+     ],
+     "what": [
+      "lentil soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joy",
+       "person": "Joy"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "Straight after the run, 15 minutes. The cooking took about an hour and a half",
+  "reading": {
+   "intent": "story",
+   "name": "Amara",
+   "new_activities": [
+    {
+     "label": "running",
+     "refer_as": "the run",
+     "type": "sport",
+     "importance": "major",
+     "description": "Straight after the run",
+     "start": "15:00",
+     "end": "15:15",
+     "duration": 15,
+     "time_words": "Straight after",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "cooking",
+     "refer_as": "the cooking",
+     "type": "meal",
+     "importance": "major",
+     "description": "The cooking took about an hour and a half",
+     "start": "16:15",
+     "end": "18:00",
+     "duration": 90,
+     "time_words": "about an hour and a half",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "15:30",
+     "end": null,
+     "duration": 15,
+     "time_words": "straight after the run, 15 minutes",
+     "approximate": false,
+     "where": [
+      "the park"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "In our kitchen, alone, Joy came home just before we ate. That's my day, I need to go catch my bus now!",
+  "reading": {
+   "intent": "answer",
+   "name": "Amara",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event12",
+     "correction": false,
+     "start": "16:15",
+     "end": null,
+     "duration": 15,
+     "time_words": "straight after the run, 15 minutes",
+     "approximate": false,
+     "where": [
+      "kitchen"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "event_id": "event13",
+     "correction": false,
+     "start": "16:30",
+     "end": null,
+     "duration": 90,
+     "time_words": "about an hour and a half",
+     "approximate": true,
+     "where": [
+      "kitchen"
+     ],
+     "what": [
+      "lentil soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joy",
+       "person": "Joy"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "About 30 minutes. Sorry, I really have to run now, bye!",
+  "reading": {
+   "intent": "finish",
+   "name": "Amara",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event14",
+     "correction": false,
+     "start": null,
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "About 30 minutes",
+     "approximate": true,
+     "where": [
+      "the kitchen"
+     ],
+     "what": [
+      "lentil soup"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Joy",
+       "person": "Joy"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,672 @@
+[
+ {
+  "text": "yo im Aylin",
+  "reading": {
+   "intent": "small_talk",
+   "name": "Aylin",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "alarm 8, snoozed till 8.20 oops. no time for breakfast, grabbed a coffee at the station and took the train to uni. stats exam 10-12, think it went ok",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "waking up",
+     "refer_as": "waking up",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "woke up to alarm at 8, snoozed till 8:20",
+     "start": "08:20",
+     "end": null,
+     "duration": null,
+     "time_words": "alarm 8, snoozed till 8.20",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "snoozing",
+     "refer_as": "the snoozing",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "snoozed the alarm",
+     "start": "08:00",
+     "end": "08:20",
+     "duration": 20,
+     "time_words": "from 8 to 8.20",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "alarm clock"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "grabbing a coffee",
+     "refer_as": "the coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "grabbed a coffee at the station",
+     "start": "08:20",
+     "end": "08:30",
+     "duration": 10,
+     "time_words": "from 8.20 to 8.30",
+     "approximate": false,
+     "where": [
+      "the station"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "taking the train",
+     "refer_as": "the train",
+     "type": "travel",
+     "importance": "major",
+     "description": "took the train to uni",
+     "start": "08:30",
+     "end": "08:45",
+     "duration": 15,
+     "time_words": "from 8.30 to 8.45",
+     "approximate": false,
+     "where": [
+      "the train"
+     ],
+     "what": [
+      "train"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "stats exam",
+     "refer_as": "the exam",
+     "type": "study",
+     "importance": "major",
+     "description": "had a stats exam from 10 to 12",
+     "start": "10:00",
+     "end": "12:00",
+     "duration": 120,
+     "time_words": "from 10 to 12",
+     "approximate": false,
+     "where": [
+      "uni"
+     ],
+     "what": [
+      "stats exam"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "08:20",
+     "end": null,
+     "duration": null,
+     "time_words": "alarm 8, snoozed till 8.20",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "left the house at 8.45, coffee was like 5 min, train 9.05 to 9.35 then walked to the exam hall",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "leaving the house",
+     "refer_as": "leaving the house",
+     "type": "travel",
+     "importance": "major",
+     "description": "left the house at 8.45",
+     "start": "08:45",
+     "end": "08:50",
+     "duration": 5,
+     "time_words": "5 min",
+     "approximate": false,
+     "where": [
+      "left the house"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "drinking coffee",
+     "refer_as": "drinking coffee",
+     "type": "meal",
+     "importance": "major",
+     "description": "drank coffee",
+     "start": "08:50",
+     "end": "08:55",
+     "duration": 5,
+     "time_words": "5 min",
+     "approximate": false,
+     "where": [
+      "left the house"
+     ],
+     "what": [
+      "coffee"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "walking",
+     "refer_as": "walking",
+     "type": "leisure",
+     "importance": "major",
+     "description": "walked to the exam hall",
+     "start": "09:35",
+     "end": "09:45",
+     "duration": 10,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "walked to the exam hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "08:45",
+     "end": null,
+     "duration": 5,
+     "time_words": "5 min",
+     "approximate": false,
+     "where": [
+      "station"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "no just me, I was too nervous to talk to anyone. after the exam I met my friend Selin for lunch at a turkish place near campus",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "lunch",
+     "refer_as": "the lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "met my friend Selin for lunch at a turkish place near campus",
+     "start": "12:00",
+     "end": "13:00",
+     "duration": 60,
+     "time_words": "after the exam",
+     "approximate": false,
+     "where": [
+      "a turkish place near campus"
+     ],
+     "what": [
+      "lunch"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my friend Selin",
+       "person": "Selin"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event2",
+     "correction": false,
+     "start": "08:45",
+     "end": "08:50",
+     "duration": 5,
+     "time_words": "5 min",
+     "approximate": false,
+     "where": [
+      "station"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "in the big exam hall, about 200 students, nobody I knew really. lunch was maybe an hour and a half, we talked about the exam the whole time",
+  "reading": {
+   "intent": "answer",
+   "name": "Aylin",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "10:00",
+     "end": "12:00",
+     "duration": 120,
+     "time_words": "stats exam",
+     "approximate": false,
+     "where": [
+      "big exam hall"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "went home and crashed, slept on the couch for like 2 hours. then in the evening my mum called around 7 and we were on the phone for ages",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "going home",
+     "refer_as": "going home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "went home and crashed",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "crashed",
+     "refer_as": "the crash",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "took a long rest",
+     "start": "18:00",
+     "end": "20:00",
+     "duration": 120,
+     "time_words": "for like 2 hours",
+     "approximate": true,
+     "where": [
+      "couch at home"
+     ],
+     "what": [
+      "slept"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "sleeping",
+     "refer_as": "sleeping",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "slept on the couch for like 2 hours",
+     "start": null,
+     "end": null,
+     "duration": 120,
+     "time_words": "like 2 hours",
+     "approximate": true,
+     "where": [
+      "couch at home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "had a phone call",
+     "refer_as": "the call",
+     "type": "social",
+     "importance": "major",
+     "description": "talked on the phone",
+     "start": "19:00",
+     "end": "21:00",
+     "duration": 120,
+     "time_words": "for ages",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "talked"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "talking on the phone",
+     "refer_as": "talking on the phone",
+     "type": "communication",
+     "importance": "minor",
+     "description": "my mum called around 7 and we were on the phone for ages",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "around 7, for ages",
+     "approximate": true,
+     "where": [
+      "phone"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "honestly like an hour and a bit, she wanted every detail of the exam haha",
+  "reading": {
+   "intent": "answer",
+   "name": "Aylin",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event9",
+     "correction": false,
+     "start": null,
+     "end": null,
+     "duration": 75,
+     "time_words": "honestly like an hour and a bit",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my mum",
+       "person": "mum"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "nothing much, scrolled on my phone and ordered pizza which came around 6.30",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "scrolling on phone",
+     "refer_as": "scrolling on my phone",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "scrolled on my phone",
+     "start": "18:00",
+     "end": "18:30",
+     "duration": 30,
+     "time_words": "nothing much",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "ordering pizza",
+     "refer_as": "ordering pizza",
+     "type": "meal",
+     "importance": "minor",
+     "description": "ordered pizza",
+     "start": "18:30",
+     "end": "18:30",
+     "duration": null,
+     "time_words": "around 6.30",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "until the pizza came basically",
+  "reading": {
+   "intent": "answer",
+   "name": "Aylin",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "16:00",
+     "end": "18:30",
+     "duration": 150,
+     "time_words": "until the pizza came basically",
+     "approximate": true,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "alone on the couch. ate the pizza in like 20 min before mum called",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "eating",
+     "refer_as": "the pizza",
+     "type": "meal",
+     "importance": "major",
+     "description": "ate the pizza in like 20 min",
+     "start": "20:00",
+     "end": "20:20",
+     "duration": 20,
+     "time_words": "in like 20 min",
+     "approximate": true,
+     "where": [
+      "the couch"
+     ],
+     "what": [
+      "pizza"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "receiving a call",
+     "refer_as": "mum's call",
+     "type": "communication",
+     "importance": "minor",
+     "description": "mum called",
+     "start": "20:20",
+     "end": "20:30",
+     "duration": 10,
+     "time_words": "before mum called",
+     "approximate": true,
+     "where": [
+      "the couch"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "mum",
+       "person": "mum"
+      }
+     ],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": "16:00",
+     "end": "17:20",
+     "duration": 80,
+     "time_words": "until the pizza came basically",
+     "approximate": false,
+     "where": [
+      "couch at home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "just a couple of minutes, I ate it right when it arrived at 6.30",
+  "reading": {
+   "intent": "answer",
+   "name": "Aylin",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "18:30",
+     "end": "18:35",
+     "duration": 5,
+     "time_words": "just a couple of minutes, I ate it right when it arrived at 6.30",
+     "approximate": false,
+     "where": [
+      "couch at home"
+     ],
+     "what": [
+      "pizza"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "at home alone, ordered it on the app. after mum I watched one episode of a show and went to bed around 10, super early for me",
+  "reading": {
+   "intent": "story",
+   "name": "Aylin",
+   "new_activities": [
+    {
+     "label": "watching",
+     "refer_as": "the episode",
+     "type": "leisure",
+     "importance": "minor",
+     "description": "watched one episode of a show",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "watched one episode of a show"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "major",
+     "description": "went to bed",
+     "start": "22:00",
+     "end": "22:00",
+     "duration": null,
+     "time_words": "around 10",
+     "approximate": true,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "went to bed"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ }
+]
