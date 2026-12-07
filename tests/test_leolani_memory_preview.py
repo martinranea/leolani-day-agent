@@ -210,6 +210,28 @@ class MemoryPreviewTests(unittest.TestCase):
         agent.respond.assert_called_once_with("scenario-a", "It started at 7:40 and lasted 5 minutes.")
         self.assertEqual(1, [c.args[0] for c in bus.publish.call_args_list].count("speech-out"))
 
+    def test_voices_in_the_room_do_not_repeat_the_question(self):
+        # Speech test, 8 December: voices in the room, heard as English, got "And after all that checking, what time
+        # did you wake up?", "Let's go through your day. What time did you wake up?", "Mm-hm, let's start. What time
+        # did you wake up today?"
+        bus, llm, agent = Mock(), Mock(), Mock()
+        service = LLMService("text-in", "text-out", None, llm, bus, None, preview=agent,
+                             speech_in_topic="speech-in", speech_out_topic="speech-out")
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"),              patch.object(service, "_create_payload", side_effect=lambda response, s: response),              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p),              patch("cltl.llm.service.threading.Timer", PauseAfterEachPiece):
+            for heard, reply in (("Although his mother is already doing the job.",
+                                  "And after all that checking, what time did you wake up?"),
+                                 ("and you will look at every five minutes.",
+                                  "Let's go through your day. What time did you wake up?"),
+                                 ("Yeah right.", "Mm-hm, let's start. What time did you wake up today?"),
+                                 ("At 7 something.", "Sorry, what time did you wake up?"),
+                                 ("At 7:30.", "And after waking up, what did you do?")):
+                agent.respond.return_value = reply
+                service._process(SimpleNamespace(metadata=SimpleNamespace(topic="speech-in"),
+                                                 payload=SimpleNamespace(signal=SimpleNamespace(text=heard))))
+        self.assertEqual(["And after all that checking, what time did you wake up?",
+                          "Sorry, what time did you wake up?", "And after waking up, what did you do?"],
+                         [c.args[1] for c in bus.publish.call_args_list if c.args[0] == "speech-out"])
+
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()
         llm.respond.return_value = "Hello"

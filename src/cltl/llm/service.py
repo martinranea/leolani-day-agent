@@ -34,7 +34,8 @@ NOISE = {"thank you", "thanks", "thank you for watching", "thanks for watching",
 # Speech recognition sends a sentence in pieces where the speaker pauses ("It started at 7:40" / "and lasted 5
 # minutes"): the pieces heard within this many seconds of each other are answered together, as one message
 SPEECH_PAUSE = 2.5
-ECHO_SECONDS = 60  # what was said aloud this long ago may still come back through the microphone
+ECHO_SECONDS = 60
+ASK_AGAIN_SECONDS = 30  # what was said aloud this long ago may still come back through the microphone
 
 class LLMService:
     """
@@ -194,9 +195,24 @@ class LLMService:
             # rest and mute the microphone while it comes
             return
 
+        if spoken and not re.search(r"[0-9]", text) and self._asked_again(scenario_id, response):
+            # Voices in the room heard as speech ("Although his mother is already doing the job.", 8 December) got
+            # "What time did you wake up?" three times in a row: the same question is not asked again so soon,
+            # unless what was heard had a number (a time that was not understood is asked again)
+            logger.info("Not asked again: %s (heard: %s)", response, text)
+            return
+
         history.append(("user", text))
         history.append(("assistant", response))
         self._reply(scenario_id, response, event)
+
+    def _asked_again(self, scenario_id, response):
+        """Whether the reply's question is the one asked last, less than ASK_AGAIN_SECONDS ago."""
+        last = self._last_reply.get(scenario_id)
+        if not last or time.monotonic() - last[0] >= ASK_AGAIN_SECONDS:
+            return False
+        question, before = _words(_question(response)), set(_words(_question(last[1])))
+        return bool(question) and sum(word in before for word in question) >= 0.7 * len(question)
 
     def _is_echo(self, text):
         """Whether the microphone heard what was just said aloud: most of its words were in one of those lines."""
@@ -278,3 +294,10 @@ class LLMService:
 
 def _words(text):
     return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def _question(reply):
+    """The last question of a reply ("Mm-hm, let's start. What time did you wake up today?" -> its last sentence)."""
+    sentences = [part for part in re.split(r"(?<=[.!?])\s+", reply.strip()) if part]
+    asked = [part for part in sentences if part.endswith("?")]
+    return asked[-1] if asked else ""
