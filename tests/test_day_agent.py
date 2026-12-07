@@ -211,6 +211,24 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(check_reply("That's a good workout! What came next after relaxing?", "I relaxed",
                                      goal, state, True), "What came next after relaxing?")
 
+    def test_speech_recognition_clocks(self):
+        # Whisper (the platform's ASR) writes clocks as "840", "nine fifteen" and "a.m." (ASR-style chats, 7 December:
+        # the turns with them were lost)
+        cases = {"I woke up at nine fifteen.": "I woke up at 9:15.",
+                 "up at seven forty five": "up at 7:45",
+                 "breakfast at eight oh five": "breakfast at 8:05",
+                 "from two to three thirty": "from 2 to 3:30",
+                 "I got to the office at 840 and had a meeting until 1030.":
+                     "I got to the office at 8:40 and had a meeting until 10:30.",
+                 "at 930 am": "at 9:30 am",
+                 "My shift was from 8 a.m. to 4 p.m. Then I left.": "My shift was from 8 am to 4 pm. Then I left.",
+                 # amounts stay
+                 "I ran 100 km": "I ran 100 km",
+                 "I had two ten minute breaks": "I had two ten minute breaks",
+                 "I walked about 200 steps": "I walked about 200 steps"}
+        for said, read in cases.items():
+            self.assertEqual(d.normalize_times(said), read)
+
     def test_bare_greeting_first_asks_the_name(self):
         # Live test 7 December, Leolani's chat UI: the person opens with "Hi" (no /start) and got "What time did you
         # wake up today?" without being asked the name

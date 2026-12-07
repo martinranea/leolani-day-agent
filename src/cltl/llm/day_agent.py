@@ -6233,6 +6233,29 @@ def normalize_times(text):
     ends = r"(?=\s*(?:[.,;!?]|$|am\b|pm\b|o'?clock|and\b(?!\s+a\s+half)|then\b|or\b|with\b|for\b|in\s+the\b|-|–|to\b|till\b|until\b))"
     text = re.sub(rf"\bhalf\s+({'|'.join(HOUR_WORDS)})\b{ends}",
                   lambda m: f"{number(m.group(1))}:30", text, flags=re.I)
+    # Speech recognition (Whisper) writes clocks other ways (live test 7 December, ASR-style chats):
+    # "8 a.m. to 4 p.m." -- the dots read as sentence ends; "at 840", "until 1030" for 8:40 and 10:30;
+    # "nine fifteen", "ten thirty", "seven forty five", "eight oh five" for 9:15, 10:30, 7:45, 8:05
+    text = re.sub(r"\b([ap])\.\s?m\.(?=\s+(?-i:[A-Z])|\s*$)", lambda m: m.group(1).lower() + "m.", text, flags=re.I)
+    text = re.sub(r"\b([ap])\.\s?m\.", lambda m: m.group(1).lower() + "m", text, flags=re.I)
+    not_amount = r"(?!\s*(?:km|kilomet|met(?:er|re)|miles?|euros?|dollars?|%|percent|steps?|people|calories|kg|pages?|words?)\b)"
+    text = re.sub(r"\b(at|from|till|until|til|by|around|about|to|since|before|after)(\s+)([1-9]|1\d|2[0-3])([0-5]\d)\b"
+                  + not_amount, r"\1\2\3:\4", text, flags=re.I)
+    text = re.sub(r"\b([1-9]|1[0-2])([0-5]\d)\s*(am|pm)\b", r"\1:\2 \3", text, flags=re.I)
+    tens = {"ten": 10, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
+    ones = {"five": 5}
+    minutes = (r"(oh\s+(?:one|two|three|four|five|six|seven|eight|nine)|(?:twenty|thirty|forty|fifty)(?:[\s-]five)?"
+               r"|ten|fifteen)")
+
+    def spoken(match):
+        said = match.group(2).lower().replace("-", " ").split()
+        if said[0] == "oh":
+            minute = (HOUR_WORDS.index(said[1]) if said[1] in HOUR_WORDS else 0)
+        else:
+            minute = tens[said[0]] + (ones.get(said[1], 0) if len(said) > 1 else 0)
+        return f"{number(match.group(1))}:{minute:02d}"
+    text = re.sub(rf"\b({'|'.join(HOUR_WORDS)})\s+{minutes}\b{ends}(?!\s*(?:minutes?|mins?|hours?)\b)", spoken, text,
+                  flags=re.I)
     text = re.sub(rf"\b(at|from|till|until|til|by|around|about)\s+({'|'.join(HOUR_WORDS)})\b{ends}",
                   lambda m: f"{m.group(1)} {number(m.group(2))}", text, flags=re.I)
     return text
