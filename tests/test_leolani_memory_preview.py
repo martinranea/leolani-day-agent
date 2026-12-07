@@ -20,6 +20,35 @@ class FakeExtractor:
                             "evidence": text, "fields": {}}], "after": []}
 
 
+class PauseAfterEachPiece:
+    """threading.Timer for speech heard with a pause after every piece: answered at once."""
+    def __init__(self, seconds, function, args=()):
+        self.function, self.args = function, args
+
+    def start(self):
+        self.function(*self.args)
+
+    def cancel(self):
+        pass
+
+
+class NoPauseYet(PauseAfterEachPiece):
+    """threading.Timer for pieces heard without a pause: nothing answered until the test calls pause()."""
+    waiting = []
+
+    def start(self):
+        NoPauseYet.waiting.append(self)
+
+    def cancel(self):
+        NoPauseYet.waiting.remove(self)
+
+    @classmethod
+    def pause(cls):
+        for timer in list(cls.waiting):
+            cls.waiting.remove(timer)
+            timer.function(*timer.args)
+
+
 class MemoryPreviewTests(unittest.TestCase):
     def test_no_activity_message_does_not_create_a_pending_proposal(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -105,7 +134,7 @@ class MemoryPreviewTests(unittest.TestCase):
         with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
              patch.object(service, "_create_payload", return_value="payload"), \
              patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"), \
-             patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
+             patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p),              patch("cltl.llm.service.threading.Timer", PauseAfterEachPiece):
             service._process(event)
         agent.respond.assert_called_once_with("scenario-a", "Hi, I'm Sam.")
         self.assertEqual([("text-in", "heard"), ("text-out", "payload"), ("speech-out", "payload")],
@@ -123,7 +152,7 @@ class MemoryPreviewTests(unittest.TestCase):
         with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
              patch.object(service, "_create_payload", return_value="payload"), \
              patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"), \
-             patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
+             patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p),              patch("cltl.llm.service.threading.Timer", PauseAfterEachPiece):
             service._process(event)
         self.assertEqual(2, agent.respond.call_count)
         agent.respond.assert_called_with("scenario-a", "Let's see. Let's see.")
@@ -140,7 +169,7 @@ class MemoryPreviewTests(unittest.TestCase):
         def event(topic, text):
             return SimpleNamespace(metadata=SimpleNamespace(topic=topic),
                                    payload=SimpleNamespace(signal=SimpleNamespace(text=text)))
-        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"),              patch.object(service, "_create_payload", return_value="payload"),              patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"),              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"),              patch.object(service, "_create_payload", return_value="payload"),              patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"),              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p),              patch("cltl.llm.service.threading.Timer", PauseAfterEachPiece):
             service._process(event("speech-out", "How about lunchtime, what did you do around noon?"))
             service._process(event("speech-in", "How about lunchtime?"))
             service._process(event("speech-in", "What did you do around news?"))
@@ -162,6 +191,24 @@ class MemoryPreviewTests(unittest.TestCase):
             service._process(event("speech-in", "That's all, bye bye."))
         self.assertEqual(6, agent.respond.call_count)
         self.assertEqual(1, [c.args for c in bus.publish.call_args_list].count(("speech-out", "payload")))
+
+    def test_a_sentence_heard_in_pieces_is_answered_once(self):
+        # Speech test, 8 December: "It started at 7:40" / "and lasted 5 minutes" (cut at a pause) got the breakfast
+        # question after the first piece, and the 5 minutes were then read as the breakfast's
+        bus, llm, agent = Mock(), Mock(), Mock()
+        agent.respond.return_value = "And breakfast: what time did it start?"
+        service = LLMService("text-in", "text-out", None, llm, bus, None, preview=agent,
+                             speech_in_topic="speech-in", speech_out_topic="speech-out")
+        heard = [SimpleNamespace(metadata=SimpleNamespace(topic="speech-in"),
+                                 payload=SimpleNamespace(signal=SimpleNamespace(text=text)))
+                 for text in ("It started at 7:40", "and lasted 5 minutes.")]
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"),              patch.object(service, "_create_payload", return_value="payload"),              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p),              patch("cltl.llm.service.threading.Timer", NoPauseYet):
+            for event in heard:
+                service._process(event)
+            agent.respond.assert_not_called()
+            NoPauseYet.pause()
+        agent.respond.assert_called_once_with("scenario-a", "It started at 7:40 and lasted 5 minutes.")
+        self.assertEqual(1, [c.args[0] for c in bus.publish.call_args_list].count("speech-out"))
 
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()

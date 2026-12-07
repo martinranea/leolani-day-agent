@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 import re
+import threading
 import time
 from collections import defaultdict, deque
 from typing import Optional
@@ -30,6 +31,9 @@ NOTHING_SEEN = "I don't see anything at the moment."
 _PUNCTUATION = re.compile(r"[^\w\s]")
 # What speech recognition writes for silence or noise (seen on the platform, 7 December)
 NOISE = {"thank you", "thanks", "thank you for watching", "thanks for watching", "you", "okay", "ok", "bye", "bye bye"}
+# Speech recognition sends a sentence in pieces where the speaker pauses ("It started at 7:40" / "and lasted 5
+# minutes"): the pieces heard within this many seconds of each other are answered together, as one message
+SPEECH_PAUSE = 2.5
 ECHO_SECONDS = 60  # what was said aloud this long ago may still come back through the microphone
 
 class LLMService:
@@ -89,6 +93,8 @@ class LLMService:
         self._echoed = set()  # ids of heard speech this service put on the input topic for the chat to show
         self._said = deque(maxlen=20)  # (time, words) of what was said aloud, by Leolani or the platform
         self._last_reply = {}  # scenario id -> (time, reply)
+        self._heard = {}  # scenario id -> (pieces of speech not answered yet, timer, last event)
+        self._lock = threading.RLock()  # the agent answers one message at a time (worker thread and speech timers)
         self._topic_worker = None
 
     def start(self, timeout=30):
@@ -136,8 +142,28 @@ class LLMService:
                 logger.info("Not answered (noise or Leolani's own voice): %s", text)
                 return
         scenario_id = extract_scenario_id(event)
-        history = self._history[scenario_id]
         if spoken:
+            self._hear(scenario_id, text, event)
+            return
+        self._answer(scenario_id, text, event)
+
+    def _hear(self, scenario_id, text, event):
+        """Waits SPEECH_PAUSE seconds for more pieces of the same sentence before answering."""
+        with self._lock:
+            pieces, timer, _ = self._heard.get(scenario_id, ([], None, None))
+            if timer:
+                timer.cancel()
+            timer = threading.Timer(SPEECH_PAUSE, self._answer_heard, args=(scenario_id,))
+            timer.daemon = True
+            self._heard[scenario_id] = (pieces + [text], timer, event)
+            timer.start()
+
+    def _answer_heard(self, scenario_id):
+        with self._lock:
+            pieces, _, event = self._heard.pop(scenario_id, ([], None, None))
+            if not pieces:
+                return
+            text = " ".join(pieces)
             # The chat shows only its own topics, and everything on the output topic as Leolani's: what the
             # microphone heard is shown on the user's side by publishing it on the chat's input topic, which
             # this service hears again and skips (_echoed)
@@ -145,7 +171,17 @@ class LLMService:
             self._echoed.add(signal.id)
             self._event_bus.publish(self._input_topic, Event.for_scenario_payload(
                 scenario_id, TextSignalEvent.for_speaker(signal), source=event))
+            try:
+                self._answer(scenario_id, text, event, spoken=True)
+            except Exception:
+                logger.exception("Failed to answer what was heard: %s", text)
 
+    def _answer(self, scenario_id, text, event, spoken=False):
+        with self._lock:
+            self._answer_now(scenario_id, text, event, spoken)
+
+    def _answer_now(self, scenario_id, text, event, spoken):
+        history = self._history[scenario_id]
         if self._preview is not None:
             response = self._preview.respond(scenario_id, text)
         elif self._is_look_request(text, scenario_id):
