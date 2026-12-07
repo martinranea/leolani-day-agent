@@ -59,11 +59,19 @@ class LLMService:
             if mode != "day_agent":
                 topic_object = None  # preview accepts text only; the day agent also takes the photos
 
+        speech_in = config.get("topic_speech_in") if "topic_speech_in" in config else None
+        speech_out = config.get("topic_speech_out") if "topic_speech_out" in config else None
         return cls(config.get("topic_in"), config.get("topic_out"), topic_object,
-                   llm, event_bus, resource_manager, preview=preview)
+                   llm, event_bus, resource_manager, preview=preview,
+                   speech_in_topic=speech_in or None, speech_out_topic=speech_out or None)
 
     def __init__(self, input_topic: str, output_topic: str, object_topic: Optional[str], llm: LLM,
-                 event_bus: EventBus, resource_manager: ResourceManager, preview=None):
+                 event_bus: EventBus, resource_manager: ResourceManager, preview=None,
+                 speech_in_topic: Optional[str] = None, speech_out_topic: Optional[str] = None):
+        """speech_in_topic: where the platform's speech recognition publishes what the microphone heard, besides
+        the typed input_topic; speech_out_topic: what the platform speaks aloud, besides the chat's output_topic."""
+        self._speech_in_topic = speech_in_topic
+        self._speech_out_topic = speech_out_topic
         self._llm = llm
         self._preview = preview
         self._event_bus = event_bus
@@ -77,8 +85,9 @@ class LLMService:
         self._topic_worker = None
 
     def start(self, timeout=30):
-        topics = [self._input_topic] + ([self._object_topic] if self._object_topic else [])
-        self._topic_worker = TopicWorker(topics, self._event_bus, provides=[self._output_topic],
+        topics = [self._input_topic] + [t for t in (self._object_topic, self._speech_in_topic) if t]
+        provides = [self._output_topic] + ([self._speech_out_topic] if self._speech_out_topic else [])
+        self._topic_worker = TopicWorker(topics, self._event_bus, provides=provides,
                                          resource_manager=self._resource_manager, processor=self._process,
                                          buffer_size=64, name=self.__class__.__name__)
         self._topic_worker.start().wait()
@@ -96,16 +105,28 @@ class LLMService:
             self._process_object(event)
         elif event.metadata.topic == self._input_topic:
             self._process_text(event)
+        elif self._speech_in_topic and event.metadata.topic == self._speech_in_topic:
+            self._process_text(event, spoken=True)
         else:
             logger.warning("Ignoring event on unexpected topic %s", event.metadata.topic)
 
-    def _process_text(self, event: Event[TextSignalEvent]):
+    def _process_text(self, event: Event[TextSignalEvent], spoken=False):
         text = event.payload.signal.text
         if not text or not text.strip():
             return
 
+        if spoken:
+            # Speech recognition marks turns with dashes ("- Yes.", "-"): drop them, and noise with no word at all
+            text = " ".join(part.strip() for part in text.split(" - ")).strip().lstrip("-").strip()
+            if not re.search(r"[A-Za-z]", text):
+                return
         scenario_id = extract_scenario_id(event)
         history = self._history[scenario_id]
+        if spoken:
+            # The chat shows only its own topics: what the microphone heard is shown there on the user's side
+            signal = TextSignal.for_scenario(scenario_id, timestamp_now(), timestamp_now(), None, text)
+            self._event_bus.publish(self._output_topic, Event.for_scenario_payload(
+                scenario_id, TextSignalEvent.for_speaker(signal), source=event))
 
         if self._preview is not None:
             response = self._preview.respond(scenario_id, text)
@@ -119,10 +140,14 @@ class LLMService:
 
         history.append(("user", text))
         history.append(("assistant", response))
+        self._reply(scenario_id, response, event)
 
-        self._event_bus.publish(self._output_topic,
-                                Event.for_scenario_payload(scenario_id, self._create_payload(response, scenario_id),
-                                                           source=event))
+    def _reply(self, scenario_id, response, source):
+        """Shows the reply in the chat and, with a speech output topic, has the platform say it aloud."""
+        for topic in (self._output_topic, self._speech_out_topic):
+            if topic:
+                self._event_bus.publish(topic, Event.for_scenario_payload(
+                    scenario_id, self._create_payload(response, scenario_id), source=source))
 
     def _is_look_request(self, text: str, scenario_id: str) -> bool:
         """Whether the user asks what the agent sees.
@@ -169,9 +194,7 @@ class LLMService:
         logger.info("Photo for scenario %s: %s", scenario_id, description)
         response = self._preview.see(scenario_id, description, scenes[0] if scenes else None)
         if response:
-            self._event_bus.publish(self._output_topic,
-                                    Event.for_scenario_payload(scenario_id, self._create_payload(response, scenario_id),
-                                                               source=event))
+            self._reply(scenario_id, response, event)
 
     def _create_payload(self, response, scenario_id):
         signal = TextSignal.for_scenario(scenario_id, timestamp_now(), timestamp_now(), None, response)

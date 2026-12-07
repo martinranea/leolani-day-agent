@@ -94,6 +94,35 @@ class MemoryPreviewTests(unittest.TestCase):
         agent.see.assert_called_once_with("scenario-a", "A modern kitchen with blue cabinets.", "kitchen")
         bus.publish.assert_called_once_with("text-out", "out-event")
 
+    def test_speech_goes_to_the_day_agent_and_the_reply_is_spoken(self):
+        # The microphone's text arrives on the speech topic: it is shown in the chat, answered there and said aloud
+        bus, llm, agent = Mock(), Mock(), Mock()
+        agent.respond.return_value = "What time did you wake up?"
+        service = LLMService("text-in", "text-out", None, llm, bus, None, preview=agent,
+                             speech_in_topic="speech-in", speech_out_topic="speech-out")
+        event = SimpleNamespace(metadata=SimpleNamespace(topic="speech-in"),
+                                payload=SimpleNamespace(signal=SimpleNamespace(text="Hi, I'm Sam.")))
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
+             patch.object(service, "_create_payload", return_value="payload"), \
+             patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"), \
+             patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
+            service._process(event)
+        agent.respond.assert_called_once_with("scenario-a", "Hi, I'm Sam.")
+        self.assertEqual([("text-out", "heard"), ("text-out", "payload"), ("speech-out", "payload")],
+                         [c.args for c in bus.publish.call_args_list])
+        # What speech recognition made of noise (seen on the platform, 7 December) is not answered
+        for noise in ("-", "- -", " "):
+            event.payload.signal.text = noise
+            service._process(event)
+        event.payload.signal.text = "- Let's see. - Let's see."
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
+             patch.object(service, "_create_payload", return_value="payload"), \
+             patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"), \
+             patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
+            service._process(event)
+        self.assertEqual(2, agent.respond.call_count)
+        agent.respond.assert_called_with("scenario-a", "Let's see. Let's see.")
+
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()
         llm.respond.return_value = "Hello"
