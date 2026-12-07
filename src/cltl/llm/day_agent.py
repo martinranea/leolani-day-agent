@@ -183,7 +183,7 @@ class DayAgent:
             return self._say(session, state, {"kind": "greet"}, None)
         if command == "/finish":
             return self._say(session, state, {"kind": "finish"}, None)
-        if not state["turns"] and BARE_GREETING.match(text):
+        if not any(t["speaker"] == "user" for t in state["turns"]) and BARE_GREETING.match(text):
             # A conversation the person opens with "Hi" (Leolani's chat UI, where no /start comes first): Leolani
             # introduces herself and asks the name, as after /start (live test 7 December)
             add_turn(state, "user", text)
@@ -204,6 +204,7 @@ class DayAgent:
             text = re.sub(r"\s*(?:\.\.\.|…|,|-+)\s*$", "", fragment) + " " + text
         # (the clocks and lengths as Qwen and the rules read them: "17h-17h30", "half 12", live chats 30-31)
         text = normalize_times(text)
+        ahead = highlights_ahead(state, text)
         turn = add_turn(state, "user", heard)
         if command == "/next":
             reading = {"intent": "move_on", "name": None, "new_activities": [], "updates": []}
@@ -214,12 +215,43 @@ class DayAgent:
                 self.folder(session).mkdir(parents=True, exist_ok=True)
                 with open(self.folder(session) / "readings.jsonl", "a", encoding="utf-8") as log:
                     log.write(json.dumps({"turn_id": turn, "text": text, "reading": reading}, ensure_ascii=False) + "\n")
-                write_json(self.folder(session) / "state_before_last_turn.json", state)
+                write_json(self.folder(session) / "state_before_last_turn.json",
+                           {**state, "events": {**state["events"], **ahead}})
             except OSError:
                 pass
-        touched = apply_reading(state, reading, turn, text)
+        touched = highlights_back(state, ahead, apply_reading(state, reading, turn, text), turn)
+        # What they told about a photo is a highlight of their day: the photo stays with it
+        asked = state["agenda"].get("goal") or {}
+        if asked.get("kind") == "photo":
+            photo = state["photos"][asked["photo"]]
+            for ref in touched:
+                state["events"][ref]["photo"] = photo["description"]
+                photo["events"].append(ref)
         goal = choose_goal(state, reading, touched)
+        state["events"].update(ahead)
+        state["agenda"].pop("ahead", None)
         return self._say(session, state, goal, reading)
+
+    def see(self, session, description, scene=None):
+        """A photo the person shares (uploaded in the chat UI and described by the platform's VLM).
+
+        The course starts the conversation from a couple of photos of the day's highlights: Leolani asks about each
+        one first (what they were doing there, and when), then goes through the day from waking up."""
+        description = " ".join((description or (f"a {scene}" if scene else "")).split())
+        if not session or not description:
+            return None
+        state = copy.deepcopy(self.memory(session))
+        photos = state.setdefault("photos", [])
+        if any(p["description"] == description for p in photos):
+            return None    # the same picture again
+        photos.append({"description": description, "scene": scene, "asked": False, "events": []})
+        if state["phase"] == "finished":
+            state["phase"] = "day"
+        if not state["name"] and (state["agenda"].get("goal") or {}).get("kind") in (None, "greet"):
+            # (before the name: thank, and ask the name; the photos come right after it)
+            return self._say(session, state, {"kind": "greet", "photo": True}, None)
+        goal = next_photo(state)
+        return self._say(session, state, goal, None)
 
     def _say(self, session, state, goal, reading):
         text = self._phrase(state, goal, reading)
@@ -420,7 +452,8 @@ class DayAgent:
 
     def _phrase(self, state, goal, reading):
         template = fallback_text(state, goal)
-        if goal["kind"] in ("greet", "finish", "goodbye", "clarify_person") or not hasattr(self.llm, "extract_json"):
+        if goal["kind"] in ("greet", "finish", "goodbye", "clarify_person", "photo") \
+                or not hasattr(self.llm, "extract_json"):
             return template
         description = describe_goal(state, goal)
         if description is None:
@@ -473,7 +506,9 @@ def add_turn(state, speaker, text):
 def new_event(state, activity, turn, text):
     # (a new number, never one in use: after two activities were joined (same_thing), the count gave the number of a
     # saved one, and four new activities overwrote it and each other, live chat 26)
-    numbers = [int(r[5:]) for r in state["events"] if r.startswith("event") and r[5:].isdigit()]
+    # (nor one of a photo's activity taken out for this message, see highlights_ahead)
+    numbers = [int(r[5:]) for r in list(state["events"]) + state["agenda"].get("ahead", [])
+               if r.startswith("event") and r[5:].isdigit()]
     ref = f"event{max(numbers, default=0) + 1}"
     state["events"][ref] = {
         "event_type": activity["type"] if activity["type"] in EVENT_TYPES else "special",
@@ -2374,7 +2409,10 @@ def about_when(state, ref, depth=0):
         before = about_when(state, event["after"], depth + 1)
         known = interval(state["events"][event["after"]])
         return known[1] if known else before
-    return None
+    # (or the start of the timed event it leads to: "around 7:40" for the ride to the training at 20:00 is 19:40,
+    # photo test 7 December)
+    leads_to = [interval(e)[0] for e in state["events"].values() if e.get("after") == ref and interval(e)]
+    return min(leads_to) if leads_to and event["event_type"] == "travel" else None
 
 
 def meal_named(state, reading, text):
@@ -7511,8 +7549,14 @@ def apply_reading(state, reading, turn, text):
                     and not re.match(r"(?:right|just|straight|directly)\s+after\b", update.get("time_words") or "", re.I) \
                     and 60 <= minutes < 12 * 60 and about_when(state, ref) is not None:
                 moved = clock_in_context(minutes // 60, minutes % 60, None, about_when(state, ref)) % (24 * 60)
-                if moved != minutes and to_minutes(update.get("end")) is None:
+                end = to_minutes(update.get("end"))
+                if moved != minutes and end is None:
                     update["start"] = to_clock(moved)
+                # (with the end its length gives: "around 7:40, it takes 15 minutes" for the ride to the training at
+                # 20:00, photo test 7 December)
+                elif moved != minutes and state["events"][ref]["event_type"] == "travel" \
+                        and minutes < end <= minutes + 3 * 60 and end + moved - minutes < 24 * 60:
+                    update["start"], update["end"] = to_clock(moved), to_clock(end + moved - minutes)
     for update in reading["updates"]:
         if update["event_id"] in state["events"]:
             apply_details(state, update["event_id"], update, turn, update["correction"])
@@ -7532,7 +7576,20 @@ def apply_reading(state, reading, turn, text):
         window = goal["window"]
         untimed = [ref for ref in created if state["events"][ref]["start"] is None] \
             if goal["kind"] == "gap" else []
-        if len(created) == 1 and untimed and not in_window:
+        # (not a meal whose time the window does not hold: "I had lunch at the canteen with Tom", asked about
+        # 9:20-11:00 after breakfast, was saved at 9:20; its time is asked instead)
+        if len(created) == 1 and untimed and not meal_fits(state["events"][untimed[0]], window):
+            untimed = []
+        # (also with a known trip in the window, for one that ends when the trip starts: "I read the news until 10:30,
+        # then I biked to uni" (the ride at 10:30 known) was put after the ride, until 22:30)
+        trip = state["events"].get(in_window) if in_window else None
+        before_trip = bool(trip and len(created) == 1 and untimed and trip["start"] and to_minutes(
+            state["events"][untimed[0]].get("end_known")) is not None and window[0] < to_minutes(
+            state["events"][untimed[0]]["end_known"]) <= to_minutes(trip["start"]))
+        if before_trip:
+            state["events"][untimed[0]]["after"] = goal.get("before")
+            trip["after"] = untimed[0]
+        if len(created) == 1 and untimed and (not in_window or before_trip):
             ref = untimed[0]
             set_start(state, ref, window[0], turn)
             if state["events"][ref]["how_long"] is None:
@@ -7743,53 +7800,59 @@ def same_thing(state, text, turn):
     for keep, gone in pairs:
         if keep not in state["events"] or gone not in state["events"]:
             continue
-        kept, other = state["events"][keep], state["events"].pop(gone)
-        if gone in parts:
-            kept["what"] = list(dict.fromkeys(kept["what"] + [other["event_label"]]))
-        kept["where"] = list(dict.fromkeys(other["where"] + [p for p in kept["where"] if p not in other["where"]]))
-        kept["with_whom"] = list(dict.fromkeys(kept["with_whom"] + other["with_whom"]))
-        # (a bare 'her'/'him' next to a named person is that person)
-        if any(p.lower() not in ("her", "him", "she", "he") for p in kept["with_whom"]):
-            kept["with_whom"] = [p for p in kept["with_whom"] if p.lower() not in ("her", "him", "she", "he")]
-        kept["what"] = list(dict.fromkeys(kept["what"] + other["what"]))
-        for key in ("where", "with_whom"):
-            if kept[key]:
-                kept["status"][key] = "known"
-        if kept["start"] is None and other["start"] is not None:
-            kept.update(start=other["start"], approximate=other["approximate"], time_words=other["time_words"],
-                        start_inferred=other.get("start_inferred"))
-            kept["status"]["start"] = "known"
-        if kept.get("end_known") is None and other.get("end_known") is not None:
-            kept["end_known"] = other["end_known"]
-        if kept["how_long"] is None and other["how_long"] is not None:
-            kept["how_long"] = other["how_long"]
-        if other.get("after") and other["after"] != keep:
-            # (the one placed in the story keeps its place: the bar visit came after the walk there)
-            for event in state["events"].values():
-                if event is not kept and event.get("after") == keep:
-                    event["after"] = kept.get("after")
-            kept["after"] = other["after"]
+        join_events(state, keep, gone, turn, part=gone in parts)
+
+
+def join_events(state, keep, gone, turn, part=False):
+    """Two saved activities that are one: `keep` stays, with the place, company and times of `gone`, which is taken
+    out (its references move to `keep`). With `part`, `gone` was a part of `keep` and is named in its 'what'."""
+    kept, other = state["events"][keep], state["events"].pop(gone)
+    if part:
+        kept["what"] = list(dict.fromkeys(kept["what"] + [other["event_label"]]))
+    kept["where"] = list(dict.fromkeys(other["where"] + [p for p in kept["where"] if p not in other["where"]]))
+    kept["with_whom"] = list(dict.fromkeys(kept["with_whom"] + other["with_whom"]))
+    # (a bare 'her'/'him' next to a named person is that person)
+    if any(p.lower() not in ("her", "him", "she", "he") for p in kept["with_whom"]):
+        kept["with_whom"] = [p for p in kept["with_whom"] if p.lower() not in ("her", "him", "she", "he")]
+    kept["what"] = list(dict.fromkeys(kept["what"] + other["what"]))
+    for key in ("where", "with_whom"):
+        if kept[key]:
+            kept["status"][key] = "known"
+    if kept["start"] is None and other["start"] is not None:
+        kept.update(start=other["start"], approximate=other["approximate"], time_words=other["time_words"],
+                    start_inferred=other.get("start_inferred"))
+        kept["status"]["start"] = "known"
+    if kept.get("end_known") is None and other.get("end_known") is not None:
+        kept["end_known"] = other["end_known"]
+    if kept["how_long"] is None and other["how_long"] is not None:
+        kept["how_long"] = other["how_long"]
+    if other.get("after") and other["after"] != keep:
+        # (the one placed in the story keeps its place: the bar visit came after the walk there)
         for event in state["events"].values():
-            if event.get("after") == gone:
-                event["after"] = keep if event is not kept else other.get("after")
-            if event.get("start_inferred") == gone:
-                event["start_inferred"] = keep
-        kept["human_turn"] = kept.get("human_turn", []) + other.get("human_turn", [])
-        for person in state["people"].values():
-            for mention in person.get("mentions", []):
-                if mention.get("event_id") == gone:
-                    mention["event_id"] = keep
-        for change in state["changes"]:
-            if change.get("event_id") == gone:
-                change["event_id"] = keep
-        agenda = state["agenda"]
-        agenda["queue"] = [r for r in agenda["queue"] if r != gone]
-        if agenda.get("focus") == gone:
-            agenda["focus"] = keep
-        if (agenda.get("goal") or {}).get("event_id") == gone:
-            agenda["goal"] = None
-        state["changes"].append({"event_id": keep, "field": "merged", "old": gone, "new": keep, "kind": "merge",
-                                 "turn_id": turn})
+            if event is not kept and event.get("after") == keep:
+                event["after"] = kept.get("after")
+        kept["after"] = other["after"]
+    for event in state["events"].values():
+        if event.get("after") == gone:
+            event["after"] = keep if event is not kept else other.get("after")
+        if event.get("start_inferred") == gone:
+            event["start_inferred"] = keep
+    kept["human_turn"] = kept.get("human_turn", []) + other.get("human_turn", [])
+    for person in state["people"].values():
+        for mention in person.get("mentions", []):
+            if mention.get("event_id") == gone:
+                mention["event_id"] = keep
+    for change in state["changes"]:
+        if change.get("event_id") == gone:
+            change["event_id"] = keep
+    agenda = state["agenda"]
+    agenda["queue"] = [r for r in agenda["queue"] if r != gone]
+    if agenda.get("focus") == gone:
+        agenda["focus"] = keep
+    if (agenda.get("goal") or {}).get("event_id") == gone:
+        agenda["goal"] = None
+    state["changes"].append({"event_id": keep, "field": "merged", "old": gone, "new": keep, "kind": "merge",
+                             "turn_id": turn})
 
 
 HOME_TRIP = re.compile(r"\b(went|go|got|came|come|cycled|biked|walked|drove|rode|headed|ran|"
@@ -10498,6 +10561,7 @@ def settle_transitions(state, turn):
                 and (not moved_to(event) or told_then
                      or (before["event_type"] == "travel" and goes_somewhere(before))) \
                 and (chainable(event, before) or told_then) and not meal_after \
+                and meal_fits(event, (interval(before)[1], interval(before)[1])) \
                 and not (event["importance"] != "major" and before.get("trip_guess")):
             set_start(state, ref, interval(before)[1], turn)
             event["approximate"] = True
@@ -11064,6 +11128,82 @@ def companion_hint(state, ref):
     return None
 
 
+def highlights_ahead(state, text):
+    """Take out (and return) the activities of photos that the story has not reached yet.
+
+    The photos come first, so the training at 20:00 of a photo is known before the day is told from waking up;
+    every bare hour after it was read after 20:00 ("breakfast at 9" saved at 21:00, "class at 11" at 23:00). Until
+    the story gets there, those activities are not in the day the message is read against. One the message names
+    ("then I biked to the training") is where the story is."""
+    goal = state["agenda"].get("goal") or {}
+    told = [interval(e) for e in state["events"].values() if not e.get("photo") and interval(e)]
+    reached = max((span[1] for span in told), default=None)
+    ahead = {}
+    for ref, event in list(state["events"].items()):
+        # (nor the one the activity asked about leads to: the ride to the training)
+        if not event.get("photo") or (goal.get("event_id") and goal["event_id"] in (ref, event.get("after"))) or mentioned_at(
+                {"label": event["event_label"], "description": ""}, text) < len(text):
+            continue
+        # (one starting soon after is reached: after the shower until 8:50 comes the photo's breakfast at 9)
+        if reached is None or (event["start"] and to_minutes(event["start"]) > reached + 30):
+            ahead[ref] = state["events"].pop(ref)
+    state["agenda"]["ahead"] = list(ahead)
+    return ahead
+
+
+def highlights_back(state, ahead, created, turn):
+    """Put the photos' activities back; one told again as the story reaches it ("then at 8 I had training") is that
+    photo's activity, not a second one."""
+    for ref in list(created):
+        new = state["events"].get(ref)
+        if not new:
+            continue
+        # (by name or what was had: 'making pancakes' is the photo's 'breakfast' with pancakes)
+        mine = {w[:5] for w in words(" ".join([new["event_label"]] + new["what"]))
+                if len(w) > 3 and w not in STOPWORDS}
+        for old_ref, old in list(ahead.items()):
+            theirs = {w[:5] for w in words(" ".join([old["event_label"]] + old["what"]))
+                      if len(w) > 3 and w not in STOPWORDS}
+            near = not new["start"] or not old["start"] or abs(to_minutes(new["start"]) - to_minutes(old["start"])) <= 90
+            if near and (same_activity(new["event_label"], old["event_label"]) or mine & theirs):
+                state["events"][old_ref] = ahead.pop(old_ref)
+                join_events(state, old_ref, ref, turn)
+                created.remove(ref)
+                break
+    return created
+
+
+def meal_fits(event, window):
+    """Whether a meal named by its time of day can be in this window (in minutes): no lunch at 9:20."""
+    meal = re.search(r"\b(breakfast|brunch|lunch|dinner|supper)\b", event["event_label"], re.I)
+    if not meal:
+        return True
+    first, last = MEAL_HOURS[meal.group(1).lower()]
+    return window[0] < last and window[1] > first
+
+
+def next_photo(state):
+    """The goal of asking about the first photo not asked about yet, or None."""
+    for index, photo in enumerate(state.get("photos", [])):
+        if not photo["asked"]:
+            photo["asked"] = True
+            return {"kind": "photo", "photo": index}
+    return None
+
+
+def photo_seen(description):
+    """What Leolani says she sees in a photo, from the VLM's description: 'a modern kitchen with blue cabinets'."""
+    seen = re.split(r"(?<=[.!?])\s+", description.strip())[0].rstrip(".!? ")
+    seen = re.sub(r"^(?:the|this)\s+(?:image|photo|picture)\s+(?:shows|depicts|features|contains)\s+", "", seen,
+                  flags=re.I)
+    seen = re.sub(r"^(?:an?\s+)?(?:image|photo|picture)\s+of\s+", "", seen, flags=re.I)
+    parts = seen.split(", ")
+    while len(parts) > 1 and len(", ".join(parts).split()) > 16:
+        parts.pop()
+    seen = ", ".join(parts)
+    return seen[:1].lower() + seen[1:] if not re.match(r"[A-Z]{2}|I\b", seen) else seen
+
+
 def choose_goal(state, reading, created):
     """Decide WHAT the next turn must achieve. The LLM only decides how to say it.
 
@@ -11101,7 +11241,7 @@ def choose_goal(state, reading, created):
             return {"kind": "part", "part": "evening", "react": False, "rest": True}
         return {"kind": "finish"}
     if previous.get("kind") == "greet" and not created:
-        return {"kind": "wake"}
+        return next_photo(state) or {"kind": "wake"}
     if reading["intent"] == "question" and previous.get("kind") not in (None, "greet", "finish"):
         return {**{k: v for k, v in previous.items() if k not in ("text", "turn_id")}, "rephrase": True,
                 "react": False}
@@ -11150,6 +11290,15 @@ def choose_goal(state, reading, created):
             if hint:
                 goal["hint"] = hint
         return goal
+
+    # The photos of the day's highlights first; then the day from waking up (not the time between two photos)
+    photo = next_photo(state)
+    if photo:
+        return photo
+    if state.get("photos") and not agenda.get("asked_wake") and not any(
+            re.search(r"\b(wak\w*|woke|got up|getting up)\b", e["event_label"]) for e in state["events"].values()):
+        agenda["asked_wake"] = True
+        return {"kind": "wake", "after_photos": True}
 
     # 3. Unexplained time between activities
     gaps = open_gaps(state)
@@ -11282,11 +11431,30 @@ def fallback_text(state, goal):
     """Planned wording, used when the LLM is not available or its wording fails the checks."""
     kind = goal["kind"]
     name = state.get("name")
+    hello = f"Nice to meet you, {name}! " if name and not any(
+        t["speaker"] == "agent" and "Nice to meet you" in t["utterance"] for t in state["turns"]) else ""
+    if kind == "greet" and goal.get("photo"):
+        greeted = any(t["speaker"] == "agent" for t in state["turns"])
+        return ("Thanks, another nice photo! " if greeted and len(state.get("photos", [])) > 1 else
+                "Thanks for the photo! ") + ("" if greeted else "Hi, I'm Leolani! ") + "What's your name?"
+    if kind == "greet" and any(t["speaker"] == "agent" and "I'm Leolani" in t["utterance"] for t in state["turns"]):
+        return "Hi! What's your name?"
     if kind == "greet":
         return "Hi, I'm Leolani! What's your name?"
+    if kind == "photo":
+        photos = state.get("photos", [])
+        seen = photo_seen(photos[goal["photo"]]["description"])
+        if hello and goal["photo"] == 0:
+            start = f"Let's start with your photo{'s' if len(photos) > 1 else ''}. "
+        elif goal["photo"] > 0 and not any(t["speaker"] == "agent" and "Thanks for the photo" in t["utterance"]
+                                           for t in state["turns"][-1:]):
+            start = "Now your next photo. "
+        else:
+            start = "Thanks for the photo! "
+        return f"{hello}{start}I see {seen}. What were you doing there, and what time was it?"
+    if kind == "wake" and goal.get("after_photos"):
+        return hello + "Now let's go through the rest of your day. What time did you wake up?"
     if kind == "wake":
-        hello = f"Nice to meet you, {name}! " if name and not any(
-            t["speaker"] == "agent" and "Nice to meet you" in t["utterance"] for t in state["turns"]) else ""
         return hello + "Let's go through your day. What time did you wake up?"
     if kind == "goodbye":
         return f"Great, then I have your whole day. Thanks for sharing it with me{', ' + name if name else ''}. Bye!"
@@ -11361,9 +11529,11 @@ def describe_goal(state, goal):
     kind = goal["kind"]
     if kind == "wake":
         last_user = next((t["utterance"] for t in reversed(state["turns"]) if t["speaker"] == "user"), "")
-        return "Ask what time they woke up today." + (
+        greeted = any(t["speaker"] == "agent" and "Nice to meet you" in t["utterance"] for t in state["turns"])
+        return ("You talked about their photos; now go through the rest of the day from the start. "
+                if goal.get("after_photos") else "") + "Ask what time they woke up today." + (
             f" Greet them warmly by their name first (e.g. 'Nice to meet you, {state['name']}!')."
-            if state.get("name") else "") + (
+            if state.get("name") and not greeted else "") + (
             " They asked how you are: answer in a few words first (e.g. 'I'm great, thanks for asking!')."
             if re.search(r"how are you|how's it going|how is your day|how's your day", last_user, re.I) else "")
     if kind == "part" and goal.get("rest"):
@@ -11860,6 +12030,8 @@ def interpret_prompt(state, text):
              "gap": lambda: f"what they did between {to_clock(goal['window'][0])} and {to_clock(goal['window'][1])}",
              "wake": lambda: "what time they woke up (create a 'waking up' activity)",
              "greet": lambda: "their name",
+             "photo": lambda: "what they were doing in their photo, and when (a NEW activity, a highlight of the "
+                              f"day; the photo shows: {state['photos'][goal['photo']]['description']})",
              "continue": lambda: "the next thing they did",
              "part": lambda: f"what they did in the {goal['part']}",
              "clarify_person": lambda: f"who '{goal['mention']}' is, for {goal['event_id']} "

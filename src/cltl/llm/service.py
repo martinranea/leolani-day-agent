@@ -14,7 +14,8 @@ from cltl.combot.infra.topic_worker import TopicWorker
 from emissor.representation.scenario import TextSignal
 
 from cltl.llm.api import LLM
-from cltl.llm.describe_objects import describe_objects, extract_objects
+from cltl.llm.describe_objects import (SCENE_DESCRIPTION_TYPE, SCENE_TYPE, _count_phrase, describe_objects,
+                                       extract_objects)
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +56,8 @@ class LLMService:
                 preview = DayDialogue(llm, output)
             else:
                 preview = DayMemoryPreview(llm, output)
-            topic_object = None  # preview accepts text only
+            if mode != "day_agent":
+                topic_object = None  # preview accepts text only; the day agent also takes the photos
 
         return cls(config.get("topic_in"), config.get("topic_out"), topic_object,
                    llm, event_bus, resource_manager, preview=preview)
@@ -141,10 +143,35 @@ class LLMService:
     def _process_object(self, event: Event):
         scenario_id = extract_scenario_id(event)
         objects = extract_objects(event)
+        if self._preview is not None and hasattr(self._preview, "see"):
+            self._process_photo(event, scenario_id, objects)
+            return
         self._observations[scenario_id] = list(dict.fromkeys(label for _, label in objects))
         description = describe_objects(objects)
         self._last_description[scenario_id] = description
         logger.info("Observations for scenario %s: %s", scenario_id, self._observations[scenario_id])
+
+    def _process_photo(self, event: Event, scenario_id: str, objects):
+        """A photo uploaded in the chat UI, as the VLM read it: the day agent asks about it (a highlight of the day).
+
+        The chat UI publishes nothing on the utterance topic for an image, so Leolani's reply is sent from here."""
+        scenes = [label for kind, label in objects if kind == SCENE_TYPE]
+        described = [label for kind, label in objects if kind == SCENE_DESCRIPTION_TYPE]
+        things = list(dict.fromkeys(label for kind, label in objects if kind not in (SCENE_TYPE, SCENE_DESCRIPTION_TYPE)))
+        if described:
+            description = described[0]
+        elif scenes or things:
+            description = (_count_phrase(scenes[0], 1) if scenes else "a place") + (
+                " with " + ", ".join(_count_phrase(t, 1) for t in things[:4]) if things else "")
+        else:
+            logger.info("Photo for scenario %s without a description", scenario_id)
+            return
+        logger.info("Photo for scenario %s: %s", scenario_id, description)
+        response = self._preview.see(scenario_id, description, scenes[0] if scenes else None)
+        if response:
+            self._event_bus.publish(self._output_topic,
+                                    Event.for_scenario_payload(scenario_id, self._create_payload(response, scenario_id),
+                                                               source=event))
 
     def _create_payload(self, response, scenario_id):
         signal = TextSignal.for_scenario(scenario_id, timestamp_now(), timestamp_now(), None, response)

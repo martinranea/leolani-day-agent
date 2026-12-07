@@ -274,6 +274,45 @@ class DayAgentTest(unittest.TestCase):
         self.say("I ran for half an hour.", reading(updates=[update("event2", duration=30)]))
         self.assertNotIn("fragment", self.agent.memory("s")["agenda"])
 
+    def test_photos_of_the_highlights_start_the_conversation(self):
+        # Course: the interaction starts with a couple of photos of the day's highlights (uploaded in the chat UI,
+        # described by the platform's VLM); the agent starts from them. Photo test 7 December: the training at 20:00
+        # of a photo made every bare hour after it an evening one ("breakfast at 9" saved at 21:00).
+        training = "A group of young people playing basketball on an indoor court, with a coach watching."
+        kitchen = "A modern kitchen with blue cabinets and countertops, featuring a toaster and bowl on the counter."
+        self.assertEqual(self.agent.see("s", training), "Thanks for the photo! Hi, I'm Leolani! What's your name?")
+        self.assertEqual(self.agent.see("s", kitchen), "Thanks, another nice photo! What's your name?")
+        self.assertIsNone(self.agent.see("s", kitchen))
+        self.assertEqual(self.agent.respond("s", "Hi"), "Hi! What's your name?")
+        reply = self.say("I'm Martin", reading("answer", name="Martin"))
+        self.assertEqual(reply, "Nice to meet you, Martin! Let's start with your photos. I see a group of young "
+                                "people playing basketball on an indoor court, with a coach watching. What were you "
+                                "doing there, and what "
+                                "time was it?")
+        reply = self.say("That's my basketball training with my team, from 8 to 9:30 in the evening.", reading(new=[
+            activity("basketball training", kind="sport", start="20:00", end="21:30", duration=90,
+                     with_whom=[{"mention": "my team", "person": "team"}])]))
+        self.assertTrue(reply.startswith("Now your next photo. I see a modern kitchen"))
+        self.say("That's my kitchen, I made pancakes there for breakfast at 9.", reading(new=[
+            activity("breakfast", kind="meal", start="09:00", duration=20, what=["pancakes"], where=["kitchen"])]))
+        reply = self.say("I was alone.", reading(updates=[update("event2", alone=True)]))
+        self.assertEqual(reply, "Now let's go through the rest of your day. What time did you wake up?")
+        self.say("I woke up at 8:30.", reading(new=[activity("waking up", kind="personal_care", importance="minor",
+                                                             start="08:30")]))
+        self.say("I showered and then made the pancakes.", reading(new=[
+            activity("shower", kind="personal_care", duration=10), activity("making pancakes", kind="meal")]))
+        self.say("Then class from 11 to 1.", reading(new=[activity("class", kind="study", start="11:00",
+                                                                     end="13:00", duration=120)]))
+        events = self.agent.memory("s")["events"]
+        self.assertEqual({e["event_label"]: e["start"] for e in events.values()},
+                         {"waking up": "08:30", "shower": None, "breakfast": "09:00", "class": "11:00",
+                          "basketball training": "20:00"})
+        self.assertEqual(sorted(e["event_label"] for e in events.values() if e.get("photo")),
+                         ["basketball training", "breakfast"])
+        day = json.loads((self.agent.folder("s") / "reconstructed_day.json").read_text(encoding="utf-8"))
+        self.assertEqual([day[k]["event_label"] for k in day if k.startswith("event")],
+                         ["waking up", "shower", "breakfast", "class", "basketball training"])
+
     def test_reaction_keeps_the_told_order(self):
         # Martín's live test (6 December): "I then went back home, took a shower and had breakfast with Ines." got
         # "Oh nice, the shower after breakfast, what time did you start it?"

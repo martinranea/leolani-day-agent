@@ -77,6 +77,23 @@ class MemoryPreviewTests(unittest.TestCase):
         llm.respond.assert_not_called()
         bus.publish.assert_called_once_with("text-out", "out-event")
 
+    def test_photo_from_the_vlm_goes_to_the_day_agent(self):
+        # What the course server's VLM sent for a photo uploaded in the chat UI (cltl.topic.object_recognition.group5,
+        # 7 December): the scene and a description, as annotations of one mention
+        bus, llm, agent = Mock(), Mock(), Mock()
+        agent.see.return_value = "Thanks for the photo! Hi, I'm Leolani! What's your name?"
+        service = LLMService("text-in", "text-out", "objects", llm, bus, None, preview=agent)
+        vlm = "python-type:cltl.vlm_object_recognition.api.Object"
+        event = SimpleNamespace(metadata=SimpleNamespace(topic="objects"), payload={"mentions": [{"annotations": [
+            {"type": vlm, "value": {"type": "scene", "label": "kitchen"}},
+            {"type": vlm, "value": {"type": "scene_description", "label": "A modern kitchen with blue cabinets."}}]}]})
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"), \
+             patch.object(service, "_create_payload", return_value="payload"), \
+             patch("cltl.llm.service.Event.for_scenario_payload", return_value="out-event"):
+            service._process(event)
+        agent.see.assert_called_once_with("scenario-a", "A modern kitchen with blue cabinets.", "kitchen")
+        bus.publish.assert_called_once_with("text-out", "out-event")
+
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()
         llm.respond.return_value = "Hello"
