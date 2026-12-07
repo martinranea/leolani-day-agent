@@ -108,8 +108,13 @@ class MemoryPreviewTests(unittest.TestCase):
              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
             service._process(event)
         agent.respond.assert_called_once_with("scenario-a", "Hi, I'm Sam.")
-        self.assertEqual([("text-out", "heard"), ("text-out", "payload"), ("speech-out", "payload")],
+        self.assertEqual([("text-in", "heard"), ("text-out", "payload"), ("speech-out", "payload")],
                          [c.args for c in bus.publish.call_args_list])
+        # The heard text comes back on the chat's input topic (the chat shows it as the user's): not answered twice
+        echo = SimpleNamespace(metadata=SimpleNamespace(topic="text-in"), payload=SimpleNamespace(
+            signal=SimpleNamespace(text="Hi, I'm Sam.", id=next(iter(service._echoed)))))
+        service._process(echo)
+        self.assertEqual(1, agent.respond.call_count)
         # What speech recognition made of noise (seen on the platform, 7 December) is not answered
         for noise in ("-", "- -", " "):
             event.payload.signal.text = noise
@@ -122,6 +127,7 @@ class MemoryPreviewTests(unittest.TestCase):
             service._process(event)
         self.assertEqual(2, agent.respond.call_count)
         agent.respond.assert_called_with("scenario-a", "Let's see. Let's see.")
+        self.assertEqual(1, len(service._echoed))
 
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()

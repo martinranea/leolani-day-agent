@@ -82,11 +82,12 @@ class LLMService:
         self._history = defaultdict(lambda: deque(maxlen=NR_OF_HISTORY_TURNS))
         self._observations = {}
         self._last_description = {}
+        self._echoed = set()  # ids of heard speech this service put on the input topic for the chat to show
         self._topic_worker = None
 
     def start(self, timeout=30):
         topics = [self._input_topic] + [t for t in (self._object_topic, self._speech_in_topic) if t]
-        provides = [self._output_topic] + ([self._speech_out_topic] if self._speech_out_topic else [])
+        provides = [self._output_topic] + [t for t in (self._speech_out_topic, self._speech_in_topic and self._input_topic) if t]
         self._topic_worker = TopicWorker(topics, self._event_bus, provides=provides,
                                          resource_manager=self._resource_manager, processor=self._process,
                                          buffer_size=64, name=self.__class__.__name__)
@@ -115,6 +116,9 @@ class LLMService:
         if not text or not text.strip():
             return
 
+        if not spoken and getattr(event.payload.signal, "id", None) in self._echoed:
+            self._echoed.discard(event.payload.signal.id)  # heard speech shown in the chat: already answered
+            return
         if spoken:
             # Speech recognition marks turns with dashes ("- Yes.", "-"): drop them, and noise with no word at all
             text = " ".join(part.strip() for part in text.split(" - ")).strip().lstrip("-").strip()
@@ -123,9 +127,12 @@ class LLMService:
         scenario_id = extract_scenario_id(event)
         history = self._history[scenario_id]
         if spoken:
-            # The chat shows only its own topics: what the microphone heard is shown there on the user's side
+            # The chat shows only its own topics, and everything on the output topic as Leolani's: what the
+            # microphone heard is shown on the user's side by publishing it on the chat's input topic, which
+            # this service hears again and skips (_echoed)
             signal = TextSignal.for_scenario(scenario_id, timestamp_now(), timestamp_now(), None, text)
-            self._event_bus.publish(self._output_topic, Event.for_scenario_payload(
+            self._echoed.add(signal.id)
+            self._event_bus.publish(self._input_topic, Event.for_scenario_payload(
                 scenario_id, TextSignalEvent.for_speaker(signal), source=event))
 
         if self._preview is not None:
