@@ -236,6 +236,44 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("name", reply.lower())
         self.assertEqual([t["speaker"] for t in self.agent.memory("g")["turns"]], ["user", "agent"])
 
+    def test_day_closed_in_its_last_sentence_ends(self):
+        # Speech test, 7 December: "... I went to bed at 11. That's it." got "And the meeting from 2 to 3 pm: were
+        # you with anyone?"; "That's all, bye." the same
+        for closing in ("That's it.", "That's all, bye."):
+            with self.subTest(closing=closing):
+                self.tearDown()
+                self.setUp()
+                self.start_morning()
+                self.say("I worked from 10 to 6.", reading(new=[activity(
+                    "working", kind="work", start="10:00", end="18:00", duration=480)]))
+                reply = self.say(f"Then we watched TV and I went to bed at 11. {closing}", reading(new=[
+                    activity("watching TV", kind="leisure"),
+                    activity("going to bed", kind="sleep", importance="minor", start="23:00")]))
+                self.assertEqual(self.agent.memory("s")["agenda"]["goal"]["kind"], "finish")
+                self.assertIn("going to bed", reply)
+        # (not when the day goes on: "That's it for work. Then I went home.")
+        self.tearDown()
+        self.setUp()
+        self.start_morning()
+        self.say("I worked from 10 to 6. That's it for work.", reading(new=[activity(
+            "working", kind="work", start="10:00", end="18:00", duration=480)]))
+        self.assertNotEqual(self.agent.memory("s")["agenda"]["goal"]["kind"], "finish")
+
+    def test_message_cut_at_a_pause_waits_for_the_rest(self):
+        # Speech test, 7 December: "And then I..." / "went for a run in the park." (the ASR splits at pauses); the
+        # fragment got "How about lunchtime, what did you do around noon?" and the run was lost
+        self.start_morning()
+        self.assertEqual(self.agent.respond("s", "And then I..."), "Mm-hm?")
+        self.assertEqual(self.llm.readings, [])
+        self.say("went for a run in the park.", reading(new=[activity("run", kind="sport", where=["park"])]))
+        log = (self.agent.folder("s") / "readings.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(json.loads(log[-1])["text"], "And then I went for a run in the park.")
+        utterances = [t["utterance"] for t in self.agent.memory("s")["turns"]]
+        self.assertEqual(utterances[-4:-1], ["And then I...", "Mm-hm?", "went for a run in the park."])
+        # (a full sentence is not a fragment)
+        self.say("I ran for half an hour.", reading(updates=[update("event2", duration=30)]))
+        self.assertNotIn("fragment", self.agent.memory("s")["agenda"])
+
     def test_reaction_keeps_the_told_order(self):
         # Martín's live test (6 December): "I then went back home, took a shower and had breakfast with Ines." got
         # "Oh nice, the shower after breakfast, what time did you start it?"

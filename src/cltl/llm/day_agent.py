@@ -82,6 +82,11 @@ MINUTE_WORDS = {5: "five", 10: "ten", 15: "quarter", 20: "twenty", 25: "twenty-f
 # A message that only greets: "Hi", "hello Leolani!", "good morning"
 BARE_GREETING = re.compile(r"^\s*(?:hi+|hello+|hey+|hiya|yo|howdy|good\s+(?:morning|afternoon|evening|day))"
                            r"(?:\s+(?:there|leolani|again))?\s*[!.,?]*\s*$", re.I)
+# A message cut at a pause, as speech recognition sends it: it stops on a word that needs more ("And then I...",
+# "so we went to")
+FRAGMENT = re.compile(r"\b(?:and|(?<!by )(?<!since )(?<!until )(?<!till )(?<!from )(?<!back )(?<!before )then|i|to|the"
+                      r"|a|an|my|at|with|because|um|uh|we)\s*(?:\.\.\.|…|,|-+)?\s*$", re.I)
+# (not "she had already left by then": live chats 23 and 34)
 
 HELP = ("Just tell me about your day in your own words. Commands: /memory shows what I saved, "
         "/timeline shows the day in order, /next skips to the next part, /finish ends and saves.")
@@ -184,9 +189,22 @@ class DayAgent:
             add_turn(state, "user", text)
             return self._say(session, state, {"kind": "greet"}, None)
 
+        # A message cut at a pause ("And then I..." / "went for a run in the park."): Leolani waits for the rest and
+        # reads both as one (speech test, 7 December: the fragment got "How about lunchtime?" and the run was lost)
+        fragment = state["agenda"].pop("fragment", None)
+        if fragment is None and state["phase"] == "day" and command != "/next" and len(text.split()) <= 8 \
+                and FRAGMENT.search(text):
+            add_turn(state, "user", text)
+            state["agenda"]["fragment"] = text
+            add_turn(state, "agent", "Mm-hm?")
+            self.save(session, state)
+            return "Mm-hm?"
+        heard = normalize_times(text)
+        if fragment:
+            text = re.sub(r"\s*(?:\.\.\.|…|,|-+)\s*$", "", fragment) + " " + text
         # (the clocks and lengths as Qwen and the rules read them: "17h-17h30", "half 12", live chats 30-31)
         text = normalize_times(text)
-        turn = add_turn(state, "user", text)
+        turn = add_turn(state, "user", heard)
         if command == "/next":
             reading = {"intent": "move_on", "name": None, "new_activities": [], "updates": []}
         else:
@@ -6345,6 +6363,14 @@ def apply_reading(state, reading, turn, text):
     if reading["intent"] != "finish" and not reading["new_activities"] and re.search(
             r"\b(that'?s (all|it|everything)|nothing (else|more)|the end)\b", text, re.I) and any(
             re.search(r"\b(sleep\w*|asleep|bed)\b", e["event_label"]) for e in state["events"].values()):
+        reading["intent"] = "finish"
+    # "... and I went to bed at 11. That's it." / "... slept at 10:30. That's all, bye.": the day told up to bed and
+    # closed in its last sentence is the end too (speech test, 7 December: Leolani kept asking about the meeting)
+    if reading["intent"] != "finish" and re.search(
+            r"(?:^|[.!?]\s+)(?:(?:ok(?:ay)?|so|yeah|and)\W+)?(?:that'?s (?:all|it|everything|my day)|the end|bye|goodbye)"
+            r"(?:\W+(?:bye|goodbye|thanks|thank you))*\W*$", text, re.I) and any(
+            re.search(r"\b(sleep\w*|asleep|bed)\b", label) for label in
+            [e["event_label"] for e in state["events"].values()] + [a["label"] for a in reading["new_activities"]]):
         reading["intent"] = "finish"
     meal_renamed(state, text)
     # "taxi to the airport at 5:30, ... the flight to Amsterdam left at 7:40 ..., then I took the train to Utrecht":
