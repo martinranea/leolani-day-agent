@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 import re
+import time
 from collections import defaultdict, deque
 from typing import Optional
 
@@ -27,6 +28,9 @@ LOOK = {"what do you see", "what did you see", "look", "what is there", "what s 
         "what can you see", "describe what you see"}
 NOTHING_SEEN = "I don't see anything at the moment."
 _PUNCTUATION = re.compile(r"[^\w\s]")
+# What speech recognition writes for silence or noise (seen on the platform, 7 December)
+NOISE = {"thank you", "thanks", "thank you for watching", "thanks for watching", "you"}
+ECHO_SECONDS = 60  # what was said aloud this long ago may still come back through the microphone
 
 class LLMService:
     """
@@ -83,10 +87,14 @@ class LLMService:
         self._observations = {}
         self._last_description = {}
         self._echoed = set()  # ids of heard speech this service put on the input topic for the chat to show
+        self._said = deque(maxlen=20)  # (time, words) of what was said aloud, by Leolani or the platform
+        self._last_reply = {}  # scenario id -> (time, reply)
         self._topic_worker = None
 
     def start(self, timeout=30):
         topics = [self._input_topic] + [t for t in (self._object_topic, self._speech_in_topic) if t]
+        if self._speech_in_topic and self._speech_out_topic:
+            topics.append(self._speech_out_topic)  # to recognise it when the microphone hears it again
         provides = [self._output_topic] + [t for t in (self._speech_out_topic, self._speech_in_topic and self._input_topic) if t]
         self._topic_worker = TopicWorker(topics, self._event_bus, provides=provides,
                                          resource_manager=self._resource_manager, processor=self._process,
@@ -108,6 +116,8 @@ class LLMService:
             self._process_text(event)
         elif self._speech_in_topic and event.metadata.topic == self._speech_in_topic:
             self._process_text(event, spoken=True)
+        elif self._speech_out_topic and event.metadata.topic == self._speech_out_topic:
+            self._said.append((time.monotonic(), _words(event.payload.signal.text or "")))
         else:
             logger.warning("Ignoring event on unexpected topic %s", event.metadata.topic)
 
@@ -122,7 +132,8 @@ class LLMService:
         if spoken:
             # Speech recognition marks turns with dashes ("- Yes.", "-"): drop them, and noise with no word at all
             text = " ".join(part.strip() for part in text.split(" - ")).strip().lstrip("-").strip()
-            if not re.search(r"[A-Za-z]", text):
+            if not re.search(r"[A-Za-z]", text) or " ".join(_words(text)) in NOISE or self._is_echo(text):
+                logger.info("Not answered (noise or Leolani's own voice): %s", text)
                 return
         scenario_id = extract_scenario_id(event)
         history = self._history[scenario_id]
@@ -149,8 +160,25 @@ class LLMService:
         history.append(("assistant", response))
         self._reply(scenario_id, response, event)
 
+    def _is_echo(self, text):
+        """Whether the microphone heard what was just said aloud: most of its words were in one of those lines."""
+        heard = _words(text)
+        now = time.monotonic()
+        for when, said in self._said:
+            if now - when < ECHO_SECONDS and heard and (len(heard) >= 2 or len(said) <= 3):
+                if sum(word in said for word in heard) >= 0.7 * len(heard):
+                    return True
+        return False
+
     def _reply(self, scenario_id, response, source):
-        """Shows the reply in the chat and, with a speech output topic, has the platform say it aloud."""
+        """Shows the reply in the chat and, with a speech output topic, has the platform say it aloud.
+
+        The same reply twice within a minute is sent once: several messages heard in a row ("Bye." "Bye.")
+        would otherwise have Leolani repeat herself."""
+        last = self._last_reply.get(scenario_id)
+        if last and last[1] == response and time.monotonic() - last[0] < ECHO_SECONDS:
+            return
+        self._last_reply[scenario_id] = (time.monotonic(), response)
         for topic in (self._output_topic, self._speech_out_topic):
             if topic:
                 self._event_bus.publish(topic, Event.for_scenario_payload(
@@ -209,3 +237,6 @@ class LLMService:
         # agent, which is what puts the reply on the agent's side of the chat.
         return TextSignalEvent.for_agent(signal)
 
+
+def _words(text):
+    return re.findall(r"[a-z0-9']+", text.lower())

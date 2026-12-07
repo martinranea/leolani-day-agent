@@ -129,6 +129,32 @@ class MemoryPreviewTests(unittest.TestCase):
         agent.respond.assert_called_with("scenario-a", "Let's see. Let's see.")
         self.assertEqual(1, len(service._echoed))
 
+    def test_leolani_does_not_answer_her_own_voice_or_noise(self):
+        # On the platform (7 December) the microphone heard Leolani's spoken question back ("How about lunchtime?
+        # What did you do around news?"), noise came out as "Thank you.", and two "Bye." got the goodbye twice
+        bus, llm, agent = Mock(), Mock(), Mock()
+        agent.respond.return_value = "Thanks, Sam. Bye!"
+        service = LLMService("text-in", "text-out", None, llm, bus, None, preview=agent,
+                             speech_in_topic="speech-in", speech_out_topic="speech-out")
+
+        def event(topic, text):
+            return SimpleNamespace(metadata=SimpleNamespace(topic=topic),
+                                   payload=SimpleNamespace(signal=SimpleNamespace(text=text)))
+        with patch("cltl.llm.service.extract_scenario_id", return_value="scenario-a"),              patch.object(service, "_create_payload", return_value="payload"),              patch("cltl.llm.service.TextSignalEvent.for_speaker", return_value="heard"),              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: p):
+            service._process(event("speech-out", "How about lunchtime, what did you do around noon?"))
+            service._process(event("speech-in", "How about lunchtime?"))
+            service._process(event("speech-in", "What did you do around news?"))
+            service._process(event("speech-in", "Thank you."))
+            agent.respond.assert_not_called()
+            service._process(event("speech-in", "I had lunch with Pablo."))
+            # an answer that repeats words of the question is still answered
+            service._process(event("speech-out", "What did you do in the afternoon?"))
+            service._process(event("speech-in", "In the afternoon I did my homework."))
+            service._process(event("speech-in", "Bye."))
+            service._process(event("speech-in", "Bye bye."))
+        self.assertEqual(4, agent.respond.call_count)
+        self.assertEqual(1, [c.args for c in bus.publish.call_args_list].count(("speech-out", "payload")))
+
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()
         llm.respond.return_value = "Hello"
