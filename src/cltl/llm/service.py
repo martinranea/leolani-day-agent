@@ -29,7 +29,7 @@ LOOK = {"what do you see", "what did you see", "look", "what is there", "what s 
 NOTHING_SEEN = "I don't see anything at the moment."
 _PUNCTUATION = re.compile(r"[^\w\s]")
 # What speech recognition writes for silence or noise (seen on the platform, 7 December)
-NOISE = {"thank you", "thanks", "thank you for watching", "thanks for watching", "you"}
+NOISE = {"thank you", "thanks", "thank you for watching", "thanks for watching", "you", "okay", "ok", "bye", "bye bye"}
 ECHO_SECONDS = 60  # what was said aloud this long ago may still come back through the microphone
 
 class LLMService:
@@ -132,7 +132,7 @@ class LLMService:
         if spoken:
             # Speech recognition marks turns with dashes ("- Yes.", "-"): drop them, and noise with no word at all
             text = " ".join(part.strip() for part in text.split(" - ")).strip().lstrip("-").strip()
-            if not re.search(r"[A-Za-z]", text) or " ".join(_words(text)) in NOISE or self._is_echo(text):
+            if not re.search(r"[A-Za-z0-9]", text) or " ".join(_words(text)) in NOISE or self._is_echo(text):
                 logger.info("Not answered (noise or Leolani's own voice): %s", text)
                 return
         scenario_id = extract_scenario_id(event)
@@ -153,7 +153,9 @@ class LLMService:
         else:
             response = self._llm.respond(text, list(history), self._observations.get(scenario_id, []))
 
-        if not response:
+        if not response or (spoken and response == "Mm-hm?"):
+            # a message cut at a pause ("It started around" / "7:40."): said aloud, "Mm-hm?" would talk over the
+            # rest and mute the microphone while it comes
             return
 
         history.append(("user", text))

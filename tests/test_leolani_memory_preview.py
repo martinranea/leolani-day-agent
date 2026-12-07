@@ -146,13 +146,21 @@ class MemoryPreviewTests(unittest.TestCase):
             service._process(event("speech-in", "What did you do around news?"))
             service._process(event("speech-in", "Thank you."))
             agent.respond.assert_not_called()
+            service._process(event("speech-in", "Okay."))
             service._process(event("speech-in", "I had lunch with Pablo."))
+            # the end of a message cut at a pause, only a time, is answered (8 December: "7:40." was dropped)
+            service._process(event("speech-in", "7:40."))
+            # a cut message's "Mm-hm?" is not said aloud: it would talk over the rest
+            agent.respond.return_value = "Mm-hm?"
+            service._process(event("speech-in", "It started around"))
+            agent.respond.return_value = "Thanks, Sam. Bye!"
             # an answer that repeats words of the question is still answered
             service._process(event("speech-out", "What did you do in the afternoon?"))
             service._process(event("speech-in", "In the afternoon I did my homework."))
-            service._process(event("speech-in", "Bye."))
-            service._process(event("speech-in", "Bye bye."))
-        self.assertEqual(4, agent.respond.call_count)
+            service._process(event("speech-in", "Bye."))  # alone, mostly noise: not answered
+            service._process(event("speech-in", "That's all, bye."))
+            service._process(event("speech-in", "That's all, bye bye."))
+        self.assertEqual(6, agent.respond.call_count)
         self.assertEqual(1, [c.args for c in bus.publish.call_args_list].count(("speech-out", "payload")))
 
     def test_original_chat_mode_still_uses_model(self):

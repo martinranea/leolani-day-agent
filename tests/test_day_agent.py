@@ -280,6 +280,11 @@ class DayAgentTest(unittest.TestCase):
         # (a full sentence is not a fragment)
         self.say("I ran for half an hour.", reading(updates=[update("event2", duration=30)]))
         self.assertNotIn("fragment", self.agent.memory("s")["agenda"])
+        # Speech test, 8 December: "It started around" / "7:40." and "it took around" / "20 minutes."
+        for cut in ("It started around", "It started at 8 and it took around", "I was there for"):
+            with self.subTest(cut=cut):
+                self.assertEqual(self.agent.respond("s", cut), "Mm-hm?")
+                self.say("20 minutes.", reading(updates=[update("event2", duration=20)]))
 
     def test_photos_of_the_highlights_start_the_conversation(self):
         # Course: the interaction starts with a couple of photos of the day's highlights (uploaded in the chat UI,

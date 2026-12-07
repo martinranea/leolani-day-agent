@@ -89,7 +89,8 @@ CAUGHT = re.compile(r"^\s*(?:(?:bye|goodbye|ok|okay|thanks|thank you|and|so|um+|
 # A message cut at a pause, as speech recognition sends it: it stops on a word that needs more ("And then I...",
 # "so we went to")
 FRAGMENT = re.compile(r"\b(?:and|(?<!by )(?<!since )(?<!until )(?<!till )(?<!from )(?<!back )(?<!before )then|i|to|the"
-                      r"|a|an|my|at|with|because|um|uh|we)\s*(?:\.\.\.|…|,|-+)?\s*$", re.I)
+                      r"|a|an|my|at|with|because|um|uh|we|around|about|for|until|till|from|like|of|was|took)\s*(?:\.\.\.|…|,|-+)?\s*$",
+                      re.I)
 # (not "she had already left by then": live chats 23 and 34)
 
 HELP = ("Just tell me about your day in your own words. Commands: /memory shows what I saved, "
