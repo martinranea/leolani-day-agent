@@ -1,0 +1,641 @@
+[
+ {
+  "text": "My name is Martin",
+  "reading": {
+   "intent": "answer",
+   "name": "Martin",
+   "new_activities": [],
+   "updates": []
+  }
+ },
+ {
+  "text": "At 9",
+  "reading": {
+   "intent": "answer",
+   "name": "Martin",
+   "new_activities": [],
+   "updates": [
+    {
+     "event_id": "waking up",
+     "correction": false,
+     "start": "09:00",
+     "end": null,
+     "duration": null,
+     "time_words": "At 9",
+     "approximate": false,
+     "where": [],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ]
+  }
+ },
+ {
+  "text": "I walked my dog for 30 minutes at 9:15",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "walking the dog",
+     "refer_as": "walking the dog",
+     "type": "pet_care",
+     "importance": "minor",
+     "description": "walked my dog for 30 minutes",
+     "start": "09:15",
+     "end": "09:45",
+     "duration": 30,
+     "time_words": "at 9:15",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "dog"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my dog",
+       "person": "my dog"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Then I went back home, showered and had breakfast with Ines at 10",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "return home",
+     "refer_as": "going back home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "went back home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "showered",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "breakfast",
+     "refer_as": "breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "had breakfast with Ines",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "at 10",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ines",
+       "person": "Ines"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "At 9:50, and breakfast was from 10 to 10:30",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "breakfast",
+     "refer_as": "the breakfast",
+     "type": "meal",
+     "importance": "major",
+     "description": "eating breakfast",
+     "start": "10:00",
+     "end": "10:30",
+     "duration": 30,
+     "time_words": "from 10 to 10:30",
+     "approximate": false,
+     "where": [],
+     "what": [
+      "breakfast"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event4",
+     "correction": false,
+     "start": "09:50",
+     "end": null,
+     "duration": null,
+     "time_words": "At 9:50",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "I biked to university and had class from 11 to 12:45 with my classmates",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "biking to university",
+     "refer_as": "the biking to university",
+     "type": "travel",
+     "importance": "minor",
+     "description": "biked to university",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": null,
+     "approximate": false,
+     "where": [
+      "university"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "class",
+     "refer_as": "class",
+     "type": "study",
+     "importance": "major",
+     "description": "had class with my classmates from 11 to 12:45",
+     "start": null,
+     "end": null,
+     "duration": 95,
+     "time_words": "from 11 to 12:45",
+     "approximate": false,
+     "where": [
+      "university"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my classmates",
+       "person": "my classmates"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "After class I went to the gym with Mattia from 13:00 to 14:00, then biked home and had lunch with Ines at 14:30",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "gym",
+     "refer_as": "the gym",
+     "type": "sport",
+     "importance": "major",
+     "description": "went to the gym with Mattia",
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "from 13:00 to 14:00",
+     "approximate": false,
+     "where": [
+      "gym"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mattia",
+       "person": "Mattia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to the gym",
+     "refer_as": "the gym session",
+     "type": "sport",
+     "importance": "major",
+     "description": "went to the gym with Mattia",
+     "start": "13:00",
+     "end": "14:00",
+     "duration": 60,
+     "time_words": "from 13:00 to 14:00",
+     "approximate": false,
+     "where": [
+      "the gym"
+     ],
+     "what": [
+      "biked"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Mattia",
+       "person": "Mattia"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "biking home",
+     "refer_as": "biking home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "biked home",
+     "start": "14:00",
+     "end": "14:30",
+     "duration": 30,
+     "time_words": "then biked home",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": false
+    },
+    {
+     "label": "lunch",
+     "refer_as": "lunch",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch with Ines",
+     "start": "14:30",
+     "end": null,
+     "duration": null,
+     "time_words": "had lunch with Ines at 14:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ines",
+       "person": "Ines"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "having lunch",
+     "refer_as": "lunch with Ines",
+     "type": "meal",
+     "importance": "major",
+     "description": "had lunch with Ines",
+     "start": "14:30",
+     "end": "14:30",
+     "duration": null,
+     "time_words": "at 14:30",
+     "approximate": false,
+     "where": [
+      "back garden"
+     ],
+     "what": [
+      "lunch"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ines",
+       "person": "Ines"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "half an hour. Then we watched a movie on the sofa from 15 to 17",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "watching a movie",
+     "refer_as": "the movie",
+     "type": "leisure",
+     "importance": "major",
+     "description": "watched a movie on the sofa",
+     "start": "15:00",
+     "end": "17:00",
+     "duration": 120,
+     "time_words": "from 15 to 17",
+     "approximate": false,
+     "where": [
+      "the sofa"
+     ],
+     "what": [
+      "a movie"
+     ],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "we",
+       "person": "PERSON"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event10",
+     "correction": false,
+     "start": null,
+     "end": "15:00",
+     "duration": 30,
+     "time_words": "half an hour",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ines",
+       "person": "Ines"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "With Ines. After that I worked on my assignments at home for 2 hours, alone",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "working on assignments",
+     "refer_as": "the work on assignments",
+     "type": "study",
+     "importance": "major",
+     "description": "worked on my assignments at home",
+     "start": "19:00",
+     "end": "21:00",
+     "duration": 120,
+     "time_words": "for 2 hours",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [
+      "assignments"
+     ],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": [
+    {
+     "event_id": "event11",
+     "correction": false,
+     "start": "15:00",
+     "end": "17:00",
+     "duration": 120,
+     "time_words": "from 15 to 17",
+     "approximate": false,
+     "where": [
+      "the sofa"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ines",
+       "person": "Ines"
+      }
+     ],
+     "alone": false
+    }
+   ]
+  }
+ },
+ {
+  "text": "At 19:30 I biked to the basketball court, and I had basketball training from 20:00 to 21:30 with my teammates",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "biking to the basketball court",
+     "refer_as": "the basketball court",
+     "type": "sport",
+     "importance": "minor",
+     "description": "biked to the basketball court",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "at 19:30",
+     "approximate": false,
+     "where": [
+      "basketball court"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my teammates",
+       "person": "my teammates"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "basketball training",
+     "refer_as": "basketball training",
+     "type": "sport",
+     "importance": "minor",
+     "description": "had basketball training with my teammates",
+     "start": "20:00",
+     "end": "21:30",
+     "duration": 90,
+     "time_words": "from 20:00 to 21:30",
+     "approximate": false,
+     "where": [
+      "basketball court"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "my teammates",
+       "person": "my teammates"
+      }
+     ],
+     "alone": false
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Then I biked home and took a shower at 22:00",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "biking home",
+     "refer_as": "biking home",
+     "type": "travel",
+     "importance": "minor",
+     "description": "biked home",
+     "start": null,
+     "end": null,
+     "duration": null,
+     "time_words": "at 19:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    },
+    {
+     "label": "shower",
+     "refer_as": "the shower",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "took a shower",
+     "start": "22:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 22:00",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ },
+ {
+  "text": "Then I had dinner with Ines at 22:30 and went to bed at 23:00. That's all, bye!",
+  "reading": {
+   "intent": "story",
+   "name": "Martin",
+   "new_activities": [
+    {
+     "label": "dinner",
+     "refer_as": "dinner",
+     "type": "meal",
+     "importance": "major",
+     "description": "had dinner with Ines",
+     "start": "22:30",
+     "end": null,
+     "duration": null,
+     "time_words": "at 22:30",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [
+      {
+       "mention": "Ines",
+       "person": "Ines"
+      }
+     ],
+     "alone": false
+    },
+    {
+     "label": "going to bed",
+     "refer_as": "going to bed",
+     "type": "personal_care",
+     "importance": "minor",
+     "description": "went to bed",
+     "start": "23:00",
+     "end": null,
+     "duration": null,
+     "time_words": "at 23:00",
+     "approximate": false,
+     "where": [
+      "home"
+     ],
+     "what": [],
+     "with_what": [],
+     "with_whom": [],
+     "alone": true
+    }
+   ],
+   "updates": []
+  }
+ }
+]

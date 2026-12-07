@@ -1,0 +1,358 @@
+{
+  "schema_version": "day-agent-1",
+  "session_id": "20261206T124041Z-1c455710",
+  "phase": "day",
+  "name": "Martin",
+  "events": {
+    "event1": {
+      "event_type": "personal_care",
+      "event_label": "waking up",
+      "refer_as": "waking up",
+      "importance": "minor",
+      "description": "woke up",
+      "what": [],
+      "where": [],
+      "with_whom": [],
+      "with_what": [],
+      "start": "09:00",
+      "how_long": null,
+      "approximate": false,
+      "time_words": null,
+      "after": null,
+      "part": "morning",
+      "status": {
+        "start": "known",
+        "how_long": "not_asked",
+        "where": "not_asked",
+        "with_whom": "not_asked"
+      },
+      "questions": 0,
+      "human_turn": [
+        {
+          "turn_id": 4,
+          "utterance": "At 9"
+        }
+      ],
+      "agent_turn": [
+        {
+          "turn_id": 5,
+          "utterance": "And after waking up at 9, what did you do?"
+        }
+      ]
+    },
+    "event2": {
+      "event_type": "pet_care",
+      "event_label": "walking the dog",
+      "refer_as": "walking the dog",
+      "importance": "major",
+      "description": "walked my dog for 30 minutes",
+      "what": [],
+      "where": [],
+      "with_whom": [
+        "my dog"
+      ],
+      "with_what": [],
+      "start": "09:15",
+      "how_long": 30,
+      "approximate": false,
+      "time_words": "At 9:15",
+      "after": "event1",
+      "part": "morning",
+      "status": {
+        "start": "known",
+        "how_long": "known",
+        "where": "not_asked",
+        "with_whom": "known"
+      },
+      "questions": 1,
+      "human_turn": [
+        {
+          "turn_id": 6,
+          "utterance": "I walked my dog for 30 minutes"
+        },
+        {
+          "turn_id": 8,
+          "utterance": "At 9:15"
+        }
+      ],
+      "agent_turn": [
+        {
+          "turn_id": 7,
+          "utterance": "What time was that?"
+        },
+        {
+          "turn_id": 9,
+          "utterance": "What came next?"
+        }
+      ],
+      "answer_to_next": true,
+      "start_inferred": null
+    },
+    "event3": {
+      "event_type": "travel",
+      "event_label": "return home",
+      "refer_as": "going back home",
+      "importance": "minor",
+      "description": "went back home",
+      "what": [],
+      "where": [],
+      "with_whom": [],
+      "with_what": [],
+      "start": null,
+      "how_long": null,
+      "approximate": false,
+      "time_words": null,
+      "after": "event2",
+      "part": "morning",
+      "status": {
+        "start": "not_asked",
+        "how_long": "not_asked",
+        "where": "not_asked",
+        "with_whom": "not_asked"
+      },
+      "questions": 0,
+      "human_turn": [
+        {
+          "turn_id": 10,
+          "utterance": "I then went back home, took a shower and had breakfast with Ines."
+        }
+      ],
+      "agent_turn": [],
+      "answer_to_next": true
+    },
+    "event4": {
+      "event_type": "personal_care",
+      "event_label": "shower",
+      "refer_as": "the shower",
+      "importance": "minor",
+      "description": "took a shower",
+      "what": [],
+      "where": [
+        "home"
+      ],
+      "with_whom": [],
+      "with_what": [],
+      "start": null,
+      "how_long": null,
+      "approximate": false,
+      "time_words": null,
+      "after": "event3",
+      "part": "morning",
+      "status": {
+        "start": "not_asked",
+        "how_long": "not_asked",
+        "where": "known",
+        "with_whom": "not_asked"
+      },
+      "questions": 1,
+      "human_turn": [
+        {
+          "turn_id": 10,
+          "utterance": "I then went back home, took a shower and had breakfast with Ines."
+        }
+      ],
+      "agent_turn": [
+        {
+          "turn_id": 11,
+          "utterance": "Oh nice, the shower after breakfast, what time did you start it?"
+        }
+      ]
+    },
+    "event5": {
+      "event_type": "meal",
+      "event_label": "breakfast",
+      "refer_as": "breakfast",
+      "importance": "major",
+      "description": "had breakfast with Ines",
+      "what": [],
+      "where": [],
+      "with_whom": [
+        "Ines"
+      ],
+      "with_what": [],
+      "start": null,
+      "how_long": null,
+      "approximate": false,
+      "time_words": null,
+      "after": "event4",
+      "part": "morning",
+      "status": {
+        "start": "not_asked",
+        "how_long": "not_asked",
+        "where": "not_asked",
+        "with_whom": "known"
+      },
+      "questions": 0,
+      "human_turn": [
+        {
+          "turn_id": 10,
+          "utterance": "I then went back home, took a shower and had breakfast with Ines."
+        }
+      ],
+      "agent_turn": []
+    }
+  },
+  "people": {
+    "my dog": {
+      "name": "my dog",
+      "mentions": [
+        {
+          "event_id": "event2",
+          "mention": "my dog"
+        }
+      ],
+      "type": "animal"
+    },
+    "Ines": {
+      "name": "Ines",
+      "mentions": [
+        {
+          "event_id": "event5",
+          "mention": "Ines"
+        }
+      ],
+      "type": "person"
+    }
+  },
+  "idle": [],
+  "skipped_gaps": [],
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "utterance": "Hi, I'm Leolani! What's your name?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "user",
+      "utterance": "My name is Martin"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "utterance": "Nice to meet you, Martin! What time did you wake up this morning?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "user",
+      "utterance": "At 9"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "utterance": "And after waking up at 9, what did you do?"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "user",
+      "utterance": "I walked my dog for 30 minutes"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "utterance": "What time was that?"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "user",
+      "utterance": "At 9:15"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "utterance": "What came next?"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "user",
+      "utterance": "I then went back home, took a shower and had breakfast with Ines."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "agent",
+      "utterance": "Oh nice, the shower after breakfast, what time did you start it?"
+    }
+  ],
+  "changes": [
+    {
+      "event_id": "event1",
+      "field": "start",
+      "old": null,
+      "new": "09:00",
+      "kind": "set",
+      "turn_id": 4
+    },
+    {
+      "event_id": "event2",
+      "field": "how_long",
+      "old": null,
+      "new": 30,
+      "kind": "set",
+      "turn_id": 6
+    },
+    {
+      "event_id": "event2",
+      "field": "with_whom",
+      "old": [],
+      "new": [
+        "my dog"
+      ],
+      "kind": "set",
+      "turn_id": 6
+    },
+    {
+      "event_id": "event2",
+      "field": "start",
+      "old": null,
+      "new": "09:15",
+      "kind": "set",
+      "turn_id": 8
+    },
+    {
+      "event_id": "event5",
+      "field": "with_whom",
+      "old": [],
+      "new": [
+        "Ines"
+      ],
+      "kind": "set",
+      "turn_id": 10
+    },
+    {
+      "event_id": "event4",
+      "field": "where",
+      "old": [],
+      "new": [
+        "home"
+      ],
+      "kind": "addition",
+      "turn_id": 10
+    }
+  ],
+  "agenda": {
+    "queue": [
+      "event4",
+      "event5"
+    ],
+    "focus": null,
+    "reacted": [],
+    "goal": {
+      "kind": "fields",
+      "event_id": "event4",
+      "fields": [
+        "start"
+      ],
+      "mention": true,
+      "react": true,
+      "just_mentioned": true,
+      "text": "Oh nice, the shower after breakfast, what time did you start it?",
+      "turn_id": 11
+    },
+    "part": "morning",
+    "continue_misses": 0,
+    "reacted_last": false,
+    "reactions_in_row": 0,
+    "stuck": 0,
+    "continues": 2
+  }
+}

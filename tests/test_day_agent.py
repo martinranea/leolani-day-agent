@@ -211,6 +211,27 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(check_reply("That's a good workout! What came next after relaxing?", "I relaxed",
                                      goal, state, True), "What came next after relaxing?")
 
+    def test_bare_greeting_first_asks_the_name(self):
+        # Live test 7 December, Leolani's chat UI: the person opens with "Hi" (no /start) and got "What time did you
+        # wake up today?" without being asked the name
+        reply = self.agent.respond("g", "Hi")
+        self.assertIn("name", reply.lower())
+        self.assertEqual([t["speaker"] for t in self.agent.memory("g")["turns"]], ["user", "agent"])
+
+    def test_reaction_keeps_the_told_order(self):
+        # Martín's live test (6 December): "I then went back home, took a shower and had breakfast with Ines." got
+        # "Oh nice, the shower after breakfast, what time did you start it?"
+        state = json.loads((Path(__file__).parent / "live" / "martin_6dec_shower_breakfast_state.json")
+                           .read_text(encoding="utf-8"))
+        said = "I then went back home, took a shower and had breakfast with Ines."
+        goal = {"kind": "fields", "event_id": "event4", "fields": ["start"], "text": ""}
+        with self.assertRaisesRegex(ValueError, "wrong order"):
+            check_reply("Oh nice, the shower after breakfast, what time did you start it?", said, goal, state, True)
+        with self.assertRaisesRegex(ValueError, "wrong order"):
+            check_reply("So breakfast before the shower. What time did you start the shower?", said, goal, state, True)
+        self.assertEqual(check_reply("What time did you start the shower?", said, goal, state, True),
+                         "What time did you start the shower?")
+
     def test_live_3_december_corrections_and_order(self):
         # Martín's live test (evening of 3 December): order corrections, retold activities saved twice, "on my own"
         # saved as a person, 'training' and 'basketball training' saved both, "I already told you" ended the talk
@@ -861,6 +882,31 @@ class DayAgentTest(unittest.TestCase):
             reply = self.say(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         return {e["event_label"]: e for e in events}, events, reply
+
+    def test_live_martin_6_december_trips_replayed(self):
+        """Martín's live test (6 December), university and basketball: a walk home worked out as 5 minutes (shower at
+        9:50) made every later trip 5 minutes ('biking to University' 10:30-10:35 before class at 11:00, 'return home'
+        14:00-14:05 before lunch at 14:30), and "I had my basketball training at 20:00 until 21:30" gave its end to the
+        known 'biking to the basketball court' (19:30-21:30)."""
+        by, events, reply = self.replay("martin_6dec_university_basketball.json")
+        span = lambda e: (e["start"], e["how_long"])  # noqa: E731
+        trips = [span(e) for e in events if e["event_type"] == "travel"]
+        self.assertIn(("10:30", 30), trips)
+        self.assertIn(("14:00", 30), trips)
+        self.assertEqual(span(by["biking to the basketball court"]), ("19:30", 30))
+        self.assertEqual(span(by["basketball training"]), ("20:00", 90))
+
+    def test_live_leolani_7_december_training_replayed(self):
+        """Martín's day told in Leolani's chat UI (7 December): "At 19:30 I biked to the basketball court, and I had
+        basketball training from 20:00 to 21:30 with my teammates" placed 'basketball training' at the 'basketball' of
+        the court (19:30) and kept Qwen's 'training' at 20:00 apart: the training was saved twice and its length,
+        company and the next shower were asked again. And "Then I biked home" at night was taken as the known 'biking
+        home' before lunch."""
+        by, events, reply = self.replay("leolani_7dec_basketball_training.json")
+        span = lambda e: (e["start"], e["how_long"])  # noqa: E731
+        trainings = [e for e in events if "training" in e["event_label"]]
+        self.assertEqual([span(e) for e in trainings], [("20:00", 90)])
+        self.assertEqual([span(e) for e in events if e["event_label"] == "biking home"], [("14:00", 30), ("21:30", 30)])
 
     def test_live_23_grandson_day_replayed(self):
         """Live chat 23 (4 December), Kees, retired, looking after his grandson: 'up at 6:15 as always, made porridge',

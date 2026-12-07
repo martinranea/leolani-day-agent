@@ -79,6 +79,10 @@ PART_PHRASES = [(5, "in the middle of the night", "night"), (9, "early in the mo
                 (21, "in the evening", "evening"), (24, "late in the evening", "evening")]
 NUMBER_WORDS = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"]
 MINUTE_WORDS = {5: "five", 10: "ten", 15: "quarter", 20: "twenty", 25: "twenty-five", 30: "half"}
+# A message that only greets: "Hi", "hello Leolani!", "good morning"
+BARE_GREETING = re.compile(r"^\s*(?:hi+|hello+|hey+|hiya|yo|howdy|good\s+(?:morning|afternoon|evening|day))"
+                           r"(?:\s+(?:there|leolani|again))?\s*[!.,?]*\s*$", re.I)
+
 HELP = ("Just tell me about your day in your own words. Commands: /memory shows what I saved, "
         "/timeline shows the day in order, /next skips to the next part, /finish ends and saves.")
 
@@ -174,6 +178,11 @@ class DayAgent:
             return self._say(session, state, {"kind": "greet"}, None)
         if command == "/finish":
             return self._say(session, state, {"kind": "finish"}, None)
+        if not state["turns"] and BARE_GREETING.match(text):
+            # A conversation the person opens with "Hi" (Leolani's chat UI, where no /start comes first): Leolani
+            # introduces herself and asks the name, as after /start (live test 7 December)
+            add_turn(state, "user", text)
+            return self._say(session, state, {"kind": "greet"}, None)
 
         # (the clocks and lengths as Qwen and the rules read them: "17h-17h30", "half 12", live chats 30-31)
         text = normalize_times(text)
@@ -2493,11 +2502,17 @@ def the_known(state, reading, text):
                 return bool(re.match(r"\s+with\b", text[match.end():], re.I)) and any(
                     name in str(known).lower() for name in names for known in state["events"][ref]["with_whom"])
             # (also by what it was: "the show" is the 'watching tv' of "two episodes of a show", live chat 7)
+            # (a trip's place is not what it was: "my basketball training" is not the known 'biking to the
+            # basketball court', live test 6 December)
+            def label_of(ref):
+                label = state["events"][ref]["event_label"]
+                if state["events"][ref]["event_type"] == "travel" and activity.get("type") != "travel":
+                    label = re.split(r"\s+(?:to|towards|into)\s+", label)[0]
+                return label
             ref = next((r for r in reversed(recent)
-                        if (stem in {w[:5] for w in words(state["events"][r]["event_label"] + " "
+                        if (stem in {w[:5] for w in words(label_of(r) + " "
                                                           + " ".join(state["events"][r]["what"])) if len(w) > 3}
-                            or root(match.group(1)) in {root(w) for w in words(state["events"][r]["event_label"])
-                                                        if len(w) > 3}
+                            or root(match.group(1)) in {root(w) for w in words(label_of(r)) if len(w) > 3}
                             or same_company(r))
                         # (or one told again only for its details, no time: "then the drive alone", live chat 43)
                         and (not state["events"][r]["how_long"] or same_company(r)
@@ -6854,6 +6869,11 @@ def apply_reading(state, reading, turn, text):
         if not same and not again and len(content) >= 2:
             same = [ref for ref in chronological(state)[-6:]
                     if (not state["events"][ref]["start"] or state["events"][ref].get("start_inferred"))
+                    # (not a trip with something told after it: "Then I biked home" at night is not the 'biking
+                    # home' after the gym before lunch, live test 7 December)
+                    and not (state["events"][ref]["event_type"] == "travel"
+                             and any(e["after"] == ref and e["start"] and not e.get("start_inferred")
+                                     and not e.get("approximate") for e in state["events"].values()))
                     and next((root(w) for w in words(state["events"][ref]["event_label"])
                               if w not in STOPWORDS and w not in LIGHT_VERBS), "") == root(content[0])
                     and all(root(w) in {root(x) for x in words(state["events"][ref]["event_label"] + " "
@@ -7604,6 +7624,28 @@ def apply_reading(state, reading, turn, text):
     return created
 
 
+def event_named(state, word):
+    """The one event a single word names ('shower' -> the shower), or None when it names none or several."""
+    word = word.lower()
+    if len(word) < 4:
+        return None
+    found = [r for r, e in state["events"].items()
+             if word in words(e["event_label"] + " " + (e.get("refer_as") or ""))]
+    return found[0] if len(found) == 1 else None
+
+
+def told_before(state, a, b):
+    """True when event a is known to come before event b: b follows a through 'after', or a starts earlier."""
+    events, seen, ref = state["events"], set(), b
+    while ref in events and ref not in seen:
+        seen.add(ref)
+        ref = events[ref].get("after")
+        if ref == a:
+            return True
+    starts = [to_minutes(events[r].get("start")) for r in (a, b)]
+    return None not in starts and starts[0] < starts[1]
+
+
 def event_number(ref):
     """'event12' -> 12: the order events were told in."""
     number = re.search(r"\d+", ref)
@@ -7738,6 +7780,15 @@ def mentioned_at(activity, text):
                 re.search(r"\b(?:after|before|since|till|until|during)\s+(?:the\s+|my\s+|our\s+)?$", lowered[:m.start()])
                 for m in named):
             return ate.start()
+    # A label of several words said as it is is told there: "I biked to the basketball court, and I had basketball
+    # training from 20:00 to 21:30" placed 'basketball training' at the 'basketball' of the court, gave it 19:30 and
+    # kept it apart from Qwen's 'training' at 20:00 (live test 7 December: the training saved twice)
+    for source in (activity.get("told_as"), activity["label"]):
+        phrase = " ".join(words(source or ""))
+        if len(phrase.split()) >= 2:
+            said = told_match(phrase, lowered)
+            if said:
+                return said.start()
     # The label first: a description word ('at the office') may come from another part of the message, and in
     # "I got to the office at 8:45, had a team meeting ..., had a coffee with Pieter" every activity was placed at
     # 'office' (live chat 4, night 3 December). Label words also match by their stem ('answering' -> 'answered').
@@ -10544,7 +10595,9 @@ def settle_transitions(state, turn):
             # an hour (live chat 3 December: going home 13:00-14:00 filled the whole gap before studying)
             known = [e["how_long"] for r, e in state["events"].items()
                      if r != ref and e["event_type"] == "travel" and e["how_long"]]
-            limit = min(MAX_TRIP, 2 * max(known) + 15) if known else MAX_TRIP
+            # (never under half an hour: a 5-minute walk home worked out from the shower at 9:50 kept the 30-minute
+            # ride to class at 5 minutes, live test 6 December)
+            limit = min(MAX_TRIP, max(2 * max(known) + 15, 30)) if known else MAX_TRIP
             gap = interval(following[0])[0] - begin if len(following) == 1 else None
             if gap is not None and 0 < gap <= limit:
                 set_start(state, ref, begin, turn)
@@ -11434,6 +11487,14 @@ def check_reply(reply, last_user, goal, state, allow_reaction):
         thing = match.group(1).lower()
         if thing not in named and thing not in words(planned) and thing not in words(last_user):
             raise ValueError("Names an activity nobody told")
+    # ... nor put two told activities in the other order: "Oh nice, the shower after breakfast" for "took a shower and
+    # had breakfast" (live test 6 December)
+    for match in re.finditer(r"\b([a-z]+)\s+(after|before)\s+(?:the\s+|your\s+|my\s+)?([a-z]+)", reply, re.I):
+        first, second = (event_named(state, match.group(i)) for i in (1, 3))
+        if first and second and first != second:
+            earlier = (second, first) if match.group(2).lower() == "after" else (first, second)
+            if told_before(state, earlier[1], earlier[0]):
+                raise ValueError("Puts two activities in the wrong order")
     if goal["kind"] == "gap" and goal.get("window"):
         # "Between 13:20 and studying, what did you do (14:00-17:00)?": a range that is not the window misleads
         window = {to_clock(goal["window"][0]), to_clock(goal["window"][1])}

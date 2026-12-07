@@ -36,3 +36,7 @@ htmlcov/
 
 # Local model files
 *.gguf
+
+# Local chat sessions
+chat_runs/
+leolani_runs/
