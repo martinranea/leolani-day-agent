@@ -236,6 +236,13 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("name", reply.lower())
         self.assertEqual([t["speaker"] for t in self.agent.memory("g")["turns"]], ["user", "agent"])
 
+    def test_a_few_words_caught_first_ask_the_name(self):
+        # Speech test, 8 December: a new conversation opened with what the microphone caught ("Bye.", "and") and got
+        # "How about lunchtime, what did you do around noon?"
+        for first in ("Bye.", "and", "Okay."):
+            with self.subTest(first=first):
+                self.assertIn("name", self.agent.respond("w-" + first, first).lower())
+
     def test_day_closed_in_its_last_sentence_ends(self):
         # Speech test, 7 December: "... I went to bed at 11. That's it." got "And the meeting from 2 to 3 pm: were
         # you with anyone?"; "That's all, bye." the same

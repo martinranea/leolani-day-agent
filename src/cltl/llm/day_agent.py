@@ -82,6 +82,10 @@ MINUTE_WORDS = {5: "five", 10: "ten", 15: "quarter", 20: "twenty", 25: "twenty-f
 # A message that only greets: "Hi", "hello Leolani!", "good morning"
 BARE_GREETING = re.compile(r"^\s*(?:hi+|hello+|hey+|hiya|yo|howdy|good\s+(?:morning|afternoon|evening|day))"
                            r"(?:\s+(?:there|leolani|again))?\s*[!.,?]*\s*$", re.I)
+# What the microphone catches before anyone tells anything ("Bye.", "and"): a conversation that opens with it starts
+# with the greeting
+CAUGHT = re.compile(r"^\s*(?:(?:bye|goodbye|ok|okay|thanks|thank you|and|so|um+|uh+|yes|yeah|no|hm+|mm+)[\s.,!?-]*)+$",
+                    re.I)
 # A message cut at a pause, as speech recognition sends it: it stops on a word that needs more ("And then I...",
 # "so we went to")
 FRAGMENT = re.compile(r"\b(?:and|(?<!by )(?<!since )(?<!until )(?<!till )(?<!from )(?<!back )(?<!before )then|i|to|the"
@@ -183,9 +187,12 @@ class DayAgent:
             return self._say(session, state, {"kind": "greet"}, None)
         if command == "/finish":
             return self._say(session, state, {"kind": "finish"}, None)
-        if not any(t["speaker"] == "user" for t in state["turns"]) and BARE_GREETING.match(text):
+        if not any(t["speaker"] == "user" for t in state["turns"]) and not state.get("name") and (
+                BARE_GREETING.match(text) or CAUGHT.match(text)):
             # A conversation the person opens with "Hi" (Leolani's chat UI, where no /start comes first): Leolani
-            # introduces herself and asks the name, as after /start (live test 7 December)
+            # introduces herself and asks the name, as after /start (live test 7 December). Also when what opens it
+            # is a few words the microphone caught ("Bye.", "and"): speech test, 8 December, where a new
+            # conversation opened with "How about lunchtime?"
             add_turn(state, "user", text)
             return self._say(session, state, {"kind": "greet"}, None)
 
