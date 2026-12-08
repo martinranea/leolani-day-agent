@@ -452,6 +452,20 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(by["talking on the phone"]["start"], "11:25")
         self.assertEqual(len(by["breakfast"]["with_whom"]), 1)
 
+    def test_just_me_and_a_name_answers_who_came(self):
+        # Live test as Henk, 8 December: asked who came on the walk, "Just me and Bobbie, Gerda stays in bed a bit
+        # longer" was read as Gerda's 'staying in bed' and the walk was asked again
+        self.start_morning()
+        self.say("At ten past seven I took our dog Bobbie for a walk along the IJssel, 40 minutes.", reading(new=[
+            activity("walk", kind="leisure", start="07:10", duration=40, where=["IJssel"])]))
+        walk = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "walk")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": walk, "fields": ["with_whom"]}
+        self.say("Just me and Bobbie, Gerda stays in bed a bit longer.", reading(new=[activity(
+            "staying in bed", kind="personal_care", importance="minor")]))
+        events = self.agent.memory("s")["events"]
+        self.assertEqual(events[walk]["with_whom"], ["Bobbie"])
+        self.assertEqual(len(events), 2)
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

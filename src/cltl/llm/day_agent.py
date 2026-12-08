@@ -5239,13 +5239,30 @@ def me_and_pronoun(state, reading, text):
     before it."""
     goal = state["agenda"].get("goal") or {}
     focus = state["events"].get(goal.get("event_id") or "")
-    if goal.get("kind") != "fields" or not focus or "with_whom" not in goal.get("fields", []) \
-            or not re.search(r"\b(?:just\s+)?me\s+and\s+(?:her|him)\b", text, re.I):
+    if goal.get("kind") != "fields" or not focus or "with_whom" not in goal.get("fields", []):
         return
-    named = [p for p in state["people"] if re.search(rf"\b{re.escape(p)}\b", focus["event_label"], re.I)]
-    before = state["events"].get(focus.get("after") or "")
-    if not named and before and len(before["with_whom"]) == 1:
-        named = list(before["with_whom"])
+    # (or a name: "Just me and Bobbie, Gerda stays in bed a bit longer", asked who came on the walk, was read as
+    # Gerda's 'staying in bed' and the walk was asked again, live test as Henk, 8 December)
+    name = re.search(r"\b(?:just\s+|only\s+)?me\s+and\s+(?:my\s+|our\s+|the\s+)?(?:dog\s+|cat\s+)?((?-i:[A-Z][a-z]+))\b",
+                     text, re.I)
+    if name and name.group(1) not in ("I",):
+        named = [name.group(1)]
+        # (what others did meanwhile is no activity of the person's)
+        for activity in list(reading["new_activities"]):
+            spot = mentioned_at(activity, text)
+            sentence = re.split(r"[.;!?,]\s", text[:spot])[-1] + re.split(r"[.;!?,](?:\s|$)", text[spot:])[0]
+            # (only one told of someone else by name: "Gerda stays in bed", not "then watered the tomatoes", chat 8)
+            subject = re.match(r"\W*(?:and\s+|but\s+)?((?-i:[A-Z][a-z]+))\s+(?:\w+s|was|were|stayed|slept|went)\b", sentence)
+            if not (activity["start"] or activity["duration"]) and subject and subject.group(1) != named[0] \
+                    and not re.search(r"\b(?:I|we)\b", sentence):
+                reading["new_activities"].remove(activity)
+    elif not re.search(r"\b(?:just\s+)?me\s+and\s+(?:her|him)\b", text, re.I):
+        return
+    else:
+        named = [p for p in state["people"] if re.search(rf"\b{re.escape(p)}\b", focus["event_label"], re.I)]
+        before = state["events"].get(focus.get("after") or "")
+        if not named and before and len(before["with_whom"]) == 1:
+            named = list(before["with_whom"])
     if len(named) != 1:
         return
     update = next((u for u in reading["updates"] if u["event_id"] == goal["event_id"]), None)
