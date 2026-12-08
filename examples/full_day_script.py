@@ -35,13 +35,16 @@ SCRIPT = [
     A("cycling to university", "the bike ride", "travel", with_what=["bike"], description="cycled to university"),
     A("lecture", "the lecture", "study", start="10:00", end="12:00", time_words="from 10 to 12", description="attended a lecture")])),
  ("It was at the VU, with my friend Lotte.", lambda: reading("answer", updates=[U("lecture", where=["the VU"], with_whom=[P("Lotte", "my friend Lotte")])()])),
+ # What the main activities were about is asked when they are told (the example days keep it in 'what' and
+ # 'with_what'; Martín, 8 December: "que las preguntas las haga en el momento")
+ ("Statistics, on my laptop.", lambda: reading("answer", updates=[U("lecture", what=["statistics"], with_what=["laptop"])()])),
  ("I relaxed at home until 9:30, and then the ride took 20 minutes.", lambda: reading("answer", updates=[U("cycling to university", start="09:30", duration=20, time_words="at 9:30")()])),
  ("At 12:30 I had a sandwich for lunch with her in the canteen.", lambda: reading(new=[A("lunch", "lunch", "meal", start="12:30", time_words="at 12:30", where=["the canteen"], what=["sandwich"], with_whom=[P("Lotte", "her")], description="had a sandwich for lunch with Lotte in the canteen")])),
  ("About 45 minutes.", lambda: reading("answer", updates=[U("lunch", duration=45, approximate=True)()])),
  ("After lunch I studied in the library.", lambda: reading(new=[A("studying", "your studying", "study", where=["the library"], description="studied in the library")])),
- ("Two hours, alone.", lambda: reading("answer", updates=[U("studying", duration=120, alone=True)()])),
+ ("Two hours, alone, with my summary notes and the textbook.", lambda: reading("answer", updates=[U("studying", duration=120, alone=True, what=["summary notes", "textbook"])()])),
  ("At 4 I went grocery shopping at Albert Heijn.", lambda: reading(new=[A("grocery shopping", "the shopping", "shopping", start="16:00", time_words="at 4", where=["Albert Heijn"], description="went grocery shopping")])),
- ("Half an hour, on my own.", lambda: reading("answer", updates=[U("grocery shopping", duration=30, alone=True)()])),
+ ("Half an hour, on my own. Pasta, vegetables and some cheese.", lambda: reading("answer", updates=[U("grocery shopping", duration=30, alone=True, what=["pasta", "vegetables", "cheese"])()])),
  ("I had a coffee with Lotte at the campus.", lambda: reading(new=[A("coffee", "the coffee", "social", where=["the campus"], with_whom=[P("Lotte")], description="had a coffee with Lotte")])),
  ("Then I went home and took a nap until six.", lambda: reading(new=[
     A("going home", "going home", "travel", description="went home"),
@@ -53,7 +56,7 @@ SCRIPT = [
  ("About 45 minutes, we made pasta.", lambda: reading("answer", updates=[U("cooking dinner", duration=45, what=["pasta"], approximate=True)()])),
  ("Half an hour, we ate the pasta.", lambda: reading("answer", updates=[U("dinner", duration=30, what=["pasta"])()])),
  ("I called my parents.", lambda: reading(new=[A("calling parents", "the call", "communication", with_whom=[P("my parents")], description="called my parents")])),
- ("20 minutes.", lambda: reading("answer", updates=[U("calling parents", duration=20)()])),
+ ("20 minutes, about my week.", lambda: reading("answer", updates=[U("calling parents", duration=20, what=["my week"])()])),
  ("At 20:00 I had basketball training at the sports centre.", lambda: reading(new=[A("basketball training", "the training", "sport", start="20:00", time_words="at 20:00", where=["the sports centre"], description="had basketball training")])),
  ("An hour and a half, with my teammates.", lambda: reading("answer", updates=[U("basketball training", duration=90, with_whom=[P("my teammates")])()])),
  ("I cycled back home, took a quick 5 minute shower and watched a series with Ines.", lambda: reading(new=[
@@ -62,11 +65,8 @@ SCRIPT = [
     A("watching a series", "the series", "leisure", with_whom=[P("Ines")], description="watched a series with Ines")])),
  ("At 22:10, for an hour.", lambda: reading("answer", updates=[U("watching a series", start="22:10", duration=60)()])),
  ("Then I went to bed at 23:30.", lambda: reading(new=[A("going to bed", "going to bed", "personal_care", start="23:30", time_words="at 23:30", description="went to bed")])),
- # Before the summary, what the main activities were about and what was used (the example days keep it in
- # 'what' and 'with_what')
- ("Statistics, on my laptop.", lambda: reading("answer", updates=[U("lecture", what=["statistics"], with_what=["laptop"])()])),
- ("My summary notes and the textbook.", lambda: reading("answer", updates=[U("studying", what=["summary notes", "textbook"])()])),
- ("Pasta, vegetables and some cheese.", lambda: reading("answer", updates=[U("grocery shopping", what=["pasta", "vegetables", "cheese"])()])),
+ # (what was missed when it was told is asked before the summary)
+ ("A comedy, on Netflix.", lambda: reading("answer", updates=[U("watching a series", what=["a comedy"], with_what=["Netflix"])()])),
 ]
 def run(show=print):
     show("LEOLANI: " + agent.start("s"))

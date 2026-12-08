@@ -11391,16 +11391,20 @@ def content_question(event):
             return "What did you cook?"
         meal = MEAL_WORD.search(label)
         return f"What did you have for {meal.group(1).lower()}?" if meal else "What did you eat?"
+    # (shopping and watching even when told as small things: "I went to the supermarket at 6" was not asked what
+    # was bought, Martín's spoken day, 8 December)
+    if event["event_type"] == "shopping" or re.search(r"\b(?:shop\w*|buy\w*|bought|supermarket)\b", label):
+        return "What did you buy?"
+    if re.search(r"\b(?:watch\w*|movie|film|series)\b", label):
+        return "What did you watch, and on what?"
     if event.get("importance") != "major":
         return None
-    if event["event_type"] == "shopping" or re.search(r"\b(?:shop\w*|buy\w*|bought)\b", label):
-        return "What did you buy?"
-    if re.search(r"\bwatch\w*", label):
-        return "What did you watch, and on what?"
     if re.search(r"\bread\w*", label):
         return "What did you read?"
     if re.search(r"\bplay\w*", label):
         return "What did you play?"
+    if re.search(r"\bmeeting", label):
+        return "What was the meeting about?"
     if event["event_type"] == "work":
         return "What did you work on, and what did you use for it?"
     if event["event_type"] == "study":
@@ -11428,13 +11432,24 @@ def food_to_ask(event):
         and bool(MEAL_WORD.search(label) or re.search(r"\b(?:cook\w*|eating|snack\w*|meal)\b", label, re.I))
 
 
+def content_asked_before(state, ref):
+    """What it was about was already asked of another activity with the same name (a teacher's second classes,
+    chat 38 replayed): not asked again."""
+    label = state["events"][ref]["event_label"].lower()
+    return any(other != ref and e["event_label"].lower() == label and e["status"].get("what", "not_asked") != "not_asked"
+               for other, e in state["events"].items())
+
+
 def next_fields(state, ref):
     """Which details to ask next for an activity, in one question, or None when it is done. At a meal, what was eaten
     goes with its first question of one detail ("How long did breakfast take? And what did you have?"), or alone when
     nothing else is left (Martín, 8 December: "si digo que he desayunado a las 9, que me pregunte qué he desayunado y
     cuánto ha durado"). What was not asked then is asked before the summary (see choose_goal)."""
     fields = timing_and_company(state, ref)
-    if ref not in state["events"] or not food_to_ask(state["events"][ref]):
+    # (and what any main activity was about, the same way: "When I say I went to the supermarket, ask what I bought;
+    # when I say I watched a film, which film", Martín, 8 December; the end only catches what was missed)
+    if ref not in state["events"] or not (food_to_ask(state["events"][ref])
+                                          or (content_to_ask(state["events"][ref]) and not content_asked_before(state, ref))):
         return fields
     if fields is None:
         # (alone only right after the meal was told: an earlier one waits for the end, so the story is not cut)
@@ -11693,14 +11708,20 @@ def choose_goal(state, reading, created):
         goal = {"kind": "finish"}
     else:
         goal = plan_goal(state, reading, created)
+    # (what it was about is asked once: not again with the company asked a second time, chat 38 replayed)
+    if goal.get("kind") == "fields" and "what" in (goal.get("fields") or []) \
+            and goal.get("event_id") in state["events"]:
+        state["events"][goal["event_id"]]["status"]["what"] = "asked"
     said = (state["turns"][-1].get("utterance") or "") if state["turns"] else ""
     # (not when they are leaving: "That's all, bye.")
-    if goal.get("kind") == "finish" and reading["intent"] not in ("move_on",) \
+    # ("Continue." to one of these questions skips only that one, Martín's spoken day, 8 December)
+    if goal.get("kind") == "finish" and (reading["intent"] not in ("move_on",) or previous.get("food")) \
             and not re.search(r"\b(?:bye|goodbye|gotta go|have to go)\b", said, re.I):
         # (in the order of the day; a meal without a time last)
         asked = state["agenda"].get("content_asked", 0)
         meals = sorted((ref for ref in state["events"] if food_to_ask(state["events"][ref])
-                        or (asked < CONTENT_QUESTIONS and content_to_ask(state["events"][ref]))),
+                        or (asked < CONTENT_QUESTIONS and content_to_ask(state["events"][ref])
+                            and not content_asked_before(state, ref))),
                        key=lambda r: (interval(state["events"][r]) or (10 ** 6,))[0])
         if meals:
             state["events"][meals[0]]["status"]["what"] = "asked"
