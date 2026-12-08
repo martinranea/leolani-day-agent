@@ -282,6 +282,25 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(events[cycling]["start"], "16:20")
         self.assertIn("06:30", [e["start"] for e in events.values() if e["event_type"] == "travel"])
 
+    def test_range_after_a_known_meal_is_the_next_activity(self):
+        # Live test as Daan, 8 December: "Then it was lunch. After lunch, from 12:50 to 1:50, I did paperwork" moved
+        # the known lunch of 12:15 to 12:50-13:50 and put the paperwork at 11:25
+        self.start_morning()
+        self.say("At 10:40 I admitted a new patient, 45 minutes.", reading(new=[activity(
+            "admitting patient", kind="work", start="10:40", duration=45, alone=True)]))
+        self.say("At 12:15 I had lunch in the canteen with Mark, half an hour.", reading(new=[activity(
+            "lunch", kind="meal", start="12:15", duration=30, where=["canteen"], what=["soup"],
+            with_whom=[{"mention": "Mark", "person": "Mark"}])]))
+        self.say("Then it was lunch. After lunch, from 12:50 to 1:50, I did paperwork at the nurses' station.",
+                 reading(new=[activity("lunch", kind="meal"), activity(
+                     "paperwork", kind="work", importance="minor", start="12:50", end="13:50", duration=60,
+                     time_words="from 12:50 to 1:50", where=["nurses' station"], alone=True)]))
+        by = {}
+        for e in self.agent.memory("s")["events"].values():
+            by.setdefault(e["event_label"], []).append(e)
+        self.assertEqual([e["start"] for e in by["lunch"]], ["12:15"])
+        self.assertEqual(by["paperwork"][0]["start"], "12:50")
+
     def test_one_named_out_of_a_group_is_her_own_chain(self):
         # Martín's spoken day, 8 December: "my colleague Sara" after "my colleagues" was saved as the colleagues
         self.start_morning()

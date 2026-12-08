@@ -1326,6 +1326,11 @@ def times_from_ranges(state, reading, text):
         # to uni" gave the walk the class times, live chat 3 December)
         if any(u.get("time_words") == match.group(0) for u in reading["updates"]):
             continue
+        # (nor one a new activity already has: "After lunch, from 12:50 to 1:50, I did paperwork" gave the
+        # paperwork's range to the lunch named right before it too, live test 8 December)
+        if any(a.get("time_words") and match.group(0) in a["time_words"] and (a["start"] or a["end"])
+               for a in reading["new_activities"]):
+            continue
         # (not another person's: "he napped from 1 to 3 and I made him pancakes" gave the pancakes 13:00-15:00, live
         # chat 23)
         if someone_else(text, match.start()):
@@ -8848,7 +8853,11 @@ def own_clocks(reading, text):
         # (a clock right before the name is that activity's: "biked to uni for the 12:15 lecture", live chat 9)
         lead = re.search(r"\b(?:the|a|an|my|our|his|her)\s+\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.|o'?clock)?\s*$",
                          text[p:q], re.I)
-        bounds.append(p + cuts[-1] if cuts else p + lead.start() if lead else q)
+        # (a sentence that opens with what came before is the next activity's: "Then it was lunch. After lunch, from
+        # 12:50 to 1:50, I did paperwork" gave the range to the lunch, live test 8 December)
+        after = list(re.finditer(r"[.;!?]\s+(?=(?:and\s+|then\s+|so\s+)?(?:after|once|when)\b)", text[p:q], re.I))
+        bounds.append(p + after[-1].start() + 1 if after else
+                      p + cuts[-1] if cuts else p + lead.start() if lead else q)
     bounds.append(len(text))
     for activity in told:
         # (the reason of a trip has its times after the trip, see reason_then_trip)
