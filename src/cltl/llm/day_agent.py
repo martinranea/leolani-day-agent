@@ -1329,8 +1329,6 @@ def from_clock(state, reading, text):
     """'Then from 9:30 I worked in the back garden for an hour and a quarter': Qwen left the gardening without its
     start (live test as Henk, 8 December). A lone 'from <clock>' next to a new activity without a start is its
     start."""
-    last = latest_event(state)
-    span = interval(state["events"][last]) if last else None
     for match in FROM_CLOCK.finditer(text):
         placed = [(abs(mentioned_at(a, text) - match.start()), a) for a in reading["new_activities"]
                   if mentioned_at(a, text) < len(text) and not re.search(
@@ -1340,8 +1338,13 @@ def from_clock(state, reading, text):
         distance, activity = min(placed, key=lambda item: item[0])
         if distance > 60 or activity["start"]:
             continue
-        start = clock_in_context(int(match.group(1)), int(match.group(2) or 0), match.group(3), span[1] if span else None)
-        if int(match.group(1)) < 24:
+        # (the clock as said: the latest time of the day is not where the story is. "After breakfast I read the
+        # newspaper and did the crossword, from 8:30 for 45 minutes", dinner at 18:00 known from a photo, was put at
+        # 20:30; the clock fix in apply_reading knows the time the story has reached, live test as Henk, 8 December)
+        hour = int(match.group(1))
+        pm = (match.group(3) or "").lower() == "pm" and hour < 12
+        start = (hour + 12 * pm) * 60 + int(match.group(2) or 0)
+        if hour < 24:
             activity["start"] = to_clock(start % (24 * 60))
 
 
@@ -2026,6 +2029,12 @@ def twin_activities(reading):
                 and not re.match(r"(?:visiting|going to|being at|at)\s+the\s", second["label"].strip(), re.I):
             first.update(label=second["label"], refer_as=second.get("refer_as") or first.get("refer_as"),
                          type=second.get("type", first.get("type")))
+        # (a 'doing the crossword' merged into the newspaper is what was done there, live test as Henk, 8 December)
+        else:
+            done = re.fullmatch(r"(?:doing|did|do)\s+(?:the\s+|my\s+|some\s+)?([a-z][a-z ]+)",
+                                second["label"].strip().lower())
+            if done and done.group(1) not in [t.lower() for t in first.get("what") or []]:
+                first["what"] = (first.get("what") or []) + [done.group(1)]
         for key in ("with_whom", "with_what"):
             first[key] = (first.get(key) or []) + [x for x in second.get(key) or [] if x not in (first.get(key) or [])]
         if first["with_whom"]:
@@ -2142,6 +2151,12 @@ def keep_what_was_said(state, reading, text):
     heads = {w[:4] for w in said}
     for item in reading["new_activities"]:
         item["what"] = [t for t in item["what"] if all(w[:4] in heads for w in words(str(t)) if len(w) >= 5)]
+    # (nor a tool of a known activity not said now: the dinner got 'my phone camera' of the other photo, told two
+    # turns before, in the answer about the cooking, live test as Henk, 8 December)
+    for item in reading["updates"]:
+        item["with_what"] = [t for t in item.get("with_what") or []
+                             if not [w for w in words(str(t)) if len(w) >= 3 and w not in STOPWORDS]
+                             or any(w[:4] in heads for w in words(str(t)) if len(w) >= 3 and w not in STOPWORDS)]
     # (nor the activity's own name: 'skincare' (skincare), 'reading' (reading), live chat 44)
     for item in reading["new_activities"] + reading["updates"]:
         label = item.get("label") or (state["events"].get(item.get("event_id")) or {}).get("event_label", "")
@@ -3570,7 +3585,8 @@ NOT_PLACES = re.compile(r"^(morning|afternoon|evening|night|end|moment|time|begi
                         # (nor a body part: "splashed water on my face", live chat 42)
                         r"(?:face|hands?|head|hair|teeth|feet|foot|legs?|arms?|knees?|shoulders?|neck|eyes?)$|"
                         # (nor company: 'together' for "we had breakfast together at eight", live chat 45)
-                        r"(?:together|alone|both|everyone|everybody)$)\b",
+                        # (nor 'own' of "on my own", live test as Henk, 8 December)
+                        r"(?:together|alone|both|everyone|everybody|own)$)\b",
                         re.I)
 # ('on the way home', live chat 6; 'on the phone', 24; 'on my laptop', 30)
 
@@ -5278,7 +5294,9 @@ def me_and_pronoun(state, reading, text):
     if update is None:
         update = blank_update(goal["event_id"])
         reading["updates"].append(update)
-    if not update["with_whom"]:
+    # (also over Qwen's person 'me and Bobbie', live test as Henk, 8 December)
+    if not update["with_whom"] or all(re.match(r"\W*(?:just\s+|only\s+)?me\s+and\b", person_name(p), re.I)
+                                      for p in update["with_whom"]):
         update["with_whom"], update["alone"] = [{"mention": named[0], "person": named[0]}], False
 
 
@@ -5856,7 +5874,8 @@ def did_too(state, reading, text):
         noun = match.group(2).lower()
         if noun in STOPWORDS or noun in GENERIC_WORDS or len(noun) < 3 or noun in ("it", "that", "this", "nothing"):
             continue
-        if any(noun[:4] in {w[:4] for w in words(a["label"])} for a in reading["new_activities"]) \
+        if any(noun[:4] in {w[:4] for w in words(a["label"] + " " + " ".join(a.get("what") or []))}
+               for a in reading["new_activities"]) \
                 or any(noun[:4] in {w[:4] for w in words(e["event_label"])} for e in state["events"].values()):
             continue
         before = [a for a in reading["new_activities"] if mentioned_at(a, text) < match.start()]
@@ -7216,6 +7235,7 @@ def apply_reading(state, reading, turn, text):
     break_filled(reading, text)   # (after: the times are the break's own)
     lights_off_at(state, reading, text)
     solo_clause(reading, text)
+    alone_of_new(state, reading, text)
     gone_people(reading, text)
     company_from_text(state, reading, text)
     the_known(state, reading, text)
@@ -7790,7 +7810,10 @@ def apply_reading(state, reading, turn, text):
         reached = max(known) if known else None
     # (the story is where the message says it is: "After breakfast I cycled to the hospital at 6:30", breakfast at
     # 06:10 and the first aid of the afternoon known, was put at 18:30, live test 8 December)
-    after_named = re.match(r"\W*(?:and\s+|then\s+|so\s+)?after\s+(?:the\s+|my\s+|our\s+)?([a-z]+)", text, re.I)
+    # (at the start of any sentence: "Half an hour. After breakfast I read the newspaper, from 8:30", live test as
+    # Henk, 8 December: put at 20:30, after the dinner of a photo)
+    after_named = re.search(r"(?:^|[.;!?]\s+)\W*(?:and\s+|then\s+|so\s+)?after\s+(?:the\s+|my\s+|our\s+)?([a-z]+)",
+                            text, re.I)
     named = [interval(e) for e in state["events"].values()
              if after_named and interval(e) and names_event(after_named.group(1), e)]
     if named:
@@ -10107,6 +10130,35 @@ def gone_people(reading, text):
             if mentioned_at(activity, text) > match.start():
                 activity["with_whom"] = [p for p in activity["with_whom"] if name not in words(person_name(p))
                                          and name not in words(str(p.get("mention", "")) if isinstance(p, dict) else "")]
+
+
+def alone_of_new(state, reading, text):
+    """"Half an hour. After breakfast I read the newspaper on my own", asked how long breakfast took (with Gerda):
+    Qwen made breakfast alone (live test as Henk, 8 December). An 'on my own' said only in sentences that tell a new
+    activity, and not the known one, is that new activity's, not the known one's."""
+    sentences = [(m.start(), m.end()) for m in re.finditer(r"(?:[^.;!?]|\.(?=\d))+", text)]
+    alone = [m.start() for m in ALONE.finditer(text)]
+    if not alone:
+        return
+    for update in reading["updates"]:
+        event = state["events"].get(update["event_id"])
+        if not event or not update.get("alone") or update.get("with_whom") or not event.get("with_whom"):
+            continue
+        owners = []
+        for spot in alone:
+            begin, end = next(((b, e) for b, e in sentences if b <= spot < e), (0, len(text)))
+            new = [a for a in reading["new_activities"] if begin <= mentioned_at(a, text) < end]
+            # (the known one named there only as the time it came after: "After breakfast I read ...")
+            said = re.sub(r"^\W*(?:and\s+|then\s+|so\s+)?after\s+(?:the\s+|my\s+|our\s+)?[a-z]+", "", text[begin:end],
+                          flags=re.I)
+            if not new or names_event(said, event):
+                break
+            owners.append(new[0])
+        else:
+            update["alone"] = False
+            for activity in owners:
+                if not activity["with_whom"]:
+                    activity["alone"] = True
 
 
 def solo_clause(reading, text):

@@ -466,6 +466,52 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(events[walk]["with_whom"], ["Bobbie"])
         self.assertEqual(len(events), 2)
 
+    def test_after_a_meal_with_a_lone_from_clock_and_on_my_own(self):
+        # Live test as Henk, 8 December: asked how long breakfast took, "Half an hour. After breakfast I read the
+        # newspaper on my own and did the crossword, from 8:30 for 45 minutes. At 9:15 I took my blood pressure
+        # pills." put the crossword at 20:30 and the pills at 21:15 (after the dinner of a photo), made breakfast
+        # alone, the newspaper 'at the own', and gave breakfast the phone camera told before
+        self.start_morning()
+        self.say("At 2:35 I met my granddaughter, I took a photo with my phone camera.", reading(new=[activity(
+            "meeting the granddaughter", kind="social", start="14:35", duration=90, with_what=["my phone camera"])]))
+        self.say("Dinner was at 6 in the evening with Gerda, 45 minutes.", reading(new=[activity(
+            "dinner", kind="meal", start="18:00", duration=45, with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        self.say("Breakfast at 9:15 in the morning with Gerda.", reading(new=[activity(
+            "breakfast", kind="meal", start="09:15", with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        events = self.agent.memory("s")["events"]
+        breakfast = next(r for r, e in events.items() if e["event_label"] == "breakfast")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": breakfast, "fields": ["how_long"]}
+        told = "from 9:45 for 45 minutes"
+        self.say("Half an hour. After breakfast I read the newspaper on my own and did the crossword, from 9:45 for "
+                 "45 minutes. At 10:30 I took my blood pressure pills.", reading(
+                     new=[activity("reading the newspaper", kind="leisure", start="09:45", end="10:30", duration=45,
+                                   time_words=told, alone=True),
+                          activity("doing the crossword", kind="leisure", start="09:45", end="10:30", duration=45,
+                                   time_words=told, alone=True),
+                          activity("taking blood pressure pills", kind="health", start="10:30")],
+                     updates=[update(breakfast, duration=30, time_words="half an hour", alone=True,
+                                     with_what=["my phone camera"])]))
+        events = self.agent.memory("s")["events"]
+        by = {e["event_label"]: e for e in events.values()}
+        self.assertNotIn("doing the crossword", by)
+        self.assertEqual(by["reading the newspaper"]["start"], "09:45")
+        self.assertIn("crossword", by["reading the newspaper"]["what"])
+        self.assertNotIn("own", by["reading the newspaper"]["where"])
+        self.assertEqual(by["taking blood pressure pills"]["start"], "10:30")
+        self.assertEqual(events[breakfast]["with_whom"], ["Gerda"])
+        self.assertNotIn("my phone camera", events[breakfast]["with_what"])
+
+    def test_me_and_a_name_read_as_one_person(self):
+        # Live test as Henk, 8 December: "Just me and Bobbie." saved the walk with 'me and Bobbie'
+        self.start_morning()
+        self.say("At 9:30 I walked the dog for 40 minutes.", reading(new=[activity(
+            "walking the dog", kind="leisure", start="09:30", duration=40)]))
+        walk = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "walking the dog")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": walk, "fields": ["with_whom"]}
+        self.say("Just me and Bobbie.", reading(updates=[update(
+            walk, with_whom=[{"mention": "me and Bobbie", "person": "me and Bobbie"}])]))
+        self.assertEqual(self.agent.memory("s")["events"][walk]["with_whom"], ["Bobbie"])
+
     def test_there_was_no_activity_removes_it(self):
         # Live test as Henk, 8 December: "There was no visit from Gerda, she is my wife, she was just in bed. After
         # breakfast I read the newspaper until a quarter past nine." kept the 'visit from Gerda'
