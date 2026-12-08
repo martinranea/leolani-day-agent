@@ -501,6 +501,24 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(events[breakfast]["with_whom"], ["Gerda"])
         self.assertNotIn("my phone camera", events[breakfast]["with_what"])
 
+    def test_went_to_sleep_read_twice_is_one_bedtime(self):
+        # Live test as Henk, 8 December: "At 10:15 we went to sleep." gave 'sleeping' 20:15-21:15 and 'going to
+        # sleep' 22:10; both were saved and the bedtime was asked again
+        self.start_morning()
+        self.say("Dinner at 6 in the evening, 45 minutes, with Gerda, at home, meatballs.", reading(new=[activity(
+            "dinner", kind="meal", start="18:00", duration=45, what=["meatballs"], where=["home"],
+            with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        self.say("From 7 until 8:30 in the evening we watched TV, Gerda and I. At 10:15 we went to sleep.", reading(new=[
+            activity("watching TV", kind="leisure", start="19:00", end="20:30", duration=90,
+                     time_words="From 7 until 8:30", with_whom=[{"mention": "Gerda", "person": "Gerda"}]),
+            activity("sleeping", kind="personal_care", importance="minor", start="20:15", end="21:15", duration=60,
+                     time_words="at 10:15 we went to sleep", with_whom=[{"mention": "Gerda", "person": "Gerda"}]),
+            activity("going to sleep", kind="personal_care", importance="minor", start="22:10", end="22:10",
+                     time_words="At 10:15 we went to sleep")]))
+        sleeps = [e for e in self.agent.memory("s")["events"].values() if "sleep" in e["event_label"]]
+        self.assertEqual(len(sleeps), 1)
+        self.assertEqual(sleeps[0]["start"], "22:15")
+
     def test_me_and_a_name_read_as_one_person(self):
         # Live test as Henk, 8 December: "Just me and Bobbie." saved the walk with 'me and Bobbie'
         self.start_morning()
@@ -967,6 +985,23 @@ class DayAgentTest(unittest.TestCase):
         state = self.agent.memory("s")
         lunch = next(r for r, e in state["events"].items() if e["event_label"] == "lunch")
         self.assertEqual([p["events"] for p in state["photos"]][0], [lunch])
+
+    def test_photo_during_the_wake_question_asks_it_again(self):
+        # Live test as Henk, 8 December: the dinner photo came in right after "What time did you wake up today?";
+        # after the photo's questions the conversation went on in the afternoon and ended without the morning
+        hospital = "A family gathers around a newborn baby in a hospital room."
+        dinner = "An elderly couple sits at a dining table."
+        self.agent.see("s", hospital)
+        self.say("I'm Henk.", reading("answer", name="Henk"))
+        reply = self.say("I met my granddaughter there from 2:35 in the afternoon for an hour and a half, with Gerda.",
+                         reading(new=[activity("meeting the granddaughter", kind="social", start="14:35", duration=90,
+                                               with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        self.assertIn("wake up", reply)
+        self.assertIn("next photo", self.agent.see("s", dinner))
+        self.say("That's dinner at home with Gerda, at 6 in the evening, 45 minutes, meatballs.", reading(new=[activity(
+            "dinner", kind="meal", start="18:00", duration=45, what=["meatballs"], where=["home"],
+            with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        self.assertEqual(self.agent.memory("s")["agenda"]["goal"]["kind"], "wake")
 
     def test_photos_of_the_highlights_start_the_conversation(self):
         # Course: the interaction starts with a couple of photos of the day's highlights (uploaded in the chat UI,

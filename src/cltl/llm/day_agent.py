@@ -277,6 +277,12 @@ class DayAgent:
                 and state["turns"][-1]["speaker"] == "agent":
             self.save(session, state)
             return None
+        # (a photo that comes in while the question of when they woke up waits for its answer: that question is
+        # asked again later. The dinner photo came in right after it, and the morning was never asked about, live
+        # test as Henk, 8 December)
+        if (state["agenda"].get("goal") or {}).get("kind") == "wake" and state["turns"] \
+                and state["turns"][-1]["speaker"] == "agent":
+            state["agenda"]["asked_wake"] = False
         goal = next_photo(state)
         return self._say(session, state, goal, None)
 
@@ -2000,6 +2006,21 @@ def twin_activities(reading):
     stems = lambda label: {w[:5] for w in words(label) if w not in STOPWORDS}  # noqa: E731
     same_told = lambda a, b: bool(a.get("time_words")) and a["time_words"] == b.get("time_words") \
         and re.search(r"\d", a["time_words"]) is not None and len(a["time_words"]) > 12  # noqa: E731
+    # (two bedtimes in one message are one, whatever times Qwen gave them: "At 10:15 we went to sleep" gave
+    # 'sleeping' 20:15-21:15 and 'going to sleep' 22:10, live test as Henk, 8 December)
+    # (only from one same clock said: "at 10:15" in both)
+    clock = lambda a: re.findall(r"\d{1,2}[:.]\d{2}|\d{1,2}", a.get("time_words") or "")  # noqa: E731
+    bedtimes = [a for a in reading["new_activities"] if re.fullmatch(
+        r"(?:sleeping|going to sleep|went to sleep|falling asleep|fell asleep)", a["label"].strip().lower())]
+    bedtimes = [a for a in bedtimes if clock(a) and clock(a) == clock(bedtimes[0])]
+    for other in bedtimes[1:]:
+        reading["new_activities"].remove(other)
+        keep = bedtimes[0]
+        keep["with_whom"] = (keep.get("with_whom") or []) + [p for p in other.get("with_whom") or []
+                                                             if p not in (keep.get("with_whom") or [])]
+        # (the clock is the one said: the time words with the bedtime clock)
+        if other.get("time_words") and not keep.get("time_words"):
+            keep.update(time_words=other["time_words"], start=other.get("start"))
     for second in list(reading["new_activities"]):
         first = next((a for a in reading["new_activities"] if a is not second and a.get("start")
                       and a.get("start") == second.get("start")
