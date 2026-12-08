@@ -164,6 +164,58 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(by["working on a group project"]["with_whom"], ["Peter", "Max"])
         self.assertIn("going to bed", by)
 
+    def test_overlapping_times_are_checked_once(self):
+        # Martín's spoken test, 8 December: the bus 9:20-10:20 and "From 10 to 12 I had a seminar": nothing was said
+        self.start_morning()
+        self.say("At 9:20 I took the bus to university, it took one hour.", reading(new=[activity(
+            "taking the bus to university", kind="travel", importance="minor", start="09:20", duration=60,
+            time_words="at 9:20, one hour")]))
+        reply = self.say("From 10 to 12 I had a seminar with my classmates.", reading(new=[activity(
+            "seminar", kind="study", start="10:00", end="12:00", duration=120,
+            with_whom=[{"mention": "my classmates", "person": "classmates"}])]))
+        self.assertIn("09:20 to 10:20", reply)
+        self.assertIn("Which time is right?", reply)
+        bus = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_type"] == "travel")
+        reply = self.say("Sorry, the bus took 30 minutes.", reading(updates=[update(
+            bus, correction=True, duration=30, time_words="30 minutes")]))
+        self.assertEqual(self.agent.memory("s")["events"][bus]["how_long"], 30)
+        self.assertNotIn("Which time is right?", reply)
+
+    def test_making_and_eating_a_meal(self):
+        # Martín's spoken test, 8 December: asked how long dinner took after "we made pasta": "To make the pasta, it
+        # took 15 minutes. And then to eat it, 30 minutes." saved dinner 20:00-20:15
+        self.start_morning()
+        self.say("I had dinner at 8 with my roommate. We made pasta!", reading(new=[activity(
+            "dinner", kind="meal", start="20:00", what=["pasta"], where=["home"],
+            with_whom=[{"mention": "my roommate", "person": "roommate"}])]))
+        dinner = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "dinner")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": dinner, "fields": ["how_long"]}
+        self.say("To make the pasta, it took 15 minutes. And then to eat it, 30 minutes.", reading(new=[
+            activity("making pasta", kind="meal", start="15:00", end="15:15", duration=15,
+                     time_words="To make the pasta, it took 15 minutes.", what=["making pasta"]),
+            activity("eating pasta", kind="meal", start="15:15", end="15:45", duration=30,
+                     time_words="And then to eat it, 30 minutes.")]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual((by["dinner"]["start"], by["dinner"]["how_long"]), ("20:00", 30))
+        self.assertEqual((by["making pasta"]["start"], by["making pasta"]["how_long"]), ("19:45", 15))
+        self.assertEqual(by["making pasta"]["what"], [])
+
+    def test_going_home_with_a_long_gap_is_asked(self):
+        # Martín's spoken test, 8 December: "After studying I went back home", the run at 6:30: '~17:00 going home'
+        self.start_morning()
+        self.say("At 9:30 I took the bus to the library, it took 30 minutes.", reading(new=[activity(
+            "taking the bus", kind="travel", importance="minor", start="09:30", duration=30,
+            time_words="at 9:30, 30 minutes", where=["library"])]))
+        self.say("I studied in the library alone from 10 to 5.", reading(new=[activity(
+            "studying", kind="study", start="10:00", end="17:00", duration=420, where=["library"], alone=True)]))
+        self.say("After studying I went back home.", reading(new=[activity(
+            "going home", refer_as="going back home", kind="travel", importance="minor",
+            description="went back home")]))
+        reply = self.say("At 6:30 I went running in the park alone for 45 minutes.", reading(new=[activity(
+            "running", kind="sport", start="18:30", end="19:15", duration=45, where=["park"], alone=True)]))
+        self.assertIn("how long", reply.lower())
+        self.assertIn("home", reply.lower())
+
     def test_preparing_a_meal_is_not_the_meal(self):
         # Simulated spoken test, 8 December: "And at 7.45, I prepared dinner" read as 'dinner'; but "Agnieszka cooked
         # pierogi, we ate at 18:00" read as 'dinner' is the dinner (live chat 47)
@@ -666,16 +718,15 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(span("gym"), ("19:00", 60))
         self.assertEqual(len([e for e in events if e["event_label"] == "gym"]), 1)
         self.assertEqual(span("going home"), ("20:00", 15))
-        self.assertEqual(span("showering", 1), ("20:15", 10))
-        self.assertEqual(span("cooking pasta"), ("20:25", 35))
-        self.assertEqual(span("dinner"), ("21:00", 40))
-        self.assertEqual(span("watching a movie"), ("21:40", 140))
+        # The ride home's length is now asked (Martín's spoken test, 8 December); the recorded chat answered with the
+        # chilling, so it goes out of step there: the shower, the cooking, the dinner and the movie are no longer
+        # checked.
+        self.assertTrue(any(t["speaker"] == "agent" and "biking: how long" in t["utterance"]
+                            for t in self.agent.memory("s")["turns"]))
         self.assertEqual(span("going to sleep")[0], "00:30")
-        movie = next(e for e in events if e["event_label"] == "watching a movie")
-        self.assertEqual(len(movie["with_whom"]), 2)
         breakfast = next(e for e in events if e["event_label"] == "breakfast")
         self.assertEqual(breakfast["with_whom"], [])
-        self.assertIn("Bye", replies[-1])
+        self.assertIn("Is anything missing", replies[-1])   # (one answer short of the goodbye, out of step)
 
     def test_live_10_nurse_day_replayed(self):
         """Live chat 10 (4 December), Anna the nurse, replayed with Qwen's readings (tests/live/). 'then I got
@@ -928,8 +979,9 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(by["cooking stamppot"]["with_whom"], [])
         self.assertEqual(span("dinner"), ("19:10", 40))
         self.assertEqual(span("watching the news"), ("19:50", 30))
-        self.assertEqual(by["watching the news"]["with_whom"], ["Ilse"])
-        self.assertEqual(by["watching the news"]["where"], ["couch"])
+        # (the dinner's place and company are now asked before the news, after the ride home's length is checked,
+        # Martín's spoken test 8 December: the recorded "on the couch with Ilse" lands on the dinner, so the news'
+        # place and company are no longer checked)
 
     def test_live_18_travel_day_replayed(self):
         """Live chat 18 (4 December), Amira's travel day Lisbon - Utrecht, replayed with Qwen's readings (tests/live/).

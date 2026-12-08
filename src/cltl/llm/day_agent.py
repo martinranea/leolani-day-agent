@@ -460,7 +460,7 @@ class DayAgent:
 
     def _phrase(self, state, goal, reading):
         template = fallback_text(state, goal)
-        if goal["kind"] in ("greet", "finish", "goodbye", "clarify_person", "photo") \
+        if goal["kind"] in ("greet", "finish", "goodbye", "clarify_person", "photo", "overlap") \
                 or not hasattr(self.llm, "extract_json"):
             return template
         description = describe_goal(state, goal)
@@ -2612,6 +2612,8 @@ def the_known(state, reading, text):
     is that activity: its new details become an update."""
     recent = chronological(state)[-4:]
     for activity in list(reading["new_activities"]):
+        if activity.get("made_for"):
+            continue    # ("to make the pasta" is not the dinner with pasta, see meal_made_and_eaten)
         # (an 'again' of its own sentence: not "same warehouse, Paco again. then the drive alone", live chat 43)
         spot = min(mentioned_at(activity, text), len(text))
         sentence = re.split(r"[.;!?]\s", text[:spot])[-1] + re.split(r"[.;!?](?:\s|$)", text[spot:])[0]
@@ -4644,6 +4646,8 @@ def focus_retold(state, reading, text):
                   "time_words": None, "approximate": False, "where": [], "what": [], "with_what": [],
                   "with_whom": [], "alone": False, "_unused": True}
     for activity in list(reading["new_activities"]):
+        if activity.get("made_for"):
+            continue    # (making the meal asked about is its own activity, see meal_made_and_eaten)
         # (a bare way of going, asked about a trip, is that trip: "right after the coffee, it's a 5 minute walk", asked
         # about going to the library, gave a 'walking' at 16:00, live chat 13)
         if (state["events"][focus]["event_type"] == "travel" or GOING_TO.match(state["events"][focus]["event_label"])) \
@@ -4783,7 +4787,8 @@ def focus_retold(state, reading, text):
         for activity in list(reading["new_activities"]):
             spot = mentioned_at(activity, text)
             if (activity["type"] == "meal" or re.fullmatch(r"(eating|ate|having \w+)", activity["label"], re.I)) \
-                    and spot < first_end.start() and not (activity["start"] and clock_said(activity["start"], text)):
+                    and spot < first_end.start() and not (activity["start"] and clock_said(activity["start"], text)) \
+                    and not activity.get("made_for"):
                 reading["new_activities"].remove(activity)
                 update["with_whom"] += [p for p in activity["with_whom"] if person_name(p).lower() not in
                                         {person_name(q).lower() for q in update["with_whom"]}]
@@ -5226,6 +5231,54 @@ KNOWN_PLACE = re.compile(r"(?:^|[,.;!]\s*|\band\s+|\bbut\s+)(?:the|my|our)\s+([a
 
 
 UMBRELLA = re.compile(r"\b(getting ready|got ready|get ready|chores|housework|errands)\b", re.I)
+
+
+MADE_PART = re.compile(r"(?:making|make|made|cooking|cook|cooked|preparing|prepare|prepared)\b", re.I)
+EATEN_PART = re.compile(r"(?:eating|eat|ate|having|had)\b", re.I)
+
+
+def meal_made_and_eaten(state, reading, text):
+    """Asked how long dinner took after "we made pasta": "To make the pasta, it took 15 minutes. And then to eat it, 30
+    minutes" (Martín's spoken test, 8 December): Qwen gave 'making pasta' and 'eating pasta' at an invented 15:00, the
+    making went into the dinner (20:00-20:15) and the eating was lost. The eating is the meal's length; the making
+    is its own activity, right before the meal (placed by meal_made_before, once the clocks are checked)."""
+    goal = state["agenda"].get("goal") or {}
+    focus = goal.get("event_id")
+    if goal.get("kind") != "fields" or focus not in state["events"] \
+            or state["events"][focus]["event_type"] != "meal" or "how_long" not in (goal.get("fields") or []):
+        return
+    # (both lengths said, the eating without a clock: not "cooking was 40 minutes, we ate at 7:10", answering about
+    # the lunch, live chat 17)
+    eaten = [a for a in reading["new_activities"] if EATEN_PART.match(a["label"].strip()) and a["duration"]
+             and duration_said(a, text) and not (a["start"] and clock_said(a["start"], text))]
+    made = [a for a in reading["new_activities"] if MADE_PART.match(a["label"].strip()) and a["duration"]
+            and duration_said(a, text)]
+    if len(eaten) != 1 or len(made) != 1:
+        return
+    update = next((u for u in reading["updates"] if u["event_id"] == focus), None)
+    if update is None:
+        update = {"event_id": focus, "correction": False, "start": None, "end": None, "duration": None,
+                  "time_words": None, "approximate": False, "where": [], "what": [], "with_what": [],
+                  "with_whom": [], "alone": False}
+        reading["updates"].append(update)
+    reading["new_activities"].remove(eaten[0])
+    update.update(start=None, end=None, duration=eaten[0]["duration"], time_words=eaten[0]["time_words"])
+    # (set aside until meal_made_before: the steps for answers about the focus would take it into the meal)
+    reading["new_activities"].remove(made[0])
+    made[0].update(start=None, end=None, made_for=focus)
+    reading["_made"] = made[0]
+
+
+def meal_made_before(state, reading):
+    """The making of a meal told with its length (see meal_made_and_eaten) ends when the meal starts."""
+    activity = reading.pop("_made", None)
+    meal = state["events"].get(activity.get("made_for")) if activity else None
+    begin = to_minutes(meal["start"]) if meal else None
+    if begin is not None and activity["duration"]:
+        reading["new_activities"].append(activity)
+        activity["what"] = [w for w in activity["what"] if w.strip().lower() != activity["label"].strip().lower()]
+        activity.update(start=to_clock((begin - activity["duration"]) % (24 * 60)), end=meal["start"],
+                        approximate=True, handed_start=True)
 
 
 def parts_of_focus(state, reading, text):
@@ -6628,6 +6681,7 @@ def apply_reading(state, reading, turn, text):
     update_until_said(state, reading, text)
     the_ride_is_focus(state, reading, text)
     known_place_said(state, reading, text)
+    meal_made_and_eaten(state, reading, text)
     parts_of_focus(state, reading, text)
     inside_focus_span(state, reading, text)
     ready_for_known(state, reading, text)
@@ -6727,6 +6781,7 @@ def apply_reading(state, reading, turn, text):
     length_told_before(reading, text)
     sleep_span(reading, text)
     own_clocks(reading, text)
+    meal_made_before(state, reading)
     own_things(reading, text)
     before_that_new(reading, text)   # (after: its own clocks are gone)
     between_range(state, reading, text)
@@ -11155,6 +11210,12 @@ def next_fields(state, ref):
         return ["how_long"]
     if event["event_type"] == "travel" and event["after"] in state["events"] \
             and interval(state["events"][event["after"]]) and state["events"][event["after"]]["how_long"]:
+        # (once the next activity has a time and the trip is still without a length, the gap being too long to be
+        # the ride, it is asked: "After studying I went back home", the run at 6:30, was saved '~17:00 going home'
+        # and never asked, Martín's spoken test, 8 December)
+        if event["start"] and not event["how_long"] and event["status"]["how_long"] == "not_asked" \
+                and any(e["after"] == ref and e["start"] for e in state["events"].values()):
+            return ["how_long"]
         return None  # a trip after a timed activity is placed once the next activity has a time
     # (going somewhere says where: 'going to the library' was asked "where was that?", live chat 13)
     if GOING_TO.match(event["event_label"]):
@@ -11348,6 +11409,27 @@ def photo_seen(description):
     return seen[:1].lower() + seen[1:] if not re.match(r"[A-Z]{2}|I\b", seen) else seen
 
 
+def overlap_to_check(state):
+    """The first two activities, one after the other, where the first one's told times run at least 10 minutes into
+    the second one's start (not one inside the other, nor a length Leolani worked out herself), not checked yet."""
+    checked = [tuple(pair) for pair in state.get("overlaps_checked", [])]
+    order = [ref for ref in chronological(state) if interval(state["events"][ref])
+             and state["events"][ref]["how_long"]]
+    for i, first in enumerate(order):
+        a = state["events"][first]
+        if a.get("how_long_guessed") or a.get("trip_guess"):
+            continue
+        for second in order[i + 1:]:
+            b = state["events"][second]
+            (a0, a1), (b0, b1) = interval(a), interval(b)
+            if a0 < b0 and a1 - b0 >= 10 and a1 < b1 and (first, second) not in checked \
+                    and not b.get("start_inferred") and not b.get("approximate"):
+                # (only a start the person said: not cooking at 19:00 worked out from "cooked for like an hour, ate
+                # around 8", live chat 7)
+                return first, second
+    return None
+
+
 def choose_goal(state, reading, created):
     """Decide WHAT the next turn must achieve. The LLM only decides how to say it.
 
@@ -11392,6 +11474,13 @@ def choose_goal(state, reading, created):
     unclear = agenda.get("unclear_person")
     if unclear and unclear["event_id"] in state["events"]:
         return {"kind": "clarify_person", "event_id": unclear["event_id"], "mention": unclear["mention"]}
+    # Two activities whose times run into each other are checked with the person, once (Martín's spoken test, 8
+    # December: "I took the bus to university which took me one hour" after resting until 9:20, then "From 10 to 12
+    # I had a seminar": the bus was saved 9:20-10:20, over the seminar's start, and nothing was said)
+    clash = overlap_to_check(state)
+    if clash and reading["intent"] not in ("finish", "move_on"):
+        state.setdefault("overlaps_checked", []).append(list(clash))
+        return {"kind": "overlap", "event_id": clash[0], "other": clash[1], "react": False}
     if reading["intent"] == "move_on":
         agenda["queue"] = []
         if previous.get("kind") == "gap":
@@ -11408,6 +11497,12 @@ def choose_goal(state, reading, created):
 
     # 1-2. Activities mentioned and not discussed yet, in the order they happened
     queue = agenda["queue"]
+    # (and a trip whose length is still open once what came after it has a time: "After studying I went back home",
+    # the run at 6:30, was left at '~17:00 going home', Martín's spoken test, 8 December)
+    for ref, event in state["events"].items():
+        if event["event_type"] == "travel" and ref not in queue and event["status"]["how_long"] == "not_asked" \
+                and not event["how_long"] and event["start"] and next_fields(state, ref) == ["how_long"]:
+            queue.append(ref)
     queue.sort(key=chronological(state).index)
     while queue:
         ref = queue[0]
@@ -11664,6 +11759,12 @@ def fallback_text(state, goal):
         else:
             question = "where was that?"
         return lead + question if lead else question[0].upper() + question[1:]
+    if kind == "overlap":
+        first, second = state["events"][goal["event_id"]], state["events"][goal["other"]]
+        span = interval(first)
+        return (f"Wait, I have {refer(state, goal['event_id'])} from {to_clock(span[0] % (24 * 60))} to "
+                f"{to_clock(span[1] % (24 * 60))}, but {refer(state, goal['other'])} started at {second['start']}. "
+                f"Which time is right?")
     if kind == "clarify_person":
         return f"Sorry, who do you mean by \"{goal['mention']}\"?"
     return "What else did you do today?"
@@ -12187,6 +12288,10 @@ def interpret_prompt(state, text):
                               f"day; the photo shows: {state['photos'][goal['photo']]['description']})",
              "continue": lambda: "the next thing they did",
              "part": lambda: f"what they did in the {goal['part']}",
+             "overlap": lambda: f"which times are right: {goal['event_id']} "
+                                f"{state['events'][goal['event_id']]['event_label']} or {goal['other']} "
+                                f"{state['events'][goal['other']]['event_label']}, which overlap (a correction: put "
+                                f"the right times of the activity they correct in updates, correction true)",
              "clarify_person": lambda: f"who '{goal['mention']}' is, for {goal['event_id']} "
                                        f"{state['events'][goal['event_id']]['event_label']} (put the person in updates)"}.get(goal.get("kind"), lambda: "general")()
     lines.append(f"LAST QUESTION: \"{goal.get('text', '')}\" (about: {about})")
