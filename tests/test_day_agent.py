@@ -501,6 +501,52 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(events[breakfast]["with_whom"], ["Gerda"])
         self.assertNotIn("my phone camera", events[breakfast]["with_what"])
 
+    def test_pills_read_twice_with_a_length_in_words(self):
+        # Live test as Henk, 8 December: "At 9:15 I took my blood pressure pills, that takes two minutes." gave
+        # 'taking medication' (no start, called 'taking blood pressure pills') and 'taking blood pressure pills' 9:15;
+        # both were saved, and how long it took was asked
+        self.start_morning()
+        self.say("At 9:15 I took my blood pressure pills, that takes two minutes.", reading(new=[
+            activity("taking medication", kind="health", duration=2, time_words="at 9:15 that takes two minutes",
+                     refer_as="taking blood pressure pills"),
+            activity("taking blood pressure pills", kind="health", start="09:15", end="09:17", duration=2,
+                     time_words="that takes two minutes", refer_as="the pills")]))
+        pills = [e for e in self.agent.memory("s")["events"].values() if e["event_type"] == "health"]
+        self.assertEqual([(e["start"], e["how_long"]) for e in pills], [("09:15", 2)])
+
+    def test_two_calls_read_twice_are_both_saved(self):
+        # Live test as Henk, 8 December: "At twenty-five past eleven our son Jeroen called on the landline ... Gerda
+        # and I talked with him for 10 minutes. After that I called my sister Annie and my brother Kees ..., from
+        # 11:40 for 25 minutes." Qwen read each call twice; nothing was saved and 11:20-12:10 was asked about
+        self.start_morning()
+        self.say("At ten to eleven I had coffee and cake with my neighbour Willem on his porch, half an hour.",
+                 reading(new=[activity("coffee and cake", kind="social", start="10:50", duration=30,
+                                       where=["Willem's porch"],
+                                       with_whom=[{"mention": "my neighbour Willem", "person": "Willem"}])]))
+        jeroen = [{"mention": "our son Jeroen", "person": "Jeroen"}, {"mention": "Gerda", "person": "Gerda"}]
+        siblings = [{"mention": "my sister Annie", "person": "Annie"}, {"mention": "my brother Kees", "person": "Kees"}]
+        self.say("At twenty-five past eleven our son Jeroen called on the landline: our granddaughter was born! Gerda "
+                 "and I talked with him for 10 minutes. After that I called my sister Annie and my brother Kees to "
+                 "tell them the news, from 11:40 for 25 minutes.", reading(new=[
+                     activity("call", kind="communication", start="11:25", end="11:35", duration=10,
+                              time_words="for 10 minutes", refer_as="the call", where=["home"],
+                              what=["our granddaughter was born"], with_whom=jeroen),
+                     activity("call", kind="communication", start="11:40", end="12:05", duration=25,
+                              time_words="for 25 minutes", refer_as="the call", where=["home"],
+                              what=["told them the news"], with_whom=siblings),
+                     activity("talking on the phone", kind="communication", importance="minor", start="11:25",
+                              end="11:35", duration=10, time_words="10 minutes", refer_as="the call",
+                              where=["landline"], with_whom=[{"mention": "Jeroen", "person": "Jeroen"}]),
+                     activity("talking on the phone", kind="communication", importance="minor", start="11:40",
+                              end="12:05", duration=25, time_words="25 minutes", refer_as="the call",
+                              where=["phone"], with_whom=[{"mention": "Annie", "person": "Annie"},
+                                                          {"mention": "Kees", "person": "Kees"}])]))
+        calls = sorted((e["start"], e["how_long"]) for e in self.agent.memory("s")["events"].values()
+                       if e["event_type"] == "communication")
+        self.assertEqual(calls, [("11:25", 10), ("11:40", 25)])
+        late = next(e for e in self.agent.memory("s")["events"].values() if e["start"] == "11:40")
+        self.assertEqual(sorted(late["with_whom"]), ["Annie", "Kees"])
+
     def test_went_to_sleep_read_twice_is_one_bedtime(self):
         # Live test as Henk, 8 December: "At 10:15 we went to sleep." gave 'sleeping' 20:15-21:15 and 'going to
         # sleep' 22:10; both were saved and the bedtime was asked again

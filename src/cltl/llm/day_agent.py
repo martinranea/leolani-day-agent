@@ -1080,6 +1080,10 @@ def duration_said(item, text):
     has_hours = re.search(r"\b(" + "|".join(hour_words) + r")(\s+and a half)?\s*(h\b|h\d|hours?|hrs?)", lowered)
     if str(duration) in numbers and has_minutes:
         return True
+    # (or in words: "that takes two minutes", live test as Henk, 8 December)
+    if has_minutes and duration < 60 and re.search(
+            rf"\b{NUMBER_WORDS[duration] if duration < 12 else '_'}\s+min(?:ute)?s?\b", lowered):
+        return True
     # (a moment, see minutes_in: "lol a second", live chat 41)
     if duration == 1 and minutes_in(lowered) == 1:
         return True
@@ -2021,6 +2025,20 @@ def twin_activities(reading):
         # (the clock is the one said: the time words with the bedtime clock)
         if other.get("time_words") and not keep.get("time_words"):
             keep.update(time_words=other["time_words"], start=other.get("start"))
+    # (one without a time, called by the other's name: 'taking medication', referred to as 'taking blood pressure
+    # pills', next to 'taking blood pressure pills' at 9:15, live test as Henk, 8 December: saved twice)
+    for loose in list(reading["new_activities"]):
+        named = next((a for a in reading["new_activities"] if a is not loose and a.get("start") and not loose.get("start")
+                      and (loose.get("refer_as") or "").strip().lower() == a["label"].strip().lower()
+                      # (of the same length: not 'napping' and a 'taking a nap' given the clock of the next activity,
+                      # live chat 8)
+                      and loose.get("duration") and loose.get("duration") == a.get("duration")), None)
+        if named:
+            reading["new_activities"].remove(loose)
+            for key in ("with_whom", "with_what", "what"):
+                named[key] = (named.get(key) or []) + [x for x in loose.get(key) or [] if x not in (named.get(key) or [])]
+            if not named.get("duration") and loose.get("duration"):
+                named["duration"] = loose["duration"]
     for second in list(reading["new_activities"]):
         first = next((a for a in reading["new_activities"] if a is not second and a.get("start")
                       and a.get("start") == second.get("start")
@@ -10087,9 +10105,16 @@ def others_doing(state, reading, text):
             continue
         # (a call to the person is the person's call: "Then my grandson called, half an hour", live chat 36: dropped
         # as the grandson's doing and its length went to the tea)
-        if re.match(r"(?:called|phoned|rang|facetimed|skyped|video[- ]?called)(?:\s+(?:me|us))?(?=\s*(?:[.,;!?]|$|and\b"
-                    r"|at\b|for\b|around\b|about\b))", text[spot:spot + 40], re.I):
-            name = person_name(activity["with_whom"][0]) if activity["with_whom"] and person_name(
+        # (also "called on the landline", live test as Henk, 8 December)
+        if re.match(r"(?:called|phoned|rang|facetimed|skyped|video[- ]?called)(?:\s+(?:me|us))?(?=\s*(?:[.,;!?:]|$|and\b"
+                    r"|at\b|for\b|around\b|about\b|on\b|from\b|to\s+(?:say|tell)\b))", text[spot:spot + 40], re.I):
+            # (only the call of the one who called: not the calls to Annie and Kees told right after it, whose 'call'
+            # is found at the same word)
+            caller = re.sub(r"^(?:my|our|his|her|their)\s+(?:\w+\s+)?", "", who, flags=re.I).lower()
+            if activity["with_whom"] and not any(caller in person_name(p).lower() or caller in str(p.get("mention")
+                                                 if isinstance(p, dict) else p).lower() for p in activity["with_whom"]):
+                continue
+            name =person_name(activity["with_whom"][0]) if activity["with_whom"] and person_name(
                 activity["with_whom"][0]) not in ("?", "PERSON") else who
             label = f"call with {re.sub(r'^(my|our|his|her|their)\s+', '', name, flags=re.I)}"
             activity.update(label=label, refer_as=f"the {label}", type="communication",
