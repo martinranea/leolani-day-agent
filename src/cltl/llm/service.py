@@ -70,15 +70,20 @@ class LLMService:
 
         speech_in = config.get("topic_speech_in") if "topic_speech_in" in config else None
         speech_out = config.get("topic_speech_out") if "topic_speech_out" in config else None
+        scenario = config.get("topic_scenario") if "topic_scenario" in config else None
         return cls(config.get("topic_in"), config.get("topic_out"), topic_object,
                    llm, event_bus, resource_manager, preview=preview,
-                   speech_in_topic=speech_in or None, speech_out_topic=speech_out or None)
+                   speech_in_topic=speech_in or None, speech_out_topic=speech_out or None,
+                   scenario_topic=scenario or None)
 
     def __init__(self, input_topic: str, output_topic: str, object_topic: Optional[str], llm: LLM,
                  event_bus: EventBus, resource_manager: ResourceManager, preview=None,
-                 speech_in_topic: Optional[str] = None, speech_out_topic: Optional[str] = None):
+                 speech_in_topic: Optional[str] = None, speech_out_topic: Optional[str] = None,
+                 scenario_topic: Optional[str] = None):
         """speech_in_topic: where the platform's speech recognition publishes what the microphone heard, besides
-        the typed input_topic; speech_out_topic: what the platform speaks aloud, besides the chat's output_topic."""
+        the typed input_topic; speech_out_topic: what the platform speaks aloud, besides the chat's output_topic;
+        scenario_topic: where the platform announces a new conversation, which Leolani then opens herself."""
+        self._scenario_topic = scenario_topic
         self._speech_in_topic = speech_in_topic
         self._speech_out_topic = speech_out_topic
         self._llm = llm
@@ -99,7 +104,8 @@ class LLMService:
         self._topic_worker = None
 
     def start(self, timeout=30):
-        topics = [self._input_topic] + [t for t in (self._object_topic, self._speech_in_topic) if t]
+        topics = [self._input_topic] + [t for t in (self._object_topic, self._speech_in_topic,
+                                                    self._scenario_topic) if t]
         if self._speech_in_topic and self._speech_out_topic:
             topics.append(self._speech_out_topic)  # to recognise it when the microphone hears it again
         provides = [self._output_topic] + [t for t in (self._speech_out_topic, self._speech_in_topic and self._input_topic) if t]
@@ -117,7 +123,9 @@ class LLMService:
         self._topic_worker = None
 
     def _process(self, event: Event):
-        if self._object_topic and event.metadata.topic == self._object_topic:
+        if self._scenario_topic and event.metadata.topic == self._scenario_topic:
+            self._process_scenario(event)
+        elif self._object_topic and event.metadata.topic == self._object_topic:
             self._process_object(event)
         elif event.metadata.topic == self._input_topic:
             self._process_text(event)
@@ -127,6 +135,19 @@ class LLMService:
             self._said.append((time.monotonic(), _words(event.payload.signal.text or "")))
         else:
             logger.warning("Ignoring event on unexpected topic %s", event.metadata.topic)
+
+    def _process_scenario(self, event: Event):
+        """A new conversation: Leolani opens it herself (greets and asks the name), without waiting for the person."""
+        payload = event.payload
+        kind = payload.get("type") if isinstance(payload, dict) else getattr(payload, "type", None)
+        scenario = payload.get("scenario") if isinstance(payload, dict) else getattr(payload, "scenario", None)
+        scenario_id = scenario.get("id") if isinstance(scenario, dict) else getattr(scenario, "id", None)
+        if kind != "ScenarioStarted" or not scenario_id or self._preview is None                 or not hasattr(self._preview, "start"):
+            return
+        with self._lock:
+            response = self._preview.start(scenario_id)
+            if response:
+                self._reply(scenario_id, response, event)
 
     def _process_text(self, event: Event[TextSignalEvent], spoken=False):
         text = event.payload.signal.text

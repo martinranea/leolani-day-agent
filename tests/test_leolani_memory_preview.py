@@ -232,6 +232,24 @@ class MemoryPreviewTests(unittest.TestCase):
                           "Sorry, what time did you wake up?", "And after waking up, what did you do?"],
                          [c.args[1] for c in bus.publish.call_args_list if c.args[0] == "speech-out"])
 
+    def test_leolani_opens_a_new_conversation(self):
+        # Martín, 8 December: Leolani should always speak first. A ScenarioStarted from the platform's context
+        # module gets her greeting, shown in the chat and said aloud
+        bus, llm, agent = Mock(), Mock(), Mock()
+        agent.start.return_value = "Hi, I'm Leolani! What's your name?"
+        service = LLMService("text-in", "text-out", None, llm, bus, None, preview=agent,
+                             speech_in_topic="speech-in", speech_out_topic="speech-out", scenario_topic="scenario")
+        started = SimpleNamespace(metadata=SimpleNamespace(topic="scenario"), payload=SimpleNamespace(
+            type="ScenarioStarted", scenario=SimpleNamespace(id="scenario-b")))
+        with patch.object(service, "_create_payload", side_effect=lambda response, s: response),              patch("cltl.llm.service.Event.for_scenario_payload", side_effect=lambda s, p, source: (s, p)):
+            service._process(started)
+            started.payload.type = "ScenarioStopped"
+            service._process(started)
+        agent.start.assert_called_once_with("scenario-b")
+        self.assertEqual([("text-out", ("scenario-b", "Hi, I'm Leolani! What's your name?")),
+                          ("speech-out", ("scenario-b", "Hi, I'm Leolani! What's your name?"))],
+                         [c.args for c in bus.publish.call_args_list])
+
     def test_original_chat_mode_still_uses_model(self):
         bus, llm = Mock(), Mock()
         llm.respond.return_value = "Hello"
