@@ -962,6 +962,15 @@ def clean_reading(reading):
         return clean
 
     for item in reading.get("new_activities") or []:
+        # Preparing a meal is not the meal: "And at 7.45, I prepared dinner" read as 'dinner' (described "prepared
+        # dinner") was saved as a second dinner before the one at 8 (simulated spoken test, 8 December)
+        if isinstance(item, dict) and isinstance(item.get("label"), str) and isinstance(item.get("description"), str) \
+                and re.fullmatch(r"\s*(breakfast|brunch|lunch|dinner|supper)\s*", item["label"], re.I) \
+                and re.match(rf"\s*(?:prepared|preparing|cooked|cooking|made|making)\s+(?:the\s+|a\s+|my\s+|our\s+)?"
+                             rf"{re.escape(item['label'].strip())}\b", item["description"], re.I):
+            # (not "Agnieszka cooked pierogi, we ate ... at 18:00", read as 'dinner': the meal, live chat 47)
+            item = {**item, "label": f"preparing {item['label'].strip().lower()}",
+                    "refer_as": f"preparing {item['label'].strip().lower()}"}
         if isinstance(item, dict) and isinstance(item.get("label"), str) and item["label"].strip():
             result["new_activities"].append({
                 # ('team_meeting', 'answering_emails': Qwen sometimes writes labels as identifiers)

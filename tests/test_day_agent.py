@@ -164,6 +164,14 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(by["working on a group project"]["with_whom"], ["Peter", "Max"])
         self.assertIn("going to bed", by)
 
+    def test_preparing_a_meal_is_not_the_meal(self):
+        # Simulated spoken test, 8 December: "And at 7.45, I prepared dinner" read as 'dinner'; but "Agnieszka cooked
+        # pierogi, we ate at 18:00" read as 'dinner' is the dinner (live chat 47)
+        made = d.clean_reading(reading(new=[activity("dinner", kind="meal", description="prepared dinner")]))
+        eaten = d.clean_reading(reading(new=[activity("dinner", kind="meal", description="cooked pierogi at 18:00")]))
+        self.assertEqual(made["new_activities"][0]["label"], "preparing dinner")
+        self.assertEqual(eaten["new_activities"][0]["label"], "dinner")
+
     def test_coffee_made_for_breakfast_is_part_of_it(self):
         # Martín's spoken test, 8 December: "I made coffee and had breakfast at home, alone." saved 'making coffee
         # (time unknown)' next to the breakfast
