@@ -7034,6 +7034,14 @@ def apply_reading(state, reading, turn, text):
                       if w not in STOPWORDS and w not in light}
             if mine and theirs and (mine <= theirs or theirs <= mine):
                 same = [focus]
+        # Asked what came in a window, an activity told is in that window, not a known one well outside it (Martín's
+        # spoken test, 8 December: "I biked home, which took me 15 minutes", asked about 19:00-20:00 after the gym,
+        # became the length of the ride home at 17:00, and 17:15-18:00 was asked next)
+        if same and goal.get("kind") == "gap" and goal.get("window") and interval(state["events"][same[-1]]):
+            known = interval(state["events"][same[-1]])
+            if known[0] >= goal["window"][1] or known[0] + max(state["events"][same[-1]]["how_long"] or 0, 1) \
+                    <= goal["window"][0] - 30:
+                same = []
         if same:
             reading["new_activities"].remove(activity)
             reading["updates"].append({"event_id": same[-1], "correction": False, **activity})
@@ -10795,8 +10803,17 @@ def settle_transitions(state, turn):
                 event["approximate"] = True
                 event.pop("trip_guess", None)
                 event.pop("reanchor", None)
-                if not re.search(r"\bhome\b", event["event_label"]) and event["status"]["how_long"] != "asked":
+                # (the ride home too: "Then I cycled back home" after work until 17:00, the gym at 18:00, was saved
+                # 17:00-18:00 without asking, Martín's spoken test, 8 December), when the gap makes it a long one
+                # (a short one is likely right, and asking moved rides home that were, live chats 24, 25 and 45)
+                if event["status"]["how_long"] != "asked" and (gap > 30 or not re.search(r"\bhome\b",
+                                                                                         event["event_label"])):
                     event["how_long_guessed"] = True     # asked: see next_fields
+                    # (back among the activities to ask about: the ride was told, and left, before the gym at 6
+                    # gave its length, so it was never asked, Martín's spoken test, 8 December)
+                    queue = state.setdefault("agenda", {}).setdefault("queue", [])
+                    if ref not in queue:
+                        queue.append(ref)
             # (not when a short one with its length comes next: it is placed by what follows it, rule 1 -- the
             # shower before dinner at 22:10; a long one does not wait: "went home and crashed ... for like 2 hours",
             # live chat 24)
