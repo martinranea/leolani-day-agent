@@ -4798,17 +4798,26 @@ def denied_activity(state, reading, text, turn):
     asked activity was not done takes it out of the day."""
     goal = state["agenda"].get("goal") or {}
     ref = goal.get("event_id")
-    if ref not in state["events"] or reading["new_activities"]:
-        return
-    denial = re.fullmatch(r"\W*(?:no\W+)?(?:i\s+|we\s+)?(?:did\s*n[o']?t|didn'?t|never|have\s*n'?t|haven'?t)\s+"
-                          r"(?:really\s+|even\s+|actually\s+)?(\w+)(?:\s+(?:at\s+all|then|that))?\W*", text, re.I)
-    if not denial:
-        return
-    said = denial.group(1).lower()
-    label = [w for w in words(state["events"][ref]["event_label"]) if w not in STOPWORDS and w not in LIGHT_VERBS]
-    stem = lambda w: re.sub(r"(?:ying|ing|ied|ed|ies|y|e|s)$", "", w)  # noqa: E731
-    if not label or not (stem(said) == stem(label[0]) or (len(said) > 3 and label[0].startswith(said[:4]))):
-        return
+    # ("There was no visit from Gerda, she is my wife": a known activity said not to have been, anywhere in the
+    # message, live test as Henk, 8 December)
+    no_such = re.search(r"\bthere\s+(?:was|were)\s*(?:no|n'?t\s+(?:a|an|any))\s+([a-z]+(?:\s+[a-z]+)?)", text, re.I)
+    named = [r for r, e in state["events"].items() if no_such and names_event(no_such.group(1), e)]
+    if len(named) == 1:
+        ref = named[0]
+        reading["new_activities"] = [a for a in reading["new_activities"]
+                                     if not names_event(no_such.group(1), {"event_label": a["label"]})]
+    else:
+        if ref not in state["events"] or reading["new_activities"]:
+            return
+        denial = re.fullmatch(r"\W*(?:no\W+)?(?:i\s+|we\s+)?(?:did\s*n[o']?t|didn'?t|never|have\s*n'?t|haven'?t)\s+"
+                              r"(?:really\s+|even\s+|actually\s+)?(\w+)(?:\s+(?:at\s+all|then|that))?\W*", text, re.I)
+        if not denial:
+            return
+        said = denial.group(1).lower()
+        label = [w for w in words(state["events"][ref]["event_label"]) if w not in STOPWORDS and w not in LIGHT_VERBS]
+        stem = lambda w: re.sub(r"(?:ying|ing|ied|ed|ies|y|e|s)$", "", w)  # noqa: E731
+        if not label or not (stem(said) == stem(label[0]) or (len(said) > 3 and label[0].startswith(said[:4]))):
+            return
     gone = state["events"].pop(ref)
     for event in state["events"].values():
         if event.get("after") == ref:

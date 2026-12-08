@@ -466,6 +466,21 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(events[walk]["with_whom"], ["Bobbie"])
         self.assertEqual(len(events), 2)
 
+    def test_there_was_no_activity_removes_it(self):
+        # Live test as Henk, 8 December: "There was no visit from Gerda, she is my wife, she was just in bed. After
+        # breakfast I read the newspaper until a quarter past nine." kept the 'visit from Gerda'
+        self.start_morning()
+        self.say("Gerda came by.", reading(new=[activity("visit from Gerda", kind="social", importance="minor",
+                                                         with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        visit = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "visit from Gerda")
+        self.say("There was no visit from Gerda, she is my wife, she was just in bed. After breakfast I read the "
+                 "newspaper until a quarter past nine.", reading(
+                     new=[activity("reading the newspaper", kind="leisure", end="09:15")],
+                     updates=[update(visit, correction=True, alone=True)]))
+        labels = [e["event_label"] for e in self.agent.memory("s")["events"].values()]
+        self.assertNotIn("visit from Gerda", labels)
+        self.assertIn("reading the newspaper", labels)
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()
