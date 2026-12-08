@@ -1971,13 +1971,20 @@ def twin_activities(reading):
     with the other's people and things."""
     # (by the first letters: 'discharging patient' and 'discharge a patient', live test as Daan, 8 December)
     stems = lambda label: {w[:5] for w in words(label) if w not in STOPWORDS}  # noqa: E731
+    same_told = lambda a, b: bool(a.get("time_words")) and a["time_words"] == b.get("time_words") \
+        and re.search(r"\d", a["time_words"]) is not None and len(a["time_words"]) > 12  # noqa: E731
     for second in list(reading["new_activities"]):
         first = next((a for a in reading["new_activities"] if a is not second and a.get("start")
-                      and a.get("start") == second.get("start") and a.get("end") == second.get("end")
+                      and a.get("start") == second.get("start")
                       and reading["new_activities"].index(a) < reading["new_activities"].index(second)
-                      and ((a.get("refer_as") or "").lower() == (second.get("refer_as") or "").lower()
-                           or set() < stems(a["label"]) <= stems(second["label"])
-                           or set() < stems(second["label"]) <= stems(a["label"]))), None)
+                      and (a.get("end") == second.get("end") and (
+                          (a.get("refer_as") or "").lower() == (second.get("refer_as") or "").lower()
+                          or set() < stems(a["label"]) <= stems(second["label"])
+                          or set() < stems(second["label"]) <= stems(a["label"]))
+                           # (or both from the very same time words: "We were there from about 2:35 for an hour and
+                           # a half" gave 'visiting the hospital' and 'meeting the granddaughter', live test as
+                           # Henk, 8 December)
+                           or same_told(a, second))), None)
         if not first:
             continue
         reading["new_activities"].remove(second)
@@ -1990,6 +1997,11 @@ def twin_activities(reading):
         if which and which.group(1) not in LIGHT_VERBS | STOPWORDS and not re.search(r"(?:ed|ing)$", which.group(1)) \
                 or re.match(told, first["label"].strip(), re.I) and not re.match(told, second["label"].strip(), re.I):
             first.update(label=second["label"], refer_as=second.get("refer_as") or first.get("refer_as"))
+        # (what was done there over being there: 'meeting the granddaughter' over 'visiting the hospital')
+        elif re.match(r"(?:visiting|going to|being at|at)\s+the\s+\w+$", first["label"].strip(), re.I) \
+                and not re.match(r"(?:visiting|going to|being at|at)\s+the\s", second["label"].strip(), re.I):
+            first.update(label=second["label"], refer_as=second.get("refer_as") or first.get("refer_as"),
+                         type=second.get("type", first.get("type")))
         for key in ("with_whom", "with_what"):
             first[key] = (first.get(key) or []) + [x for x in second.get(key) or [] if x not in (first.get(key) or [])]
         if first["with_whom"]:

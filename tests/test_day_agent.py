@@ -386,6 +386,22 @@ class DayAgentTest(unittest.TestCase):
         self.assertTrue(events[admitting]["with_whom"])
         self.assertNotIn("patient care", [e["event_label"] for e in events.values()])
 
+    def test_one_visit_read_as_two_activities(self):
+        # Live test as Henk, 8 December: "We were there from about 2:35 for an hour and a half" gave 'visiting the
+        # hospital' (14:35-16:05) and 'meeting the granddaughter' (14:35-16:00); the times were lost and asked again
+        self.start_morning()
+        told = "from about 2:35 for an hour and a half"
+        self.say("That is the hospital in Deventer, where I met my first granddaughter. We were there from about 2:35 "
+                 "for an hour and a half, with my wife Gerda.", reading(new=[
+                     activity("visiting the hospital", kind="social", start="14:35", end="16:05", duration=90,
+                              time_words=told, where=["hospital in Deventer"],
+                              with_whom=[{"mention": "my wife Gerda", "person": "Gerda"}]),
+                     activity("meeting the granddaughter", kind="social", start="14:35", end="16:00", duration=85,
+                              time_words=told, with_whom=[{"mention": "my wife Gerda", "person": "Gerda"}])]))
+        events = list(self.agent.memory("s")["events"].values())
+        self.assertEqual([(e["event_label"], e["start"], e["how_long"]) for e in events if e["start"] != "09:00"],
+                         [("meeting the granddaughter", "14:35", 90)])
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()
