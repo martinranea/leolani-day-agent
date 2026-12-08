@@ -1969,13 +1969,15 @@ def twin_activities(reading):
     both 07:00-07:30 and both referred to as 'the handover' (live test as Daan, 8 December: saved twice). Two new
     activities at the same times, one named inside the other or by the same words, are one: the first is kept,
     with the other's people and things."""
+    # (by the first letters: 'discharging patient' and 'discharge a patient', live test as Daan, 8 December)
+    stems = lambda label: {w[:5] for w in words(label) if w not in STOPWORDS}  # noqa: E731
     for second in list(reading["new_activities"]):
         first = next((a for a in reading["new_activities"] if a is not second and a.get("start")
                       and a.get("start") == second.get("start") and a.get("end") == second.get("end")
                       and reading["new_activities"].index(a) < reading["new_activities"].index(second)
                       and ((a.get("refer_as") or "").lower() == (second.get("refer_as") or "").lower()
-                           or set() < set(words(a["label"])) - STOPWORDS <= set(words(second["label"]))
-                           or set() < set(words(second["label"])) - STOPWORDS <= set(words(a["label"])))), None)
+                           or set() < stems(a["label"]) <= stems(second["label"])
+                           or set() < stems(second["label"]) <= stems(a["label"]))), None)
         if not first:
             continue
         reading["new_activities"].remove(second)
@@ -1983,7 +1985,10 @@ def twin_activities(reading):
         # (only a word that says which: 'having a lecture' is the 'lecture', live chat 13; 'took a break' the 'break',
         # live chat 38)
         which = re.fullmatch(rf"([a-z]+)\s+{re.escape(first['label'].strip().lower())}", second["label"].strip().lower())
-        if which and which.group(1) not in LIGHT_VERBS | STOPWORDS and not re.search(r"(?:ed|ing)$", which.group(1)):
+        # (and the name of a doing over a told verb: 'sleeping' over 'went to sleep', live chat 20)
+        told = r"(?:went|had|did|took|made|got|was|were)\b"
+        if which and which.group(1) not in LIGHT_VERBS | STOPWORDS and not re.search(r"(?:ed|ing)$", which.group(1)) \
+                or re.match(told, first["label"].strip(), re.I) and not re.match(told, second["label"].strip(), re.I):
             first.update(label=second["label"], refer_as=second.get("refer_as") or first.get("refer_as"))
         for key in ("with_whom", "with_what"):
             first[key] = (first.get(key) or []) + [x for x in second.get(key) or [] if x not in (first.get(key) or [])]
@@ -10001,6 +10006,14 @@ def solo_clause(reading, text):
                     if re.search(r"\b(?:we|together)\b|\b(?:were|was)\s+(?:also\s+)?there\b"
                                  # (or "just me and the patient", live test as Daan, 8 December)
                                  r"|\bme\s+and\b|\band\s+me\b", s, re.I)]
+        # (or a 'with ...' clause later in its sentence, before another activity: "At 2 I discharged a patient in room
+        # 8, half an hour, with the patient and his wife", live test as Daan, 8 December)
+        sentence_end = min([m.start() for m in re.finditer(r"[.;!?](?:\s|$)", text) if m.start() >= end] + [len(text)])
+        others = [mentioned_at(a, text) for a in reading["new_activities"]
+                  if a is not activity and spot < mentioned_at(a, text) < sentence_end]
+        stop = min(others + [sentence_end])
+        later = [text[c:stop] for c in cuts if end <= c < stop]
+        together += [part for part in later if re.match(r"\s*with\b", part, re.I)]
         activity["with_whom"] = [p for p in activity["with_whom"]
                                  if re.search(rf"\b{re.escape(person_name(p))}\b", clause, re.I)
                                  or any(re.search(rf"\b{re.escape(person_name(p))}\b", s, re.I) for s in together)]

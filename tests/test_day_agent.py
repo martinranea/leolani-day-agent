@@ -324,6 +324,24 @@ class DayAgentTest(unittest.TestCase):
                          if e["event_label"] == "admitting patient")
         self.assertTrue(admitting["with_whom"])
 
+    def test_company_said_later_in_the_sentence(self):
+        # Live test as Daan, 8 December: "At 2 I discharged a patient in room 8, half an hour, with the patient and
+        # his wife" lost both people, and Qwen's 'discharging patient' and 'discharge a patient' were saved twice
+        self.start_morning()
+        both = [{"mention": "the patient", "person": "the patient"}, {"mention": "his wife", "person": "his wife"}]
+        self.say("At 2 I discharged a patient in room 8, half an hour, with the patient and his wife. Then at 3 I had "
+                 "the handover with Tom, 30 minutes.", reading(new=[
+                     activity("discharging patient", kind="work", start="14:00", end="14:30", duration=30,
+                              where=["room 8"], with_whom=both),
+                     activity("discharge a patient", kind="work", start="14:00", end="14:30", duration=30,
+                              where=["room 8"], with_whom=both),
+                     activity("handover", kind="work", start="15:00", duration=30,
+                              with_whom=[{"mention": "Tom", "person": "Tom"}])]))
+        events = self.agent.memory("s")["events"].values()
+        discharges = [e for e in events if e["event_label"].startswith("discharg")]
+        self.assertEqual(len(discharges), 1)
+        self.assertEqual(len(discharges[0]["with_whom"]), 2)
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()
