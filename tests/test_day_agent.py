@@ -80,7 +80,7 @@ class DayAgentTest(unittest.TestCase):
             reply = self.say("I don't remember.", reading("dont_know"))
         return reply
 
-    FOOD_QUESTION = re.compile(r"What did you (?:have for \w+|eat|cook)\?$")
+    FOOD_QUESTION = re.compile(r"(?:And [^\n]*: )?[Ww]hat (?:did you|exactly) (?:have for \w+|eat|cook|buy|watch, and on what|read|play|talk about|study, and what did you use for it|work on, and what did you use for it|do exactly, and what did you use)\?$")
 
     def start_morning(self):
         self.assertEqual(self.agent.start("s"), "Hi, I'm Leolani! What's your name?")
@@ -279,6 +279,30 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual((events[lunch]["what"], events[cooking]["what"]), (["rice", "vegetables"], ["pasta"]))
         reply = self.say("I don't know.", reading("dont_know", updates=[update(cooking)]))
         self.assertIn("Bye", reply)
+
+    def test_roles_of_the_example_days_are_asked(self):
+        # The example days fill 'with_what' for 90 and 'what' for 67 of their 100 events; Leolani saved almost none
+        # (8 December). The vehicle of a trip comes from its name; what the main activities were about is asked at the
+        # end, at most three besides the meals, and not of someone leaving.
+        self.start_morning()
+        self.say("At 9:30 I took the bus to university.", reading(new=[activity(
+            "taking the bus to university", kind="travel", importance="minor", start="09:30", duration=20)]))
+        self.say("From 10 to 12 I worked on my thesis at the library, alone.", reading(new=[activity(
+            "working", kind="work", start="10:00", end="12:00", duration=120, where=["library"], alone=True)]))
+        self.say("From 4 to 5 I went shopping alone at the market.", reading(new=[activity(
+            "shopping", kind="shopping", start="16:00", end="17:00", duration=60, where=["market"], alone=True)]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["taking the bus to university"]["with_what"], ["bus"])
+        working = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "working")
+        reply = self.say("That's all.", reading("finish"))
+        self.assertIn("evening", reply)
+        reply = self.say("Nothing, really.", reading("finish"))
+        self.assertEqual(reply, "And working: what did you work on, and what did you use for it?")
+        reply = self.say("My thesis, on my laptop.", reading("answer", updates=[update(
+            working, what=["thesis"], with_what=["laptop"])]))
+        self.assertEqual(reply, "And shopping: what did you buy?")
+        event = self.agent.memory("s")["events"][working]
+        self.assertEqual((event["what"], event["with_what"]), (["thesis"], ["laptop"]))
 
     def test_bare_lengths_and_ends_go_to_what_was_asked(self):
         # Martín's spoken test with Inés, 8 December: "till 7:30 pm." after YouTube, "It takes me 15 minutes." after
@@ -508,6 +532,10 @@ class DayAgentTest(unittest.TestCase):
                 reply = self.say(f"Then we watched TV and I went to bed at 11. {closing}", reading(new=[
                     activity("watching TV", kind="leisure"),
                     activity("going to bed", kind="sleep", importance="minor", start="23:00")]))
+                # (what the work and the TV were about is asked first, but not of someone saying bye)
+                if "bye" not in closing:
+                    self.assertTrue(self.FOOD_QUESTION.match(reply), reply)
+                    reply = self.say_recorded("I don't remember.", reading("dont_know"))
                 self.assertEqual(self.agent.memory("s")["agenda"]["goal"]["kind"], "finish")
                 self.assertIn("going to bed", reply)
         # (not when the day goes on: "That's it for work. Then I went home.")
@@ -1672,7 +1700,7 @@ class DayAgentTest(unittest.TestCase):
         # spoken test, 8 December). The recorded chat answered the dinner's length instead, so it goes out of step
         # here: the TV's length and the goodbye that came after are no longer checked.
         self.assertTrue(any(t["speaker"] == "agent" and "how long did the cycling" in t["utterance"].lower()
-                            for t in self.agent.memory("s")["turns"][-6:]))
+                            for t in self.agent.memory("s")["turns"][-12:]))
         self.assertEqual(by["going to bed"]["start"], "22:00")
 
     def test_live_44_student_cafe_replayed(self):
@@ -2260,7 +2288,7 @@ class DayAgentTest(unittest.TestCase):
         self.assertNotIn("between", reply)
 
     def test_full_day_script(self):
-        """examples/full_day_script.py: 19 activities in 27 turns, the whole day accounted for."""
+        """examples/full_day_script.py: 19 activities in 30 turns (the last three: what the main activities were about), the whole day accounted for."""
         import importlib.util
         spec = importlib.util.spec_from_file_location(
             "full_day_script", Path(__file__).resolve().parents[1] / "examples" / "full_day_script.py")

@@ -7025,6 +7025,15 @@ def apply_reading(state, reading, turn, text):
         if vehicles:
             activity["where"] = [p for p in activity["where"] if p not in vehicles]
             activity["with_what"] = list(dict.fromkeys(activity["with_what"] + vehicles))
+    # The vehicle of a trip is named in it: 'taking the bus to university', 'cycling to university' (the example
+    # days keep it in with_what for every trip, 'bicycle', 'e-bike'; Leolani saved none, 8 December)
+    for activity in reading["new_activities"]:
+        if activity["type"] != "travel" or activity["with_what"]:
+            continue
+        told = activity["label"] + " " + (activity.get("description") or "")
+        vehicle = next((name for pattern, name in TRIP_VEHICLES if re.search(pattern, told, re.I)), None)
+        if vehicle:
+            activity["with_what"] = [vehicle]
     # (not a sleep of the early morning: back to sleep until 8 after a night call-out, live chat 20)
     if not any(re.search(r"\b(bed|sleep)", e["event_label"]) and not (
             interval(e) and 3 * 60 <= interval(e)[0] < 12 * 60 and not END_OF_DAY.search(e["event_label"]))
@@ -8946,6 +8955,10 @@ def focus_place(state, reading, text):
                       head, re.I)
     if not place or NOT_PLACES.match(re.sub(r"^(the|my|our)\s+", "", place.group(1), flags=re.I)) or any(
             mentioned_at(a, text) < offset + place.start() for a in reading["new_activities"]):
+        return
+    # (nor a place that is a new activity's own name: "Then I went to bed at 23:30", asked about the ride home, gave
+    # the ride 'bed', examples/full_day_script.py)
+    if any(set(words(place.group(1))) - STOPWORDS < set(words(a["label"])) for a in reading["new_activities"]):
         return
     update = next((u for u in reading["updates"] if u["event_id"] == focus), None)
     if update is None:
@@ -11347,6 +11360,53 @@ def missing(event):
     return [field for field in ASKABLE if event["status"][field] == "not_asked"]
 
 
+TRIP_VEHICLES = [(r"\be-?bike\b", "e-bike"), (r"\b(?:cycl\w*|bik\w*|bicycle)\b", "bicycle"),
+                 (r"\bbus\b", "bus"), (r"\btram\b", "tram"), (r"\btrain\b", "train"),
+                 (r"\b(?:metro|subway|underground)\b", "metro"), (r"\b(?:taxi|cab|uber)\b", "taxi"),
+                 (r"\bscooter\b", "scooter"), (r"\b(?:ferry|boat)\b", "ferry"), (r"\b(?:plane|flight|flew|flying)\b", "plane"),
+                 (r"\b(?:car|driv\w*|drove)\b", "car")]
+
+# What the activity was about and what was used, asked at the end for the main activities (the example days fill
+# 'what' for 67 and 'with_what' for 90 of their 100 events; Leolani saved almost none, 8 December). At most
+# CONTENT_QUESTIONS of these besides the meals, so the end does not become an interrogation.
+CONTENT_QUESTIONS = 3
+
+
+def content_question(event):
+    """The question about what an activity was about, or None when there is none worth asking."""
+    label = event["event_label"].lower()
+    if event["event_type"] == "meal" or re.search(r"\bcook\w*", label):
+        if re.search(r"\b(?:cook|prepar|mak)\w*", label):
+            return "What did you cook?"
+        meal = MEAL_WORD.search(label)
+        return f"What did you have for {meal.group(1).lower()}?" if meal else "What did you eat?"
+    if event.get("importance") != "major":
+        return None
+    if event["event_type"] == "shopping" or re.search(r"\b(?:shop\w*|buy\w*|bought)\b", label):
+        return "What did you buy?"
+    if re.search(r"\bwatch\w*", label):
+        return "What did you watch, and on what?"
+    if re.search(r"\bread\w*", label):
+        return "What did you read?"
+    if re.search(r"\bplay\w*", label):
+        return "What did you play?"
+    if event["event_type"] == "work":
+        return "What did you work on, and what did you use for it?"
+    if event["event_type"] == "study":
+        return "What did you study, and what did you use for it?"
+    if event["event_type"] == "communication" or re.search(r"\b(?:call\w*|talk\w*|chat\w*)\b", label):
+        return "What did you talk about?"
+    if event["event_type"] == "hobby":
+        return "What did you do exactly, and what did you use?"
+    return None
+
+
+def content_to_ask(event):
+    """A main activity, not a meal, whose content was not told and not asked yet, with a question for it."""
+    return event["event_type"] != "meal" and not event["what"] and not event["with_what"] \
+        and event["status"].get("what", "not_asked") == "not_asked" and content_question(event) is not None
+
+
 def food_to_ask(event):
     """A meal whose food was not told and not asked yet. The example days of the course keep the food of every meal
     in 'what' ('yoghurt, granola, coffee' for breakfast, 'pasta, vegetables' for cooking dinner), and Leolani never
@@ -11605,12 +11665,19 @@ def choose_goal(state, reading, created):
         goal = {"kind": "finish"}
     else:
         goal = plan_goal(state, reading, created)
-    if goal.get("kind") == "finish" and reading["intent"] not in ("move_on",):
+    said = (state["turns"][-1].get("utterance") or "") if state["turns"] else ""
+    # (not when they are leaving: "That's all, bye.")
+    if goal.get("kind") == "finish" and reading["intent"] not in ("move_on",) \
+            and not re.search(r"\b(?:bye|goodbye|gotta go|have to go)\b", said, re.I):
         # (in the order of the day; a meal without a time last)
-        meals = sorted((ref for ref in state["events"] if food_to_ask(state["events"][ref])),
+        asked = state["agenda"].get("content_asked", 0)
+        meals = sorted((ref for ref in state["events"] if food_to_ask(state["events"][ref])
+                        or (asked < CONTENT_QUESTIONS and content_to_ask(state["events"][ref]))),
                        key=lambda r: (interval(state["events"][r]) or (10 ** 6,))[0])
         if meals:
             state["events"][meals[0]]["status"]["what"] = "asked"
+            if not food_to_ask(state["events"][meals[0]]):
+                state["agenda"]["content_asked"] = asked + 1
             return {"kind": "fields", "event_id": meals[0], "fields": ["what"], "food": True,
                     "react": bool(previous.get("food"))}
     return goal
@@ -11955,11 +12022,12 @@ def fallback_text(state, goal):
         elif fields == ["with_whom"]:
             question = f"were you with {hint} again, or with someone else?" if hint else "was anyone with you?"
         elif fields == ["what"]:
-            label = state["events"][ref]["event_label"]
-            meal = MEAL_WORD.search(label)
-            question = ("what did you cook?" if re.search(r"\b(?:cook|prepar|mak)\w*", label, re.I)
-                        else f"what did you have for {meal.group(1).lower()}?" if meal else "what did you eat?")
-            return question[0].upper() + question[1:]
+            question = content_question(state["events"][ref]) or "What did you do exactly?"
+            # (a meal is named in its question; anything else is named first: "And the morning rounds: what did you
+            # work on, ...")
+            if state["events"][ref]["event_type"] == "meal" or "cook" in question:
+                return question
+            return f"And {x}: {question[0].lower()}{question[1:]}"
         else:
             question = "where was that?"
         return lead + question if lead else question[0].upper() + question[1:]
@@ -12006,7 +12074,7 @@ def describe_goal(state, goal):
         event = state["events"][goal["event_id"]]
         labels = {"start": "what time it started", "how_long": "how long it took",
                   "with_whom": "who they were with", "where": "where it was",
-                  "what": "what they ate (or cooked)"}
+                  "what": "what it was about (what they ate, cooked, bought, worked on, watched) and what they used"}
         wanted = " and ".join(labels[f] for f in goal["fields"])
         text = f"Ask about {refer(state, goal['event_id'])} ({event['description'] or event['event_label']}): {wanted}."
         inferred = event.get("start_inferred")
@@ -12485,7 +12553,9 @@ def interpret_prompt(state, text):
         lines.append("(none yet)")
     lines.append("PEOPLE: " + (", ".join(state["people"]) or "(none yet)"))
     about = {"fields": lambda: f"{goal['event_id']} {state['events'][goal['event_id']]['event_label']}: "
-                               + ", ".join(goal["fields"]),
+                               + ", ".join(goal["fields"]) + (
+                                   " (the food, topic or things it was about in 'what'; tools, devices or vehicles "
+                                   "used in 'with_what')" if goal["fields"] == ["what"] else ""),
              "gap": lambda: f"what they did between {to_clock(goal['window'][0])} and {to_clock(goal['window'][1])}",
              "wake": lambda: "what time they woke up (create a 'waking up' activity)",
              "greet": lambda: "their name",

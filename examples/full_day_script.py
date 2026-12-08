@@ -62,6 +62,11 @@ SCRIPT = [
     A("watching a series", "the series", "leisure", with_whom=[P("Ines")], description="watched a series with Ines")])),
  ("At 22:10, for an hour.", lambda: reading("answer", updates=[U("watching a series", start="22:10", duration=60)()])),
  ("Then I went to bed at 23:30.", lambda: reading(new=[A("going to bed", "going to bed", "personal_care", start="23:30", time_words="at 23:30", description="went to bed")])),
+ # Before the summary, what the main activities were about and what was used (the example days keep it in
+ # 'what' and 'with_what')
+ ("Statistics, on my laptop.", lambda: reading("answer", updates=[U("lecture", what=["statistics"], with_what=["laptop"])()])),
+ ("My summary notes and the textbook.", lambda: reading("answer", updates=[U("studying", what=["summary notes", "textbook"])()])),
+ ("Pasta, vegetables and some cheese.", lambda: reading("answer", updates=[U("grocery shopping", what=["pasta", "vegetables", "cheese"])()])),
 ]
 def run(show=print):
     show("LEOLANI: " + agent.start("s"))
