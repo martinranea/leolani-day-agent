@@ -313,6 +313,17 @@ class DayAgentTest(unittest.TestCase):
         self.assertTrue(first_aid["with_whom"])
         self.assertNotIn("anyone", reply)
 
+    def test_just_me_and_someone_is_company(self):
+        # Live test as Daan, 8 December: "I admitted a new patient in room 4, ..., just me and the patient" lost
+        # the patient and Leolani asked who was there
+        self.start_morning()
+        self.say("From 10:40 I admitted a new patient in room 4, that took 45 minutes, just me and the patient.",
+                 reading(new=[activity("admitting patient", kind="work", start="10:40", duration=45,
+                                       with_whom=[{"mention": "the patient", "person": "the patient"}])]))
+        admitting = next(e for e in self.agent.memory("s")["events"].values()
+                         if e["event_label"] == "admitting patient")
+        self.assertTrue(admitting["with_whom"])
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

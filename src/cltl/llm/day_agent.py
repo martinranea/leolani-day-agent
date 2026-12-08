@@ -9998,7 +9998,9 @@ def solo_clause(reading, text):
         # 'eating dinner' found at "After I cook dinner")
         # (or "Jan and Wim were there too": 'there' is where the activity told before was, live chat 45)
         together = [s for s in re.findall(r"(?:[^.;!?]|\.(?=\d))+", text)
-                    if re.search(r"\b(?:we|together)\b|\b(?:were|was)\s+(?:also\s+)?there\b", s, re.I)]
+                    if re.search(r"\b(?:we|together)\b|\b(?:were|was)\s+(?:also\s+)?there\b"
+                                 # (or "just me and the patient", live test as Daan, 8 December)
+                                 r"|\bme\s+and\b|\band\s+me\b", s, re.I)]
         activity["with_whom"] = [p for p in activity["with_whom"]
                                  if re.search(rf"\b{re.escape(person_name(p))}\b", clause, re.I)
                                  or any(re.search(rf"\b{re.escape(person_name(p))}\b", s, re.I) for s in together)]
