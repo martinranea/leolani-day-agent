@@ -4875,6 +4875,65 @@ def asked_clock(state, reading, text):
     update.update(start=to_clock(minutes % (24 * 60)), time_words=match.group(0))
 
 
+PARTS_OF_DAY = [(r"\b(?:in\s+the\s+)?morning\b", 4 * 60, 12 * 60), (r"\b(?:in\s+the\s+)?afternoon\b", 12 * 60, 18 * 60),
+                (r"\b(?:in\s+the\s+)?evening\b|\btonight\b", 17 * 60, 24 * 60), (r"\bat\s+night\b", 20 * 60, 28 * 60)]
+
+
+def which_of_named(state, named, said):
+    """Of several known activities with the name said, the one at the clock or in the part of the day said right after
+    it ("no breakfast at 9:20", "no breakfast in the evening"); all of them when nothing tells them apart."""
+    clock = re.search(r"\b(?:at|around|about)\s+(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?", said, re.I)
+    starts = {r: to_minutes(state["events"][r]["start"]) for r in named}
+    if clock and int(clock.group(1)) < 24:
+        hour, minute = int(clock.group(1)), int(clock.group(2) or 0)
+        pm = (clock.group(3) or "").lower().startswith("p")
+        times = [(hour % 12 + 12) * 60 + minute] if pm else [hour * 60 + minute] + ([(hour + 12) * 60 + minute]
+                                                                                  if hour < 12 else [])
+        off = {r: min(abs(starts[r] - t) for t in times) for r in named if starts[r] is not None}
+        close = [r for r in off if off[r] <= 30]
+        if close:
+            # "no breakfast at 9:20" with one at 09:30 and one at 21:20: the one right at the clock
+            return [r for r in close if off[r] == min(off[c] for c in close)]
+    for pattern, begin, end in PARTS_OF_DAY:
+        if re.search(pattern, said, re.I):
+            inside = [r for r in named if starts[r] is not None
+                      and (begin <= starts[r] < end or begin <= starts[r] + 24 * 60 < end)]
+            if inside:
+                return inside
+    return named
+
+
+def not_person(state, text, turn):
+    """"And the video call was with my own mother Elena and the kids, not Mehmet's mother": Elena was added to the call,
+    and Mehmet's mother stayed (live test as Sofia, 9 December). A person said with 'not' in a sentence about one known
+    activity is taken off that activity."""
+    for sentence in re.findall(r"[^.;!?]+", text):
+        for match in re.finditer(r"\bnot\s+((?:(?:my|his|her|our|their|the)\s+)?[a-z][\w']*(?:\s+[a-z]+)?)", sentence,
+                                 re.I):
+            said = {w for w in re.findall(r"[a-z]+", match.group(1).lower())
+                    if w not in STOPWORDS and w not in ("s", "own") and len(w) > 2}
+            rest = sentence[:match.start()] + sentence[match.end():]
+            events = [r for r, e in state["events"].items() if names_event(rest, e)
+                      and any(said <= set(re.findall(r"[a-z]+", str(p.get("mention") if isinstance(p, dict) else p).lower()))
+                              or said <= set(re.findall(r"[a-z]+", person_name(p).lower())) for p in e["with_whom"])]
+            if not said or len(events) != 1:
+                continue
+            event = state["events"][events[0]]
+            kept = []
+            for p in event["with_whom"]:
+                name = person_name(p)
+                if said <= set(re.findall(r"[a-z]+", name.lower())):
+                    # (one said with others: 'Mehmet's mother and the kids' keeps 'the kids')
+                    left = re.sub(rf"^.*?{re.escape(match.group(1).split()[-1])}\W*(?:and\s+)?", "", name, flags=re.I).strip()
+                    if left and left.lower() != name.lower() and not any(left.lower() == person_name(q).lower()
+                                                                         for q in event["with_whom"]):
+                        kept.append(left)
+                    continue
+                kept.append(p)
+            if kept != event["with_whom"]:
+                record(state, events[0], "with_whom", kept, turn, correction=True)
+
+
 def denied_activity(state, reading, text, turn):
     """Asked about the midday 'studying' (made of "We had an app in the coach", speech for 'a nap on the couch'),
     the answer "Did not study." kept it in the day (Martín's spoken test, 8 December). An answer that only says the
@@ -4885,6 +4944,12 @@ def denied_activity(state, reading, text, turn):
     # message, live test as Henk, 8 December)
     no_such = re.search(r"\bthere\s+(?:was|were)\s*(?:no|n'?t\s+(?:a|an|any))\s+([a-z]+(?:\s+[a-z]+)?)", text, re.I)
     named = [r for r, e in state["events"].items() if no_such and names_event(no_such.group(1), e)]
+    # (with two of that name, the one of the time said: "There was no breakfast in the evening, that was the dessert"
+    # with breakfast known at 07:30 and at 21:20, live test as Sofia, 9 December; or "no breakfast at 9:20")
+    if len(named) > 1:
+        # (from the name on: "no breakfast at 9:20" is read as the name "breakfast at")
+        said = text[no_such.start(1):]
+        named = which_of_named(state, named, said[:re.search(r"[.;!?](?:\s|$)|$", said).end()])
     if len(named) == 1:
         ref = named[0]
         reading["new_activities"] = [a for a in reading["new_activities"]
@@ -8410,6 +8475,8 @@ def apply_reading(state, reading, turn, text):
                 other["after"] = ref
                 set_start(state, other_ref, span[1] % (24 * 60), turn)
                 other["start_inferred"], other["approximate"] = ref, True
+    # "..., not Mehmet's mother": that person off the activity talked about
+    not_person(state, text, turn)
     queue = state["agenda"]["queue"]
     queue.extend(ref for ref in created if ref not in queue)
     return created

@@ -651,6 +651,44 @@ class DayAgentTest(unittest.TestCase):
         self.assertNotIn("visit from Gerda", labels)
         self.assertIn("reading the newspaper", labels)
 
+    def denial_of_one_of_two(self, said):
+        self.start_morning()
+        self.say("Breakfast at 9:30 in the morning with Mehmet.", reading(new=[activity(
+            "breakfast", kind="meal", start="09:30", duration=20, with_whom=[{"mention": "Mehmet", "person": "Mehmet"}])]))
+        events = self.agent.memory("s")["events"]
+        first = next(e for e in events.values() if e["event_label"] == "breakfast")
+        # the live run had a second 'breakfast' at 21:20 (the dessert); copy it in as it was
+        events["event9"] = dict(copy.deepcopy(first), start="21:20", end="21:30", what=["dessert"])
+        self.assertEqual(len([e for e in self.agent.memory("s")["events"].values()
+                              if e["event_label"] == "breakfast"]), 2)
+        self.say(said, reading(updates=[]))
+        return [e["start"] for e in self.agent.memory("s")["events"].values() if e["event_label"] == "breakfast"]
+
+    def test_there_was_no_activity_in_a_part_of_the_day(self):
+        # Live test as Sofia, 9 December: "There was no breakfast in the evening, that was the dessert of the dinner."
+        # with breakfast known at 07:30 and at 21:20: nothing was removed
+        self.assertEqual(self.denial_of_one_of_two(
+            "There was no breakfast in the evening, that was the dessert of the dinner."), ["09:30"])
+
+    def test_there_was_no_activity_at_a_clock(self):
+        # Martín, 9 December: "there was no breakfast at 9:20" takes away the one at that time
+        self.assertEqual(self.denial_of_one_of_two("There was no breakfast at 9:20."), ["09:30"])
+
+    def test_not_a_person_takes_them_off(self):
+        # Live test as Sofia, 9 December: "the video call was with my own mother Elena and the kids, not Mehmet's
+        # mother" added Elena and kept Mehmet's mother
+        self.start_morning()
+        self.say("At 9:30 in the evening we video-called the family, 15 minutes.", reading(new=[activity(
+            "videoing call", kind="communication", start="21:30", duration=15,
+            with_whom=[{"mention": "Mehmet's mother and the kids", "person": "Mehmet's mother and the kids"}])]))
+        call = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "videoing call")
+        self.say("And the video call was with my own mother Elena and the kids, not Mehmet's mother.", reading(
+            updates=[update(call, with_whom=[{"mention": "my own mother Elena", "person": "Elena"}])]))
+        people = self.agent.memory("s")["events"][call]["with_whom"]
+        self.assertFalse(any("Mehmet" in p for p in people), people)
+        self.assertTrue(any("Elena" in p for p in people), people)
+        self.assertTrue(any("kids" in p for p in people), people)
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()
