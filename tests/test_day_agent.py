@@ -431,6 +431,27 @@ class DayAgentTest(unittest.TestCase):
         self.assertTrue(coffee["with_whom"])
         self.assertEqual(d.normalize_times("At ten to eleven I had coffee"), "At 10:50 I had coffee")
 
+    def test_lone_from_clock_and_a_call_with_its_own_clock(self):
+        # Live test as Henk, 8 December: "Then from 9:30 I worked in the back garden for an hour and a quarter" lost
+        # its start; "at 11:25 Jeroen called ... Gerda and I were on the phone with him" went to the breakfast with
+        # Gerda
+        self.start_morning()
+        self.say("At 9:15 I had breakfast with my wife Gerda, half an hour.", reading(new=[activity(
+            "breakfast", kind="meal", start="09:15", duration=30, what=["bread"],
+            with_whom=[{"mention": "my wife Gerda", "person": "Gerda"}])]))
+        self.assertIn("75 minutes", d.normalize_times("for an hour and a quarter"))
+        self.say("Then from 9:50 I worked in the back garden for an hour and a quarter, alone.", reading(new=[activity(
+            "working in the garden", kind="hobby", duration=75, time_words="from 9:50", where=["back garden"],
+            alone=True)]))
+        self.say("When I came home at 11:25 Jeroen called. Gerda and I were on the phone with him for ten minutes.",
+                 reading(new=[activity("talking on the phone", kind="communication", start="11:25", duration=10,
+                                       with_whom=[{"mention": "Jeroen", "person": "Jeroen"},
+                                                  {"mention": "Gerda", "person": "Gerda"}])]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["working in the garden"]["start"], "09:50")
+        self.assertEqual(by["talking on the phone"]["start"], "11:25")
+        self.assertEqual(len(by["breakfast"]["with_whom"]), 1)
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

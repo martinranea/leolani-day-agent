@@ -1321,6 +1321,30 @@ def then_after_until(reading, text):
                 activity.update(start=ended["end"], handed_start=True, approximate=False)
 
 
+FROM_CLOCK = re.compile(r"\bfrom\s+(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b(?![:.]\d)"
+                        r"(?!\s*(?:to|until|till|til|and|-|–|on\b|onwards?\s+(?:to|until)))", re.I)
+
+
+def from_clock(state, reading, text):
+    """'Then from 9:30 I worked in the back garden for an hour and a quarter': Qwen left the gardening without its
+    start (live test as Henk, 8 December). A lone 'from <clock>' next to a new activity without a start is its
+    start."""
+    last = latest_event(state)
+    span = interval(state["events"][last]) if last else None
+    for match in FROM_CLOCK.finditer(text):
+        placed = [(abs(mentioned_at(a, text) - match.start()), a) for a in reading["new_activities"]
+                  if mentioned_at(a, text) < len(text) and not re.search(
+                      r"[.;!?]\s", text[min(match.end(), mentioned_at(a, text)):max(match.start(), mentioned_at(a, text))])]
+        if not placed:
+            continue
+        distance, activity = min(placed, key=lambda item: item[0])
+        if distance > 60 or activity["start"]:
+            continue
+        start = clock_in_context(int(match.group(1)), int(match.group(2) or 0), match.group(3), span[1] if span else None)
+        if int(match.group(1)) < 24:
+            activity["start"] = to_clock(start % (24 * 60))
+
+
 def times_from_ranges(state, reading, text):
     """'from 6 to 7 I was relaxing': when Qwen leaves a new activity without the times said right next to it
     (live test 3 December, three times), the program reads them. Only 'from/between X to/and Y', next to the
@@ -2805,6 +2829,11 @@ def the_known(state, reading, text):
             # teacher Mr. Vos", live chat 14; also when its length is known)
             def same_company(ref, match=match):
                 names = [person_name(p).lower() for p in activity["with_whom"] if person_name(p)]
+                # (not one told with its own clock: "at 11:25 Jeroen called ... Gerda and I were on the phone with
+                # him" went to the breakfast with Gerda, live test as Henk, 8 December)
+                if activity["start"] and interval(state["events"][ref]) \
+                        and to_minutes(activity["start"]) != interval(state["events"][ref])[0]:
+                    return False
                 return bool(re.match(r"\s+with\b", text[match.end():], re.I)) and any(
                     name in str(known).lower() for name in names for known in state["events"][ref]["with_whom"])
             # (also by what it was: "the show" is the 'watching tv' of "two episodes of a show", live chat 7)
@@ -4955,6 +4984,18 @@ def focus_retold(state, reading, text):
         if any(mentioned_at(other, text) < mentioned_at(activity, text) < len(text)
                for other in reading["new_activities"] if other is not activity):
             continue
+        # (nor one with its own clock said, past the focus: "When I came home at 11:25 Jeroen called ... on the phone
+        # with him", asked about the gardening until 11:05, live test as Henk, 8 December)
+        span = interval(state["events"][focus])
+        # (only at a time no known activity holds: "The film was ... from 19:30" is the known film, live chat 47)
+        # (and with others than the focus's, more than one: "called my mom" after the nap stays as before, chat 42)
+        others = {person_name(p).lower() for p in activity["with_whom"]} - {
+            person_name(p).lower() for p in state["events"][focus]["with_whom"]}
+        if activity["start"] and exact_clock_said(activity["start"], text) and span and len(others) > 1 \
+                and not span[0] - 30 <= to_minutes(activity["start"]) < span[1] + 15 \
+                and not any(interval(e) and interval(e)[0] - 15 <= to_minutes(activity["start"]) < interval(e)[1]
+                            for e in state["events"].values()):
+            continue
         place = {w[:4] for p in activity["where"] for w in words(p)}
         doing = [w for w in words(activity["label"]) if w not in STOPWORDS and w not in LIGHT_VERBS
                  and len(w) > 2 and w[:4] not in place]
@@ -6736,6 +6777,9 @@ def normalize_times(text):
     text = re.sub(r"\b(at|from|to|till|until|til|by|around|since|before|after|woke|-|–)(\s*)([01]?\d|2[0-3])h\b",
                   r"\1\2\3:00", text, flags=re.I)
     text = re.sub(r"\bhalf\s+(?:an?\s+)?(?:hr|hour)\b", "half an hour", text, flags=re.I)
+    # ("for an hour and a quarter" was read as 90 minutes, live test as Henk, 8 December)
+    text = re.sub(r"\b(an?|one|1)\s+hour\s+and\s+a\s+quarter\b", "75 minutes", text, flags=re.I)
+    text = re.sub(r"\b(an?|one|1)\s+hour\s+and\s+three\s+quarters\b", "105 minutes", text, flags=re.I)
     text = re.sub(r"\b(an?|\d+)\s*hrs?\b", lambda m: m.group(1) + (" hour" if m.group(1).lower() in ("a", "an", "1")
                                                                    else " hours"), text, flags=re.I)
     # spoken clocks: "until about a quarter past three" is 3:15 (live chat 33), "half past seven" 7:30, "quarter to
@@ -7179,6 +7223,7 @@ def apply_reading(state, reading, turn, text):
     until_meal_at(state, reading, text)
     between_until_clock(state, reading, text)
     times_from_ranges(state, reading, text)
+    from_clock(state, reading, text)
     then_after_until(reading, text)
     until_next_known(state, reading, text)
     slept_until(reading, text)
