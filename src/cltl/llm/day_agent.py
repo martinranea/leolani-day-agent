@@ -5950,6 +5950,26 @@ def trip_for(state, reading, text):
         reading["new_activities"].insert(reading["new_activities"].index(trip) + 1, activity)
 
 
+HELPERS = re.compile(r"\b((?:some|a\s+few|two|three|several|other|a\s+couple\s+of)\s+(?:people|bystanders|passers-?by|"
+                     r"colleagues|nurses|neighbou?rs|friends|strangers)(?:\s+(?:passing\s+by|walking\s+by|nearby|there))?)"
+                     r"\s+(?:also\s+|even\s+)?(?:helped|were\s+there|stopped|came\s+to\s+help|joined)", re.I)
+
+
+def helpers_are_company(reading, text):
+    """'... I gave him first aid from 3:45 to 4:20. Some people passing by helped too.': Qwen left the first aid
+    without company and it was asked again (live test as Daan, 8 December). People who helped or were there are
+    the company of the activity told before them, when it has none."""
+    for match in HELPERS.finditer(text):
+        told = [a for a in reading["new_activities"] if mentioned_at(a, text) < match.start()
+                and not a["with_whom"]]
+        if not told:
+            continue
+        activity = max(told, key=lambda a: mentioned_at(a, text))
+        phrase = match.group(1)
+        activity["with_whom"] = [{"mention": phrase, "person": phrase}]
+        activity["alone"] = False
+
+
 def helped_by(state, reading, text):
     """'lotte helped with both', asked who was there for the cleaning: Qwen gave Lotte to the cleaning and the prep,
     and also made a new 'helping' at the end of the day (live chat 42). Someone else helping is company, not an
@@ -6972,6 +6992,7 @@ def apply_reading(state, reading, turn, text):
     sat_with(state, reading, text)
     trip_for(state, reading, text)
     helped_by(state, reading, text)
+    helpers_are_company(reading, text)
     stop_on_the_way(state, reading, text)
     job_told(reading, text)
     arrived_by(reading, text)

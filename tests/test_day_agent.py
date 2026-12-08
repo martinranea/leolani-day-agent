@@ -301,6 +301,18 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual([e["start"] for e in by["lunch"]], ["12:15"])
         self.assertEqual(by["paperwork"][0]["start"], "12:50")
 
+    def test_people_who_helped_are_company(self):
+        # Live test as Daan, 8 December: "Some people passing by helped too" was not read as company, and Leolani
+        # asked who was there
+        self.start_morning()
+        reply = self.say("A cyclist fell, so I gave him first aid from 3:45 to 4:20. Some people passing by helped too.",
+                         reading(new=[activity("giving first aid", kind="health", start="15:45", end="16:20",
+                                               duration=35, where=["Biltstraat"])]))
+        first_aid = next(e for e in self.agent.memory("s")["events"].values()
+                         if e["event_label"] == "giving first aid")
+        self.assertTrue(first_aid["with_whom"])
+        self.assertNotIn("anyone", reply)
+
     def test_one_activity_read_twice_is_saved_once(self):
         # Live test as Daan, 8 December: 'handover' and 'shift handover', both 07:00-07:30, were saved twice
         self.start_morning()
