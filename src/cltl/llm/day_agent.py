@@ -552,12 +552,32 @@ SMALL_CHORE = re.compile(r"^(taking|took|checking)\s+(my\s+|the\s+)?(temperature
                          r"|^(feeding|fed)\s+(the\s+)?(cat|cats|fish)\b|^taking out the (trash|bins?|rubbish)\b", re.I)
 
 
+# Companions are saved by one scheme, the person alone: "my friend Laura" -> "Laura", "my classmates" -> "classmates",
+# "your roommate" -> "roommate" (Martín's spoken test, 8 December: "with my friend Laura" next to "with Maria", and
+# "your roommate", taken from Leolani's own question, next to "my roommate")
+PERSON_LEAD = re.compile(r"^(?:(?:my|your|our|his|her|their|the|a|an|some)\s+)+", re.I)
+RELATION_NAMED = re.compile(r"^(?:best\s+)?(?:friends?|colleagues?|co-?workers?|classmates?|room-?mates?|flatmates?|"
+                            r"teammates?|sisters?|cats?|dogs?|brothers?|cousins?|boyfriend|girlfriend|partner|wife|husband|"
+                            r"neighbou?rs?|mom|mum|mother|dad|father|aunt|uncle|son|daughter|boss|teacher)\s+"
+                            r"(?=(?-i:[A-Z]))", re.I)
+
+
+def short_person(person):
+    return RELATION_NAMED.sub("", PERSON_LEAD.sub("", " ".join(person.split()))).strip() or person
+
+
 def record(state, ref, field, value, turn, correction=False):
     """Set a field and keep the change history (old value, new value, source turn)."""
     event = state["events"][ref]
     old = copy.deepcopy(event[field])
     if old == value:
         return False
+    if field == "how_long" and event.pop("how_long_guessed", None):
+        event["reanchor"] = True
+    if field == "with_whom" and isinstance(value, list):
+        value = list(dict.fromkeys(short_person(p) if isinstance(p, str) else p for p in value))
+        if old == value:
+            return False
     if field in ("what", "where", "with_what") and not correction:
         value = list(dict.fromkeys([*old, *value]))
     if field == "what":
@@ -10658,6 +10678,13 @@ def settle_transitions(state, turn):
         # A trip somewhere with a duration ends when the activity there starts: "the train to work took 40 minutes,
         # I worked from 9" -> 8:20-9:00 (live chat 3 December: 8:15-9:00)
         arrival = [e for e in state["events"].values() if e["after"] == ref and e["start"]]
+        # (also when its length was asked after it had been guessed from the gap: "15 minutes" for the ride to the
+        # 9:00 lecture is 8:45-9:00)
+        if event.pop("reanchor", None) and event["event_type"] == "travel" and event["how_long"] \
+                and len(arrival) == 1 and interval(arrival[0])[0] - event["how_long"] >= 0:
+            set_start(state, ref, interval(arrival[0])[0] - event["how_long"], turn)
+            event["approximate"] = True
+            continue
         if event["start"] is None and event["event_type"] == "travel" and event["how_long"] \
                 and event["how_long"] <= MAX_TRIP and len(arrival) == 1 and not re.search(r"\bhome\b", event["event_label"]):
             set_start(state, ref, interval(arrival[0])[0] - event["how_long"], turn)
@@ -10725,6 +10752,9 @@ def settle_transitions(state, turn):
                 record(state, ref, "how_long", gap, turn)
                 event["approximate"] = True
                 event.pop("trip_guess", None)
+                event.pop("reanchor", None)
+                if not re.search(r"\bhome\b", event["event_label"]) and event["status"]["how_long"] != "asked":
+                    event["how_long_guessed"] = True     # asked: see next_fields
             # (not when a short one with its length comes next: it is placed by what follows it, rule 1 -- the
             # shower before dinner at 22:10; a long one does not wait: "went home and crashed ... for like 2 hours",
             # live chat 24)
@@ -11017,6 +11047,10 @@ def next_fields(state, ref):
     if event.get("end_known") and "how_long" in todo:
         # The end was said ("until 17:30"): the length follows from the start, never asked
         todo = [f for f in todo if f != "how_long"]
+    if event.get("how_long_guessed") and event["status"]["how_long"] != "asked":
+        # A trip's length worked out from the gap before the next activity is asked, not assumed (Martín's spoken
+        # test, 8 December: "Then I cycled to the university", lecture at 9, saved 08:35-09:00 without asking)
+        return ["how_long"]
     if event["event_type"] == "travel" and event["after"] in state["events"] \
             and interval(state["events"][event["after"]]) and state["events"][event["after"]]["how_long"]:
         return None  # a trip after a timed activity is placed once the next activity has a time
@@ -12005,12 +12039,18 @@ def export_day(state):
     chains = [{"entity_id": slug(name), "name": name, "type": "person", "description": "the narrator",
                "mentions": [{"event": keys[ref], "field": "who", "mention": name} for ref in order]}]
     for person, data in state["people"].items():
-        mentions = [{"event": keys[m["event_id"]], "field": "with_whom", "mention": m["mention"]}
+        # (companions are saved as the person alone, "Laura" for "my friend Laura": see short_person; the words they
+        # were told with stay as the chain's description, "my friend Laura" -> "friend")
+        said = [m["mention"] for m in data["mentions"]]
+        mentions = [{"event": keys[m["event_id"]], "field": "with_whom", "mention": short_person(m["mention"])}
                     for m in data["mentions"] if m["event_id"] in keys
-                    and m["mention"] in state["events"][m["event_id"]]["with_whom"]]
+                    and short_person(m["mention"]) in state["events"][m["event_id"]]["with_whom"]]
+        relation = next((r.group(0).strip() for r in (RELATION_NAMED.match(PERSON_LEAD.sub("", m)) for m in said)
+                         if r), "")
         if mentions:
-            chains.append({"entity_id": slug(person), "name": person, "type": data.get("type", "person"),
-                           "description": "",
+            name = short_person(person)
+            chains.append({"entity_id": slug(name), "name": name, "type": data.get("type", "person"),
+                           "description": relation,
                            "mentions": list({json.dumps(m, sort_keys=True): m for m in mentions}.values())})
     day["coreference_chains"] = chains
     return day
