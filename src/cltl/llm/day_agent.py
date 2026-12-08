@@ -2750,6 +2750,10 @@ def the_known(state, reading, text):
     December): Qwen made a new 'report writing'. 'the <word>' naming a recent known activity that is still open
     is that activity: its new details become an update."""
     recent = chronological(state)[-4:]
+    # (the activity asked about first: asked about the admission, "only the patient and her daughter" went to the
+    # paperwork with 'patient records' told after it, live test as Daan, 8 December)
+    asked = (state["agenda"].get("goal") or {}).get("event_id")
+    order = [r for r in recent if r != asked] + [asked] if asked in recent else recent
     for activity in list(reading["new_activities"]):
         if activity.get("made_for"):
             continue    # ("to make the pasta" is not the dinner with pasta, see meal_made_and_eaten)
@@ -2780,7 +2784,7 @@ def the_known(state, reading, text):
                 if state["events"][ref]["event_type"] == "travel" and activity.get("type") != "travel":
                     label = re.split(r"\s+(?:to|towards|into)\s+", label)[0]
                 return label
-            ref = next((r for r in reversed(recent)
+            ref = next((r for r in reversed(order)
                         if (stem in {w[:5] for w in words(label_of(r) + " "
                                                           + " ".join(state["events"][r]["what"])) if len(w) > 3}
                             or root(match.group(1)) in {root(w) for w in words(label_of(r)) if len(w) > 3}
@@ -2788,7 +2792,7 @@ def the_known(state, reading, text):
                         # (or one told again only for its details, no time: "then the drive alone", live chat 43)
                         and (not state["events"][r]["how_long"] or same_company(r)
                              or (not (activity["start"] or activity["end"] or activity["duration"])
-                                 and r == recent[-1] and (activity["alone"] or activity["with_whom"])))
+                                 and r in (recent[-1], asked) and (activity["alone"] or activity["with_whom"])))
                         and not (state["events"][r].get("end_known") and activity["end"])), None)
             if ref is None:
                 continue

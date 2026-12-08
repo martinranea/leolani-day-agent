@@ -362,6 +362,30 @@ class DayAgentTest(unittest.TestCase):
         by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
         self.assertEqual(by["shower"]["start"], "18:30")
 
+    def test_answer_read_as_new_activity_goes_to_the_one_asked(self):
+        # Live test as Daan, 8 December: asked where the admission was and who was there, "In room 4 on the
+        # cardiology ward. No, only the patient and her daughter." was read as a new 'patient care' and saved on the
+        # paperwork told after it
+        self.start_morning()
+        self.say("From 10:40 I admitted a new patient, 45 minutes. After lunch, from 12:50 to 1:50, I did paperwork, "
+                 "patient records on the computer.", reading(new=[
+                     activity("admitting patient", kind="work", start="10:40", duration=45),
+                     activity("doing paperwork", kind="work", start="12:50", end="13:50", duration=60,
+                              time_words="from 12:50 to 1:50", what=["patient records"], with_what=["computer"],
+                              alone=True)]))
+        events = self.agent.memory("s")["events"]
+        admitting = next(r for r, e in events.items() if e["event_label"] == "admitting patient")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": admitting,
+                                                   "fields": ["where", "with_whom"]}
+        self.say("In room 4 on the cardiology ward. No, only the patient and her daughter.", reading(new=[activity(
+            "patient care", kind="health", where=["room 4 on the cardiology ward"], what=["patient", "her daughter"],
+            with_whom=[{"mention": "her daughter", "person": "her daughter"}])]))
+        events = self.agent.memory("s")["events"]
+        paperwork = next(e for e in events.values() if e["event_label"] == "doing paperwork")
+        self.assertEqual(paperwork["with_whom"], [])
+        self.assertTrue(events[admitting]["with_whom"])
+        self.assertNotIn("patient care", [e["event_label"] for e in events.values()])
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()
