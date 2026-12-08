@@ -216,6 +216,66 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("how long", reply.lower())
         self.assertIn("home", reply.lower())
 
+    def test_spoken_day_of_ines(self):
+        # Martín's spoken test with Inés, 8 December: a garbled answer, a denied guess, times said bit by bit, cooking
+        # and then dinner, and "I don't know." at the summary
+        self.start_morning()
+        reply = self.say("Hada Sour", reading("small_talk"))
+        self.assertIn("after waking up", reply)
+        self.say("At 1 I had lunch with Lucia at home for 40 minutes.", reading(new=[activity(
+            "lunch", kind="meal", start="13:00", duration=40, time_words="at 1, 40 minutes", where=["home"],
+            with_whom=[{"mention": "Lucia", "person": "Lucia"}])]))
+        self.say("We had an app in the coach.", reading("answer", new=[activity(
+            "studying", kind="study", importance="minor", description="had an app in the coach")]))
+        ref = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "studying")
+        reply = self.say("Did not study.", reading("small_talk", updates=[update(ref, start="13:40")]))
+        events = self.agent.memory("s")["events"]
+        self.assertNotIn("studying", [e["event_label"] for e in events.values()])
+        self.assertIn("lunch", reply)
+        self.say("At 3 we had a coffee in a cafeteria.", reading(new=[activity(
+            "coffee", kind="meal", importance="minor", where=["cafeteria"])]))
+        coffee = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "coffee")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": coffee,
+                                                   "fields": ["start", "how_long"]}
+        self.say("Coffee was at 5 pm and it took 45 minutes", reading("answer", updates=[update(
+            coffee, start="15:00", duration=45, time_words="at 5 pm, 45 minutes")]))
+        events = self.agent.memory("s")["events"]
+        self.assertEqual((events[coffee]["start"], events[coffee]["how_long"]), ("17:00", 45))
+        self.say("I cooked dinner with my roommate Tom", reading(new=[activity(
+            "cooking", kind="meal", description="cooked dinner with my roommate Tom", time_words="till 7:30 pm",
+            with_whom=[{"mention": "my roommate Tom", "person": "Tom"}])]))
+        cooking = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "cooking")
+        self.say("Started cooking at 7:30 and took half a an hour", reading("answer", updates=[update(
+            cooking, start="19:30", duration=30, time_words="Started cooking at 7:30 and took half a an hour")]))
+        self.say("We had dinner with Tom and Lucia.", reading(new=[activity(
+            "dinner", kind="meal", start="19:30", duration=30, time_words="Started cooking at 7:30 and took half an hour",
+            with_whom=[{"mention": "Tom", "person": "Tom"}, {"mention": "Lucia", "person": "Lucia"}])]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual((by["cooking"]["start"], by["cooking"]["how_long"]), ("19:30", 30))
+        self.assertIn("dinner", by)
+        self.assertNotEqual(by["dinner"]["start"], "19:30")
+        reply = self.say("That's all.", reading("finish"))
+        self.assertIn("Is anything missing", reply)
+        reply = self.say("I don't know.", reading("dont_know", updates=[update(cooking)]))
+        self.assertIn("Bye", reply)
+
+    def test_bare_lengths_and_ends_go_to_what_was_asked(self):
+        # Martín's spoken test with Inés, 8 December: "till 7:30 pm." after YouTube, "It takes me 15 minutes." after
+        # going back home, and "takes us 30 minutes to get there" said of the gym
+        self.start_morning()
+        self.say("After the gym, I went back home.", reading(new=[activity(
+            "returning home", kind="travel", importance="minor", start="10:30", description="went back home")]))
+        self.say("It takes me 15 minutes.", reading("small_talk"))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["returning home"]["how_long"], 15)
+        self.say("At 6 I was watching YouTube", reading(new=[activity(
+            "watching youtube", kind="leisure", importance="minor", start="18:00", time_words="at 6")]))
+        ref = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "watching youtube")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": ref, "fields": ["how_long"]}
+        self.say("till 7:30 pm.", reading("answer"))
+        event = self.agent.memory("s")["events"][ref]
+        self.assertEqual(d.interval(event)[1] % (24 * 60), 19 * 60 + 30)
+
     def test_preparing_a_meal_is_not_the_meal(self):
         # Simulated spoken test, 8 December: "And at 7.45, I prepared dinner" read as 'dinner'; but "Agnieszka cooked
         # pierogi, we ate at 18:00" read as 'dinner' is the dinner (live chat 47)

@@ -174,6 +174,9 @@ class DayAgent:
         text = (text or "").strip()
         if not text:
             return "Take your time, tell me whenever you're ready."
+        # (a stutter the speech recognizer wrote down: "took half a an hour", Martín's spoken test 8 December, where
+        # the cooking lost its 30 minutes)
+        text = re.sub(r"\bhalf\s+an?\s+an?\s+hour\b", "half an hour", text, flags=re.I)
         state = copy.deepcopy(self.memory(session))
         command = text.lower().rstrip(".!? ")
         if command == "/memory":
@@ -2503,7 +2506,10 @@ def meal_named(state, reading, text):
         low, high = MEAL_HOURS[meal]
         if any(re.search(rf"\b{meal}\b", e["event_label"], re.I) for e in state["events"].values()):
             continue
+        # (cooking it is not eating it: "I cooked dinner with Tom", then "We had dinner with Tom and Lucia" turned the
+        # cooking into the dinner, Martín's spoken test 8 December)
         known = [ref for ref, e in state["events"].items() if e["event_type"] == "meal"
+                 and not re.search(r"\b(?:cook|prepar|mak|bak|grill)", e["event_label"], re.I)
                  and not MEAL_WORD.search(e["event_label"]) and not e["how_long"] and not e.get("end_known")
                  and about_when(state, ref) is not None and low <= about_when(state, ref) < high]
         if len(known) != 1:
@@ -4567,6 +4573,110 @@ def opening_answer(state, reading, text):
             item["duration"] = None
 
 
+def asked_clock(state, reading, text):
+    """Asked what time an activity was, "Coffee was at 5 pm and it took 45 minutes": Qwen gave the coffee 15:00, which
+    the message does not say, so the time was dropped and the coffee left without one (Martín's spoken test, 8
+    December). The one clock time of the answer is the asked activity's start."""
+    goal = state["agenda"].get("goal") or {}
+    focus = goal.get("event_id")
+    if goal.get("kind") != "fields" or focus not in state["events"] or "start" not in (goal.get("fields") or []):
+        return
+    update = next((u for u in reading["updates"] if u["event_id"] == focus), None)
+    if update is None or not update["start"] or clock_said(update["start"], text) or reading["new_activities"]:
+        return
+    clocks = list(re.finditer(r"\b(?:at|around|about|by)\s+(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?",
+                              text, re.I))
+    if len(clocks) != 1 or int(clocks[0].group(1)) > 23 or int(clocks[0].group(2) or 0) > 59:
+        return
+    match = clocks[0]
+    meridiem = re.sub(r"[^ap]", "", (match.group(3) or "").lower()) or None
+    minutes = clock_in_context(int(match.group(1)), int(match.group(2) or 0),
+                               {"a": "am", "p": "pm"}.get(meridiem), about_when(state, focus))
+    update.update(start=to_clock(minutes % (24 * 60)), time_words=match.group(0))
+
+
+def denied_activity(state, reading, text, turn):
+    """Asked about the midday 'studying' (made of "We had an app in the coach", speech for 'a nap on the couch'),
+    the answer "Did not study." kept it in the day (Martín's spoken test, 8 December). An answer that only says the
+    asked activity was not done takes it out of the day."""
+    goal = state["agenda"].get("goal") or {}
+    ref = goal.get("event_id")
+    if ref not in state["events"] or reading["new_activities"]:
+        return
+    denial = re.fullmatch(r"\W*(?:no\W+)?(?:i\s+|we\s+)?(?:did\s*n[o']?t|didn'?t|never|have\s*n'?t|haven'?t)\s+"
+                          r"(?:really\s+|even\s+|actually\s+)?(\w+)(?:\s+(?:at\s+all|then|that))?\W*", text, re.I)
+    if not denial:
+        return
+    said = denial.group(1).lower()
+    label = [w for w in words(state["events"][ref]["event_label"]) if w not in STOPWORDS and w not in LIGHT_VERBS]
+    stem = lambda w: re.sub(r"(?:ying|ing|ied|ed|ies|y|e|s)$", "", w)  # noqa: E731
+    if not label or not (stem(said) == stem(label[0]) or (len(said) > 3 and label[0].startswith(said[:4]))):
+        return
+    gone = state["events"].pop(ref)
+    for event in state["events"].values():
+        if event.get("after") == ref:
+            event["after"] = gone.get("after")
+        if event.get("start_inferred") == ref:
+            event["start_inferred"] = None
+    agenda = state["agenda"]
+    agenda["queue"] = [r for r in agenda["queue"] if r != ref]
+    if agenda.get("focus") == ref:
+        agenda["focus"] = gone.get("after")
+    reading["updates"] = [u for u in reading["updates"] if u["event_id"] != ref]
+    for person in state["people"].values():
+        person["mentions"] = [m for m in person.get("mentions", []) if m.get("event_id") != ref]
+    state["changes"].append({"event_id": ref, "field": "removed", "old": gone["event_label"], "new": None,
+                             "kind": "removed", "turn_id": turn})
+
+
+def trip_length_after(state, reading, text):
+    """"After the gym, I went back home" and then, asked what came next, "It takes me 15 minutes.": the length of that
+    ride was lost (Martín's spoken test, 8 December). A bare length right after a trip without one is its length."""
+    goal = state["agenda"].get("goal") or {}
+    ref = goal.get("event_id")
+    # (also asked when it was: the length is what was said)
+    if goal.get("kind") not in ("continue", "fields") or ref not in state["events"] \
+            or state["events"][ref]["event_type"] != "travel" or state["events"][ref]["how_long"]:
+        return
+    match = re.fullmatch(r"\W*(?:(?:it|that|the ride|the trip)\s+)?(?:takes?|took|was|is|lasted)?\s*(?:me|us)?\s*"
+                         r"(?:about|around|like|maybe|roughly)?\s*(?:(\d{1,3})\s*(?:minutes?|mins?)|(half an hour)|"
+                         r"(an hour|one hour))\W*", text, re.I)
+    if not match:
+        return
+    minutes = int(match.group(1)) if match.group(1) else 30 if match.group(2) else 60
+    if not 0 < minutes <= 3 * 60:
+        return
+    label = state["events"][ref]["event_label"]
+    reading["new_activities"] = [a for a in reading["new_activities"] if not (
+        a["type"] == "travel" or same_activity(a["label"], label))]
+    update = next((u for u in reading["updates"] if u["event_id"] == ref), None)
+    if update is None:
+        update = blank_update(ref)
+        reading["updates"].append(update)
+    update.update(start=None, end=None, duration=minutes, time_words=match.group(0).strip())
+
+
+def bare_until(state, reading, text):
+    """"till 7:30 pm." alone, asked about the YouTube (where it was), was lost: no update at all (Martín's spoken
+    test, 8 December). A bare 'until <clock>' is the end of the activity asked about."""
+    goal = state["agenda"].get("goal") or {}
+    focus = goal.get("event_id")
+    match = re.fullmatch(r"\W*(?:(?:it was|i was|that was|it went)\s+(?:on\s+)?)?(?:till|until|til|up to)\s+(?:about\s+|around\s+)?"
+                         r"(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?\W*", text, re.I)
+    if not match or goal.get("kind") != "fields" or focus not in state["events"] or reading["new_activities"] \
+            or int(match.group(1)) > 23 or int(match.group(2) or 0) > 59:
+        return
+    meridiem = re.sub(r"[^ap]", "", (match.group(3) or "").lower()) or None
+    minutes = clock_in_context(int(match.group(1)), int(match.group(2) or 0), {"a": "am", "p": "pm"}.get(meridiem),
+                               about_when(state, focus))
+    update = next((u for u in reading["updates"] if u["event_id"] == focus), None)
+    if update is None:
+        update = blank_update(focus)
+        reading["updates"].append(update)
+    if not update["end"]:
+        update.update(end=to_clock(minutes % (24 * 60)), time_words=match.group(0).strip())
+
+
 def clock_correction(state, reading, text):
     """"actually I got up at 4:20, not 4:30" (live chat 11: lost; 4:20 went to the loading of the van). The known
     activity whose start was the second clock now starts at the first one; nothing else gets that clock."""
@@ -5267,6 +5377,46 @@ def meal_made_and_eaten(state, reading, text):
     reading["new_activities"].remove(made[0])
     made[0].update(start=None, end=None, made_for=focus)
     reading["_made"] = made[0]
+
+
+GET_THERE = re.compile(r"\b(?:takes?|took|taking)\b[^.?!]{0,30}?\b(\d{1,3})(?:\s+\d{1,3})?\s*(?:minutes?|mins?)\s+"
+                       r"to\s+(?:get|go|come|ride|bike|cycle|walk|drive)\s+(?:there|here)\b", re.I)
+
+
+def length_to_get_there(state, reading, text):
+    """"We arrived at 9:50. It takes us 30 minutes to get there", asked what time they got to the gym: Qwen gave the
+    30 minutes to the gym (9:50-10:20) and there was no ride (Martín's spoken test, 8 December). The time to get
+    there is the way there, which ends when the activity starts (placed by way_there_placed)."""
+    goal = state["agenda"].get("goal") or {}
+    focus = goal.get("event_id")
+    match = GET_THERE.search(text)
+    if not match or goal.get("kind") != "fields" or focus not in state["events"] \
+            or state["events"][focus]["event_type"] == "travel" or reading["new_activities"]:
+        return
+    minutes = int(match.group(1))
+    if not 0 < minutes <= 3 * 60:
+        return
+    update = next((u for u in reading["updates"] if u["event_id"] == focus), None)
+    if update and update["duration"] == minutes:
+        update.update(duration=None, end=None if update["end"] and not END_EVIDENCE.search(text) else update["end"])
+    label = state["events"][focus]["event_label"]
+    reading["_way_there"] = {"label": f"going to the {label}", "refer_as": f"going to the {label}", "type": "travel",
+                             "importance": "minor", "description": f"got to the {label}", "start": None, "end": None,
+                             "duration": minutes, "time_words": match.group(0), "approximate": True,
+                             "where": [label], "what": [], "with_what": [], "with_whom": [], "alone": False,
+                             "leads_to": focus, "follows": state["events"][focus].get("after")}
+
+
+def way_there_placed(state, reading):
+    """The way there (see length_to_get_there) ends when the activity it leads to starts."""
+    trip = reading.pop("_way_there", None)
+    if not trip:
+        return
+    update = next((u for u in reading["updates"] if u["event_id"] == trip["leads_to"]), None)
+    begin = to_minutes((update or {}).get("start") or state["events"][trip["leads_to"]]["start"])
+    if begin is not None:
+        trip.update(start=to_clock((begin - trip["duration"]) % (24 * 60)), end=to_clock(begin), handed_start=True)
+        reading["new_activities"].append(trip)
 
 
 def meal_made_before(state, reading):
@@ -6676,6 +6826,11 @@ def apply_reading(state, reading, turn, text):
     answer_to_focus(state, reading, text)
     focus_length_said(state, reading, text)
     opening_answer(state, reading, text)
+    asked_clock(state, reading, text)
+    bare_until(state, reading, text)
+    trip_length_after(state, reading, text)
+    length_to_get_there(state, reading, text)
+    denied_activity(state, reading, text, turn)
     clock_correction(state, reading, text)
     where_it_was(state, reading, text)
     update_until_said(state, reading, text)
@@ -6782,6 +6937,7 @@ def apply_reading(state, reading, turn, text):
     sleep_span(reading, text)
     own_clocks(reading, text)
     meal_made_before(state, reading)
+    way_there_placed(state, reading)
     own_things(reading, text)
     before_that_new(reading, text)   # (after: its own clocks are gone)
     between_range(state, reading, text)
@@ -11453,8 +11609,10 @@ def choose_goal(state, reading, created):
     # company again, and the summary was shown a third time, live chat 18)
     turn = state["turns"][-1]["turn_id"] if state["turns"] else None
     changed = any(c.get("turn_id") == turn for c in state["changes"])
+    # (nor when nothing changed at all: "I don't know." came with an empty update of the YouTube, and the summary was
+    # shown again, Martín's spoken test 8 December)
     if previous.get("kind") in ("finish", "goodbye") and not created and (
-            not reading["updates"] or (reading["intent"] == "finish" and not changed)):
+            not reading["updates"] or not changed or (reading["intent"] == "finish" and not changed)):
         return {"kind": "goodbye"}
     if reading["intent"] == "finish":
         # "That's all" in the afternoon often means "that's all for now": ask once about the rest of the day
@@ -11469,6 +11627,16 @@ def choose_goal(state, reading, created):
     if previous.get("kind") == "greet" and not created:
         return next_photo(state) or {"kind": "wake"}
     if reading["intent"] == "question" and previous.get("kind") not in (None, "greet", "finish"):
+        return {**{k: v for k, v in previous.items() if k not in ("text", "turn_id")}, "rephrase": True,
+                "react": False}
+    # Nothing understood ("Hada Sour", speech heard wrong, asked what came after waking up): the question again, once,
+    # not the next part of the day ("How about lunchtime?" came at 7:50, Martín's spoken test 8 December)
+    if reading["intent"] == "small_talk" and not created and not reading["updates"] and not reading.get("name") \
+            and previous.get("kind") in ("continue", "fields", "wake", "gap") and not previous.get("rephrase") \
+            and (previous.get("event_id") is None or previous["event_id"] in state["events"]) \
+            and not re.search(r"\b(?:thanks?|thank you|good|fine|ok(?:ay)?|right|nothing|no ?one|nobody|don'?t know|"
+                              r"not sure|no idea|forgot|can'?t remember|skip|never ?mind)\b",
+                              (turn and state["turns"][-1].get("utterance") or "").lower()):
         return {**{k: v for k, v in previous.items() if k not in ("text", "turn_id")}, "rephrase": True,
                 "react": False}
     unclear = agenda.get("unclear_person")
