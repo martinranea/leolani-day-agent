@@ -1814,7 +1814,8 @@ STAY_KIND = [(r"school|uni|university|college|class|classes|lectures?", "study")
 
 
 # The verbs of each question about what an activity was about, as an answer repeats them
-CONTENT_VERBS = [(r"talk about|meeting about", r"talk|discuss|chat|call|meet"), (r"buy", r"buy|bought|shop|grocer"),
+CONTENT_VERBS = [(r"meeting about", r"talk|discuss|chat|meet|work|brainstorm|plan"),
+                 (r"talk about", r"talk|discuss|chat|call"),(r"buy", r"buy|bought|shop|grocer"),
                  (r"watch", r"watch|series|movie|film"), (r"read", r"read"), (r"play", r"play"),
                  (r"work on", r"work"), (r"study", r"stud|summari|review|revis"), (r"cook", r"cook|mak|prepar"),
                  (r"have|eat", r"eat|ate|having|had|meal"), (r"do exactly", r"do")]
