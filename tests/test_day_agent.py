@@ -313,6 +313,18 @@ class DayAgentTest(unittest.TestCase):
         self.assertTrue(first_aid["with_whom"])
         self.assertNotIn("anyone", reply)
 
+    def test_title_dot_is_no_sentence_end(self):
+        # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
+        self.start_morning()
+        self.say("At 9:15 Dr. Visser came for the doctor's visit, an hour. Then at 10:20 I had a coffee break with "
+                 "Ingrid, 15 minutes.", reading(new=[
+                     activity("doctor's visit", kind="work", start="09:15", end="10:15", duration=60,
+                              with_whom=[{"mention": "Dr Visser", "person": "Dr Visser"}]),
+                     activity("coffee break", kind="meal", importance="minor", start="10:20", duration=15,
+                              with_whom=[{"mention": "Ingrid", "person": "Ingrid"}])]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["doctor's visit"]["start"], "09:15")
+
     def test_one_activity_read_twice_is_saved_once(self):
         # Live test as Daan, 8 December: 'handover' and 'shift handover', both 07:00-07:30, were saved twice
         self.start_morning()

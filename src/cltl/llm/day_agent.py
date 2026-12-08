@@ -215,6 +215,9 @@ class DayAgent:
             text = re.sub(r"\s*(?:\.\.\.|…|,|-+)\s*$", "", fragment) + " " + text
         # (the clocks and lengths as Qwen and the rules read them: "17h-17h30", "half 12", live chats 30-31)
         text = normalize_times(text)
+        # (the dot of a title is no sentence end: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15 to
+        # a sentence of its own, live test as Daan, 8 December)
+        text = re.sub(r"\b(Dr|Mr|Mrs|Ms|Prof|St)\.\s", r"\1 ", text)
         ahead = highlights_ahead(state, text)
         turn = add_turn(state, "user", heard)
         if command == "/next":
