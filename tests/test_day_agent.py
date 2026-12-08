@@ -585,6 +585,46 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(len(sleeps), 1)
         self.assertEqual(events[sleeping]["with_whom"], ["Gerda"])
 
+    def test_cooked_food_in_the_name_is_not_asked(self):
+        # Simple live test as Sara, 8 December: "I went home and cooked pasta." was asked "What did you cook?"
+        self.start_morning()
+        self.say("I worked at the office from 10 to 5.", reading(new=[activity(
+            "work", kind="work", start="10:00", end="17:00", duration=420, where=["office"])]))
+        self.say("I went home and cooked pasta. Then I watched a movie with my boyfriend Tom.", reading(new=[
+            activity("cooking pasta", kind="meal", what=["pasta"], where=["home"]),
+            activity("watching a movie", kind="leisure", where=["home"],
+                     with_whom=[{"mention": "my boyfriend Tom", "person": "Tom"}])]))
+        cooking = next(e for e in self.agent.memory("s")["events"].values() if e["event_label"] == "cooking pasta")
+        self.assertEqual(cooking["what"], ["pasta"])
+
+    def test_company_told_with_the_food_is_kept(self):
+        # Simple live test as Sara, 8 December: asked how long dinner took and what she had, "Yes, about half an hour,
+        # the pasta, with Tom." was then asked "Where was that, and was anyone with you?"
+        self.start_morning()
+        self.say("From 5:30 I cooked pasta at home, alone, 30 minutes.", reading(new=[activity(
+            "cooking pasta", kind="meal", start="17:30", duration=30, what=["pasta"], where=["home"], alone=True)]))
+        self.say("At 6 in the evening I had dinner.", reading(new=[activity("dinner", kind="meal", start="18:00")]))
+        dinner = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "dinner")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": dinner,
+                                                    "fields": ["how_long", "what"]}
+        self.say("Yes, about half an hour, the pasta, with Tom.", reading("answer", updates=[update(
+            dinner, start="18:00", duration=30, what=["pasta"], where=["home"],
+            with_whom=[{"mention": "Tom", "person": "Tom"}])]))
+        self.assertEqual(self.agent.memory("s")["events"][dinner]["with_whom"], ["Tom"])
+
+    def test_device_told_with_a_known_range_is_kept(self):
+        # Simple live test as Sara, 8 December: "the movie was from 7 to 9, on the TV" lost the TV
+        self.start_morning()
+        self.say("Then I watched a movie with my boyfriend Tom.", reading(new=[activity(
+            "watching a movie", kind="leisure", with_whom=[{"mention": "my boyfriend Tom", "person": "Tom"}])]))
+        movie = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "watching a movie")
+        self.say("The movie was from 7 to 9 in the evening, on the TV.", reading(updates=[update(
+            movie, start="19:00", end="21:00", duration=120, what=["the TV"],
+            with_whom=[{"mention": "Tom", "person": "Tom"}])]))
+        event = self.agent.memory("s")["events"][movie]
+        self.assertEqual((event["start"], event["how_long"]), ("19:00", 120))
+        self.assertIn("the TV", event["with_what"])
+
     def test_me_and_a_name_read_as_one_person(self):
         # Live test as Henk, 8 December: "Just me and Bobbie." saved the walk with 'me and Bobbie'
         self.start_morning()

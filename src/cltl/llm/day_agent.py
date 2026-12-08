@@ -624,6 +624,13 @@ def record(state, ref, field, value, turn, correction=False):
             sum(p.lower() in t.lower() for p in parts if p != t) >= 2)]
         # (nor a part again without the time it was told with: 'ceremony' after 'ceremony at 11:00', live chat 34)
         value = [t for t in value if not any(q.lower().startswith(t.lower() + " at ") for q in value)]
+        # (nor a part that a fuller one starts with: 'pasta' next to 'pasta with tomato sauce', simple live test as
+        # Sara, 8 December)
+        value = [t for t in value if not any(q != t and q.lower().startswith(t.lower() + " ") for q in value)]
+        # (nor an activity told with its clock: 'watching movie at 19:00' as what the movie was, same test)
+        own = {root(w) for w in words(event["event_label"]) if w not in STOPWORDS}
+        value = [t for t in value if not (re.search(r"\bat\s+\d{1,2}[:.]\d{2}\b", t) and {
+            root(w) for w in words(re.sub(r"\bat\s+\d{1,2}[:.]\d{2}\b", "", t)) if w not in STOPWORDS} <= own)]
         if value == old:
             return False
     if field == "where":
@@ -2153,10 +2160,15 @@ def what_once(reading, text):
             rest = {root(w) for w in (words(thing)[1:] or words(thing)) if len(w) > 2 and w not in STOPWORDS}
             return bool(rest) and any(rest <= labels for labels in others)
         own = {root(w) for w in words(activity["label"]) if w not in STOPWORDS}
+        # (but what was cooked is kept: 'pasta' of 'cooking pasta', or "What did you cook?" was asked after "I cooked
+        # pasta", simple live test as Sara, 8 December)
+        cooked = re.match(r"(?:cook|mak|bak|prepar)\w*\s+(.+)", activity["label"].strip(), re.I)
+        dish = {root(w) for w in words(cooked.group(1)) if w not in STOPWORDS} if cooked else set()
         # (nor its own name: 'lunch' as what the lunch was, 'packing up' as what the packing up was, live chat 11)
         activity["what"] = [t for t in activity["what"]
                             if t.strip().lower() not in ("together", "alone") and not another_activity(t)
-                            and not {root(w) for w in words(t) if w not in STOPWORDS} <= own]
+                            and (not {root(w) for w in words(t) if w not in STOPWORDS} <= own
+                                 or bool(dish) and {root(w) for w in words(t) if w not in STOPWORDS} <= dish)]
     # (an update's what that is a new activity: the stall's 'selling vegetables', told as its own activity)
     labels = [{root(w) for w in words(a["label"]) if len(w) > 3} for a in activities]
     for update in reading["updates"]:
@@ -2185,6 +2197,15 @@ def keep_what_was_said(state, reading, text):
     * Updates for activities that do not exist are ignored.
     """
     said = set(words(text))
+    # A device is what was used, not what it was about: "the movie was from 7 to 9, on the TV" gave the movie 'the
+    # TV' as its what, which was then dropped (simple live test as Sara, 8 December)
+    for item in reading["new_activities"] + reading["updates"]:
+        devices = [t for t in item.get("what") or [] if re.fullmatch(
+            r"(?:the\s+|my\s+|our\s+|a\s+)?(?:tv|television|telly|laptop|computer|pc|phone|smartphone|tablet|ipad|radio)",
+            str(t).strip(), re.I)]
+        if devices:
+            item["what"] = [t for t in item["what"] if t not in devices]
+            item["with_what"] = (item.get("with_what") or []) + [t for t in devices if t not in (item.get("with_what") or [])]
     # (nor a thing with a word not in the message: 'toweld guy on lunch' for "the forklift guy was on lunch", live
     # chat 43; by the first 4 letters, so 'checking tires' for "checked the tires" stays)
     heads = {w[:4] for w in said}
@@ -2433,6 +2454,9 @@ def keep_what_was_said(state, reading, text):
         # (nor one named only by this activity's own place: "At the university, with Peter and Max", asked about the
         # group project, gave Peter and Max to 'cycling to the university', simulated spoken test 8 December)
         own_place = {w[:4] for p in item.get("where") or [] for w in words(p) if len(w) > 3}
+        # (nor by this activity's own food: "about half an hour, the pasta, with Tom", asked about dinner, gave Tom
+        # to the known 'cooking pasta', simple live test as Sara, 8 December)
+        own_place |= {w[:4] for t in item.get("what") or [] for w in words(t) if len(w) > 3}
         others = [place(other) for other in items] + [
             spot for spot in (mentioned_at({"label": e["event_label"], "description": ""}, text)
                               for ref, e in state["events"].items() if ref != item["event_id"])
@@ -3706,11 +3730,15 @@ def known_ranges(state, reading, text):
         for item in reading["new_activities"] + reading["updates"]:
             if (item["start"] in said or item["end"] in said) and not any(item is a for a in then):
                 item.update(start=None, end=None, duration=None, time_words=None)
+        # (its other details stay: "the movie was from 7 to 9, on the TV" lost the TV, simple live test as Sara)
+        old = next((u for u in reading["updates"] if u["event_id"] == ref), None) or {}
         reading["updates"] = [u for u in reading["updates"] if u["event_id"] != ref]
         reading["updates"].append({"event_id": ref, "correction": bool(known), "start": to_clock(start),
                                    "end": to_clock(end % (24 * 60)), "duration": end - start,
-                                   "time_words": match.group(0), "approximate": False, "where": [], "what": [],
-                                   "with_what": [], "with_whom": [], "alone": False})
+                                   "time_words": match.group(0), "approximate": False,
+                                   "where": list(old.get("where") or []), "what": list(old.get("what") or []),
+                                   "with_what": list(old.get("with_what") or []),
+                                   "with_whom": list(old.get("with_whom") or []), "alone": bool(old.get("alone"))})
 
 
 KNOWN_FROM = re.compile(r"\b(?:from|since|starting at)\s+(?:like\s+|about\s+|around\s+)?(\d{1,2})(?:[:.](\d{2}))?(?:\s*(am|pm))?\b(?!\s*(?:to|-|and)\s*\d)"
