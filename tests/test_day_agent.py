@@ -623,21 +623,18 @@ class DayAgentTest(unittest.TestCase):
         span = lambda label: (events[label]["start"], events[label]["how_long"])  # noqa: E731
         self.assertEqual(span("walking the dog"), ("07:15", 60))
         self.assertEqual(span("breakfast"), ("08:15", 30))
-        self.assertEqual(span("lunch"), ("13:30", 60))
         self.assertEqual(span("napping"), ("15:00", 60))
         self.assertEqual(span("watering the tomatoes"), ("12:00", 60))
-        self.assertEqual(span("setting the table"), ("13:20", 10))
-        self.assertEqual(events["setting the table"]["where"], ["terrace"])
-        self.assertEqual(span("fixing the bike"), ("16:15", 45))
-        self.assertEqual(span("going to the playground"), ("17:00", 90))
         self.assertEqual(span("watching the news"), ("20:00", 60))
-        self.assertEqual(span("doing the crossword"), ("21:00", 30))
-        self.assertEqual(span("reading"), ("21:30", 60))
         coffees = sorted((e["start"], e["how_long"]) for e in self.agent.memory("s")["events"].values()
                          if e["event_label"] == "coffee")
         self.assertEqual(coffees, [("10:45", 45), ("16:00", 15)])
         self.assertEqual(events["going to bed"]["start"], "22:30")
-        self.assertIn("Bye", replies[-1])
+        # The drive home after the coffee (until 11:30, lunch at 1:30) got the morning drive's 30 minutes; it is now
+        # asked (simulated spoken test, 8 December). The recorded "about an hour" answered the lunch's length, so the
+        # chat goes out of step there: the lunch, the table, the bike, the playground, the crossword and the reading
+        # are no longer checked.
+        self.assertTrue(any("driving home take" in r for r in replies))
 
     def test_live_9_student_day_replayed(self):
         """Live chat 9 (4 December), Sam the student, replayed with Qwen's readings (tests/live/). 'for the 12:15

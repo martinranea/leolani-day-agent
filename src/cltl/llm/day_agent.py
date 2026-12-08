@@ -10850,11 +10850,20 @@ def settle_transitions(state, turn):
                 record(state, ref, "how_long", max(known), turn)
                 event["approximate"] = True
                 event["trip_guess"] = True          # filled again once the next activity has a time
-            elif gap is not None and known and gap > limit and not event.get("trip_guess"):
+            elif gap is not None and known and gap > limit and not (event.get("trip_guess")
+                                                                     and event.get("length_checked")):
                 # Same length as that trip; the rest of the time is asked about
                 set_start(state, ref, begin, turn)
                 record(state, ref, "how_long", max(known), turn)
                 event["approximate"] = True
+                # (and the ride itself is asked, once: "Then I cycled back home" after work until 17:00, the gym at 6,
+                # kept the 15 minutes guessed from the morning ride without asking, simulated spoken test 8 December)
+                if not event.get("length_checked") and event["status"]["how_long"] != "asked":
+                    event["length_checked"] = True
+                    event["how_long_guessed"] = True
+                    queue = state.setdefault("agenda", {}).setdefault("queue", [])
+                    if ref not in queue:
+                        queue.append(ref)
     for ref, event in state["events"].items():
         # "I read a book in bed and went to sleep at 23:00": the reading lasted until bedtime
         following = [e for e in state["events"].values() if e["after"] == ref and e["start"]]

@@ -189,7 +189,12 @@ class MemoryPreviewTests(unittest.TestCase):
             service._process(event("speech-in", "Bye."))  # alone, mostly noise: not answered
             service._process(event("speech-in", "That's all, bye."))
             service._process(event("speech-in", "That's all, bye bye."))
-        self.assertEqual(6, agent.respond.call_count)
+            # a short answer with the question's words and one of its own is answered (simulated spoken test, 8
+            # December: "At the gym, alone." after "Were anyone with you at the gym?" was taken for her voice)
+            service._process(event("speech-out", "Were anyone with you at the gym?"))
+            service._process(event("speech-in", "At the gym, alone."))
+            service._process(event("speech-in", "with you at the gym?"))   # her voice: not answered
+        self.assertEqual(7, agent.respond.call_count)
         self.assertEqual(1, [c.args for c in bus.publish.call_args_list].count(("speech-out", "payload")))
 
     def test_a_sentence_heard_in_pieces_is_answered_once(self):

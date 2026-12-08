@@ -241,7 +241,11 @@ class LLMService:
         now = time.monotonic()
         for when, said in self._said:
             if now - when < ECHO_SECONDS and heard and (len(heard) >= 2 or len(said) <= 3):
-                if sum(word in said for word in heard) >= 0.7 * len(heard):
+                # (a short answer repeats the question's words and adds its own: "At the gym, alone." after "Was
+                # anyone with you at the gym?" was taken for her voice, simulated spoken test 8 December; a short
+                # echo has all its words in the line)
+                share = 1.0 if len(heard) <= 5 else 0.7
+                if sum(word in said for word in heard) >= share * len(heard):
                     return True
         return False
 
