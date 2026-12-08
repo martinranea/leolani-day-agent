@@ -419,6 +419,18 @@ class DayAgentTest(unittest.TestCase):
         starts = [e["start"] for e in self.agent.memory("s")["events"].values()]
         self.assertNotIn("02:35", starts)
 
+    def test_coffee_and_cake_with_a_neighbour(self):
+        # Live test as Henk, 8 December: "At ten to eleven I had coffee and cake with my neighbour Willem" lost Willem
+        # and Qwen put it at 10:25
+        self.start_morning()
+        self.say("At ten to eleven I had coffee and cake with my neighbour Willem on his front porch, half an hour.",
+                 reading(new=[activity("coffee and cake", kind="social", start="10:50", duration=30,
+                                       where=["front porch"],
+                                       with_whom=[{"mention": "my neighbour Willem", "person": "Willem"}])]))
+        coffee = next(e for e in self.agent.memory("s")["events"].values() if e["event_label"] == "coffee and cake")
+        self.assertTrue(coffee["with_whom"])
+        self.assertEqual(d.normalize_times("At ten to eleven I had coffee"), "At 10:50 I had coffee")
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

@@ -6749,6 +6749,15 @@ def normalize_times(text):
     text = re.sub(rf"\b(?:a\s+)?quarter\s+to\s+{hour}\b(?![:.]\d)",
                   lambda m: f"{(number(m.group(1)) - 1) or 12}:45" if 0 < number(m.group(1)) < 24 else m.group(0),
                   text, flags=re.I)
+    # (and minutes in words: "ten past seven" 7:10, "ten to eleven" 10:50, "twenty-five past eleven" 11:25; Qwen
+    # read "ten to eleven" as 10:25, live test as Henk, 8 December)
+    past_to = {"five": 5, "ten": 10, "twenty": 20, "twenty-five": 25, "twenty five": 25}
+    # (not a range, "from ten to eleven", nor an amount, "ten to twelve hours")
+    text = re.sub(rf"(?<!from\s)(?<!between\s)\b(twenty[\s-]five|five|ten|twenty)\s+(?:minutes\s+)?(past|to)\s+{hour}\b"
+                  r"(?![:.]\d)(?!\s*(?:hours?|hrs?|minutes?|mins?|days?|people|of\b))",
+                  lambda m: (f"{number(m.group(3))}:{past_to[m.group(1).lower()]:02d}" if m.group(2).lower() == "past"
+                             else f"{(number(m.group(3)) - 1) or 12}:{60 - past_to[m.group(1).lower()]:02d}")
+                  if 0 < number(m.group(3)) < 24 else m.group(0), text, flags=re.I)
     # spoken hours in words: "a nap till half two" is 2:30, "lunch at twelve" at 12 (live chat 36), only where the
     # hour ends the time ("at one point", "until two of them" stay words)
     ends = r"(?=\s*(?:[.,;!?]|$|am\b|pm\b|o'?clock|and\b(?!\s+a\s+half)|then\b|or\b|with\b|for\b|in\s+the\b|-|–|to\b|till\b|until\b))"
@@ -10059,7 +10068,8 @@ def solo_clause(reading, text):
                   if a is not activity and spot < mentioned_at(a, text) < sentence_end]
         stop = min(others + [sentence_end])
         later = [text[c:stop] for c in cuts if end <= c < stop]
-        together += [part for part in later if re.match(r"\s*with\b", part, re.I)]
+        # (also after the rest of its name: "I had coffee and | cake with my neighbour Willem", live test as Henk)
+        together += [part for part in later if re.match(r"\W*(?:[a-z]+\s+){0,2}with\b", part, re.I)]
         activity["with_whom"] = [p for p in activity["with_whom"]
                                  if re.search(rf"\b{re.escape(person_name(p))}\b", clause, re.I)
                                  or any(re.search(rf"\b{re.escape(person_name(p))}\b", s, re.I) for s in together)]
