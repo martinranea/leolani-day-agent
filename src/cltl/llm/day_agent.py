@@ -1948,6 +1948,33 @@ def copied_update(state, reading, text):
             reading["updates"].remove(update)
 
 
+def twin_activities(reading):
+    """"At 7 I had the handover with the night nurse Fatima, half an hour": Qwen gave 'handover' and 'shift handover',
+    both 07:00-07:30 and both referred to as 'the handover' (live test as Daan, 8 December: saved twice). Two new
+    activities at the same times, one named inside the other or by the same words, are one: the first is kept,
+    with the other's people and things."""
+    for second in list(reading["new_activities"]):
+        first = next((a for a in reading["new_activities"] if a is not second and a.get("start")
+                      and a.get("start") == second.get("start") and a.get("end") == second.get("end")
+                      and reading["new_activities"].index(a) < reading["new_activities"].index(second)
+                      and ((a.get("refer_as") or "").lower() == (second.get("refer_as") or "").lower()
+                           or set() < set(words(a["label"])) - STOPWORDS <= set(words(second["label"]))
+                           or set() < set(words(second["label"])) - STOPWORDS <= set(words(a["label"])))), None)
+        if not first:
+            continue
+        reading["new_activities"].remove(second)
+        # (the fuller name is kept: 'basketball training' over 'training', live chat 3 December)
+        # (only a word that says which: 'having a lecture' is the 'lecture', live chat 13; 'took a break' the 'break',
+        # live chat 38)
+        which = re.fullmatch(rf"([a-z]+)\s+{re.escape(first['label'].strip().lower())}", second["label"].strip().lower())
+        if which and which.group(1) not in LIGHT_VERBS | STOPWORDS and not re.search(r"(?:ed|ing)$", which.group(1)):
+            first.update(label=second["label"], refer_as=second.get("refer_as") or first.get("refer_as"))
+        for key in ("with_whom", "with_what"):
+            first[key] = (first.get(key) or []) + [x for x in second.get(key) or [] if x not in (first.get(key) or [])]
+        if first["with_whom"]:
+            first["alone"] = False
+
+
 def other_trip_moved(state, reading):
     """"After breakfast I cycled to the hospital at 6:30, 20 minutes on my e-bike": Qwen read the new ride and also
     moved the known ride home (16:20, after the first aid) to 06:30 as a correction (live test 8 December). An
@@ -6903,6 +6930,7 @@ def apply_reading(state, reading, turn, text):
                         if set(words(m.group(1))) - STOPWORDS - {"and"} <= parts and set(words(m.group(1))) - STOPWORDS)
                     update["where"] = [p for p in update["where"] if set(words(p)) - STOPWORDS
                                        and (set(words(p)) - STOPWORDS) & set(words(text[:where_cut] + " " + of_parts))]
+    twin_activities(reading)
     meal_named(state, reading, text)
     others_doing(state, reading, text)
     company_of_others(reading, text)

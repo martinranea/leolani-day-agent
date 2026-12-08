@@ -301,6 +301,19 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual([e["start"] for e in by["lunch"]], ["12:15"])
         self.assertEqual(by["paperwork"][0]["start"], "12:50")
 
+    def test_one_activity_read_twice_is_saved_once(self):
+        # Live test as Daan, 8 December: 'handover' and 'shift handover', both 07:00-07:30, were saved twice
+        self.start_morning()
+        self.say("At 7 I had the handover with the night nurse Fatima, half an hour.", reading(new=[
+            activity("handover", kind="health", importance="minor", start="07:00", end="07:30", duration=30,
+                     alone=True, refer_as="the handover"),
+            activity("shift handover", kind="work", start="07:00", end="07:30", duration=30, refer_as="the handover",
+                     with_whom=[{"mention": "the night nurse Fatima", "person": "Fatima"}])]))
+        events = list(self.agent.memory("s")["events"].values())
+        handovers = [e for e in events if "handover" in e["event_label"]]
+        self.assertEqual(len(handovers), 1)
+        self.assertTrue(handovers[0]["with_whom"])
+
     def test_one_named_out_of_a_group_is_her_own_chain(self):
         # Martín's spoken day, 8 December: "my colleague Sara" after "my colleagues" was saved as the colleagues
         self.start_morning()
