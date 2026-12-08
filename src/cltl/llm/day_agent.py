@@ -1852,7 +1852,9 @@ def content_answer(state, reading):
         update = {k: activity.get(k) for k in ("start", "end", "duration", "time_words", "approximate", "where",
                                                 "with_what", "with_whom", "alone")}
         update.update(event_id=ref, correction=False, what=[t for t in told if t],
-                      where=update["where"] or [], with_what=update["with_what"] or [],
+                      # (not its place: "During the call, we chatted about..." gave the call the place 'during
+                      # the call', course evaluation)
+                      where=[], with_what=update["with_what"] or [],
                       with_whom=update["with_whom"] or [], alone=bool(update["alone"]))
         if event["start"]:
             update.update(start=None, end=None)
