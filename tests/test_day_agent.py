@@ -7,6 +7,7 @@ separately with examples/agent_battery.py.
 """
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -70,6 +71,16 @@ class DayAgentTest(unittest.TestCase):
     def say(self, text, interpretation):
         self.llm.readings.append(interpretation)
         return self.agent.respond("s", text)
+
+    def say_recorded(self, text, interpretation):
+        """A turn of a recorded chat. The chats are older than the food question before the summary (8 December):
+        it is answered "I don't remember." and the recording goes on."""
+        reply = self.say(text, interpretation)
+        while self.FOOD_QUESTION.match(reply):
+            reply = self.say("I don't remember.", reading("dont_know"))
+        return reply
+
+    FOOD_QUESTION = re.compile(r"What did you (?:have for \w+|eat|cook)\?$")
 
     def start_morning(self):
         self.assertEqual(self.agent.start("s"), "Hi, I'm Leolani! What's your name?")
@@ -254,8 +265,18 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual((by["cooking"]["start"], by["cooking"]["how_long"]), ("19:30", 30))
         self.assertIn("dinner", by)
         self.assertNotEqual(by["dinner"]["start"], "19:30")
+        # Before the summary, the food of each meal not told yet, one at a time (the example days keep it in 'what')
+        lunch = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "lunch")
         reply = self.say("That's all.", reading("finish"))
+        self.assertEqual(reply, "What did you have for lunch?")
+        reply = self.say("Rice with vegetables.", reading("answer", updates=[update(lunch, what=["rice", "vegetables"])]))
+        self.assertEqual(reply, "What did you cook?")
+        reply = self.say("Pasta.", reading("answer", updates=[update(cooking, what=["pasta"])]))
+        self.assertEqual(reply, "What did you have for dinner?")
+        reply = self.say("I don't remember.", reading("dont_know"))
         self.assertIn("Is anything missing", reply)
+        events = self.agent.memory("s")["events"]
+        self.assertEqual((events[lunch]["what"], events[cooking]["what"]), (["rice", "vegetables"], ["pasta"]))
         reply = self.say("I don't know.", reading("dont_know", updates=[update(cooking)]))
         self.assertIn("Bye", reply)
 
@@ -680,7 +701,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat6_tom_exam_day.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
         span = lambda label: (events[label]["start"], events[label]["how_long"])  # noqa: E731
         self.assertEqual(span("breakfast"), ("07:10", 30))
@@ -709,7 +730,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat7_lucia_home_office.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
         span = lambda label: (events[label]["start"], events[label]["how_long"])  # noqa: E731
         self.assertEqual(span("yoga"), ("08:20", 20))
@@ -738,7 +759,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat8_pedro_retired.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
         span = lambda label: (events[label]["start"], events[label]["how_long"])  # noqa: E731
         self.assertEqual(span("walking the dog"), ("07:15", 60))
@@ -765,7 +786,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat9_sam_student.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = self.agent.memory("s")["events"].values()
         span = lambda label, i=0: [(e["start"], e["how_long"]) for e in events  # noqa: E731
                                    if e["event_label"] == label][i]
@@ -797,7 +818,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat10_anna_nurse.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -832,7 +853,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat11_kai_market.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -868,7 +889,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat12_rosa_sick.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -898,7 +919,7 @@ class DayAgentTest(unittest.TestCase):
         path = Path(__file__).parent / "live" / "chat13_leon_student.json"
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
-        replies = [self.say(t["text"], t["reading"]) for t in turns]
+        replies = [self.say_recorded(t["text"], t["reading"]) for t in turns]
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -934,7 +955,7 @@ class DayAgentTest(unittest.TestCase):
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
         for t in turns:
-            self.say(t["text"], t["reading"])
+            self.say_recorded(t["text"], t["reading"])
         by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
         self.assertEqual(by["waking up"]["start"], "09:30")
@@ -968,7 +989,7 @@ class DayAgentTest(unittest.TestCase):
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
         for t in turns:
-            self.say(t["text"], t["reading"])
+            self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -997,7 +1018,7 @@ class DayAgentTest(unittest.TestCase):
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
         for t in turns:
-            self.say(t["text"], t["reading"])
+            self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1024,7 +1045,7 @@ class DayAgentTest(unittest.TestCase):
         turns = json.loads(path.read_text(encoding="utf-8"))
         self.agent.start("s")
         for t in turns:
-            self.say(t["text"], t["reading"])
+            self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1055,7 +1076,7 @@ class DayAgentTest(unittest.TestCase):
         self.agent.start("s")
         reply = ""
         for t in turns:
-            reply = self.say(t["text"], t["reading"])
+            reply = self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1085,7 +1106,7 @@ class DayAgentTest(unittest.TestCase):
         self.agent.start("s")
         reply = ""
         for t in turns:
-            reply = self.say(t["text"], t["reading"])
+            reply = self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1120,7 +1141,7 @@ class DayAgentTest(unittest.TestCase):
         self.agent.start("s")
         reply = ""
         for t in turns:
-            reply = self.say(t["text"], t["reading"])
+            reply = self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1160,7 +1181,7 @@ class DayAgentTest(unittest.TestCase):
         self.agent.start("s")
         reply = ""
         for t in turns:
-            reply = self.say(t["text"], t["reading"])
+            reply = self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1191,7 +1212,7 @@ class DayAgentTest(unittest.TestCase):
         self.agent.start("s")
         reply = ""
         for t in turns:
-            reply = self.say(t["text"], t["reading"])
+            reply = self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         by = {e["event_label"]: e for e in events}
         span = lambda label: (by[label]["start"], by[label]["how_long"])  # noqa: E731
@@ -1214,9 +1235,10 @@ class DayAgentTest(unittest.TestCase):
         self.agent.start("s")
         reply = ""
         for t in turns:
-            reply = self.say(t["text"], t["reading"])
+            reply = self.say_recorded(t["text"], t["reading"])
         events = list(self.agent.memory("s")["events"].values())
         return {e["event_label"]: e for e in events}, events, reply
+
 
     def test_live_martin_6_december_trips_replayed(self):
         """Martín's live test (6 December), university and basketball: a walk home worked out as 5 minutes (shower at

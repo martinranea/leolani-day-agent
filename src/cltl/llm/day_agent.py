@@ -7861,7 +7861,7 @@ def apply_reading(state, reading, turn, text):
         status = {"decline": "declined"}.get(reading["intent"], "unknown_after_asking")
         event = state["events"][goal["event_id"]]
         for field in goal["fields"]:
-            if event["status"][field] == "not_asked":
+            if event["status"].get(field, "not_asked") == "not_asked":
                 event["status"][field] = status
 
     # Time windows: an activity named in answer to "what did you do between A and B" fills that window
@@ -11347,8 +11347,19 @@ def missing(event):
     return [field for field in ASKABLE if event["status"][field] == "not_asked"]
 
 
+def food_to_ask(event):
+    """A meal whose food was not told and not asked yet. The example days of the course keep the food of every meal
+    in 'what' ('yoghurt, granola, coffee' for breakfast, 'pasta, vegetables' for cooking dinner), and Leolani never
+    asked it (Martín, 8 December: "no haría falta que Leolani preguntara qué he comido, desayunado o cenado?")."""
+    label = event["event_label"]
+    return event["event_type"] == "meal" and not event["what"] \
+        and event["status"].get("what", "not_asked") == "not_asked" \
+        and bool(MEAL_WORD.search(label) or re.search(r"\b(?:cook\w*|eating|snack\w*|meal)\b", label, re.I))
+
+
 def next_fields(state, ref):
-    """Which details to ask next for an activity, in one question, or None when it is done."""
+    """Which details to ask next for an activity, in one question, or None when it is done. (What was eaten is
+    asked at the end, see choose_goal.)"""
     event = state["events"][ref]
     if event["questions"] >= MAX_QUESTIONS[event["importance"]]:
         return None
@@ -11587,6 +11598,25 @@ def overlap_to_check(state):
 
 
 def choose_goal(state, reading, created):
+    """The next goal; before the summary, what was eaten at each meal whose food was not told, one meal at a time
+    (the example days keep it in 'what'). Asked at the end, so the story of the day is not cut by it."""
+    previous = state["agenda"].get("goal") or {}
+    if previous.get("food") and not created and reading["intent"] not in ("question",):
+        goal = {"kind": "finish"}
+    else:
+        goal = plan_goal(state, reading, created)
+    if goal.get("kind") == "finish" and reading["intent"] not in ("move_on",):
+        # (in the order of the day; a meal without a time last)
+        meals = sorted((ref for ref in state["events"] if food_to_ask(state["events"][ref])),
+                       key=lambda r: (interval(state["events"][r]) or (10 ** 6,))[0])
+        if meals:
+            state["events"][meals[0]]["status"]["what"] = "asked"
+            return {"kind": "fields", "event_id": meals[0], "fields": ["what"], "food": True,
+                    "react": bool(previous.get("food"))}
+    return goal
+
+
+def plan_goal(state, reading, created):
     """Decide WHAT the next turn must achieve. The LLM only decides how to say it.
 
     Order of priorities:
@@ -11924,6 +11954,12 @@ def fallback_text(state, goal):
                         else "where was that, and was anyone with you?")
         elif fields == ["with_whom"]:
             question = f"were you with {hint} again, or with someone else?" if hint else "was anyone with you?"
+        elif fields == ["what"]:
+            label = state["events"][ref]["event_label"]
+            meal = MEAL_WORD.search(label)
+            question = ("what did you cook?" if re.search(r"\b(?:cook|prepar|mak)\w*", label, re.I)
+                        else f"what did you have for {meal.group(1).lower()}?" if meal else "what did you eat?")
+            return question[0].upper() + question[1:]
         else:
             question = "where was that?"
         return lead + question if lead else question[0].upper() + question[1:]
@@ -11969,7 +12005,8 @@ def describe_goal(state, goal):
     if kind == "fields":
         event = state["events"][goal["event_id"]]
         labels = {"start": "what time it started", "how_long": "how long it took",
-                  "with_whom": "who they were with", "where": "where it was"}
+                  "with_whom": "who they were with", "where": "where it was",
+                  "what": "what they ate (or cooked)"}
         wanted = " and ".join(labels[f] for f in goal["fields"])
         text = f"Ask about {refer(state, goal['event_id'])} ({event['description'] or event['event_label']}): {wanted}."
         inferred = event.get("start_inferred")

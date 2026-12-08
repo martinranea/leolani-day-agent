@@ -26,9 +26,9 @@ A = activity
 SCRIPT = [
  ("I'm Martin.", lambda: reading("answer", name="Martin")),
  ("I woke up at 8.", lambda: reading(new=[A("waking up", "waking up", "personal_care", start="08:00", time_words="at 8")])),
- ("I took a shower and then had breakfast with Ines at home.", lambda: reading(new=[
+ ("I took a shower and then had toast and coffee for breakfast with Ines at home.", lambda: reading(new=[
     A("shower", "your shower", "personal_care", description="took a shower"),
-    A("breakfast", "breakfast", "meal", where=["home"], with_whom=[P("Ines")], description="had breakfast with Ines at home")])),
+    A("breakfast", "breakfast", "meal", where=["home"], what=["toast", "coffee"], with_whom=[P("Ines")], description="had toast and coffee for breakfast with Ines at home")])),
  ("At 8:10, it was a quick one, 10 minutes.", lambda: reading("answer", updates=[U("shower", start="08:10", duration=10, time_words="at 8:10")()])),
  ("We started at 8:30 and it took about 20 minutes.", lambda: reading("answer", updates=[U("breakfast", start="08:30", duration=20, approximate=True, time_words="at 8:30")()])),
  ("Then I cycled to university, and from 10 to 12 I had a lecture.", lambda: reading(new=[
@@ -36,7 +36,7 @@ SCRIPT = [
     A("lecture", "the lecture", "study", start="10:00", end="12:00", time_words="from 10 to 12", description="attended a lecture")])),
  ("It was at the VU, with my friend Lotte.", lambda: reading("answer", updates=[U("lecture", where=["the VU"], with_whom=[P("Lotte", "my friend Lotte")])()])),
  ("I relaxed at home until 9:30, and then the ride took 20 minutes.", lambda: reading("answer", updates=[U("cycling to university", start="09:30", duration=20, time_words="at 9:30")()])),
- ("At 12:30 I had lunch with her in the canteen.", lambda: reading(new=[A("lunch", "lunch", "meal", start="12:30", time_words="at 12:30", where=["the canteen"], with_whom=[P("Lotte", "her")], description="had lunch with Lotte in the canteen")])),
+ ("At 12:30 I had a sandwich for lunch with her in the canteen.", lambda: reading(new=[A("lunch", "lunch", "meal", start="12:30", time_words="at 12:30", where=["the canteen"], what=["sandwich"], with_whom=[P("Lotte", "her")], description="had a sandwich for lunch with Lotte in the canteen")])),
  ("About 45 minutes.", lambda: reading("answer", updates=[U("lunch", duration=45, approximate=True)()])),
  ("After lunch I studied in the library.", lambda: reading(new=[A("studying", "your studying", "study", where=["the library"], description="studied in the library")])),
  ("Two hours, alone.", lambda: reading("answer", updates=[U("studying", duration=120, alone=True)()])),
@@ -51,7 +51,7 @@ SCRIPT = [
     A("cooking dinner", "the cooking", "household", start="18:00", time_words="at 6", with_whom=[P("Ines")], description="cooked dinner with Ines"),
     A("dinner", "dinner", "meal", with_whom=[P("Ines")], description="ate dinner with Ines")])),
  ("About 45 minutes, we made pasta.", lambda: reading("answer", updates=[U("cooking dinner", duration=45, what=["pasta"], approximate=True)()])),
- ("Half an hour.", lambda: reading("answer", updates=[U("dinner", duration=30)()])),
+ ("Half an hour, we ate the pasta.", lambda: reading("answer", updates=[U("dinner", duration=30, what=["pasta"])()])),
  ("I called my parents.", lambda: reading(new=[A("calling parents", "the call", "communication", with_whom=[P("my parents")], description="called my parents")])),
  ("20 minutes.", lambda: reading("answer", updates=[U("calling parents", duration=20)()])),
  ("At 20:00 I had basketball training at the sports centre.", lambda: reading(new=[A("basketball training", "the training", "sport", start="20:00", time_words="at 20:00", where=["the sports centre"], description="had basketball training")])),
