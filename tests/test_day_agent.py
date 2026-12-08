@@ -352,6 +352,16 @@ class DayAgentTest(unittest.TestCase):
         by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
         self.assertEqual(by["dinner"]["start"], "19:00")
 
+    def test_bare_hour_before_an_evening_activity(self):
+        # Live test as Daan, 8 December: "I showered at 6:30, before dinner" (dinner at 19:00) was saved at 06:30
+        self.start_morning()
+        self.say("At 7 in the evening I had dinner with Ruben, 45 minutes.", reading(new=[activity(
+            "dinner", kind="meal", start="19:00", duration=45, with_whom=[{"mention": "Ruben", "person": "Ruben"}])]))
+        self.say("I showered at 6:30, before dinner.", reading(new=[activity(
+            "shower", kind="personal_care", importance="minor", start="06:30", time_words="at 6:30")]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["shower"]["start"], "18:30")
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

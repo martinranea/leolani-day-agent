@@ -7679,6 +7679,13 @@ def apply_reading(state, reading, turn, text):
              if after_named and interval(e) and names_event(after_named.group(1), e)]
     if named:
         reached = max(span[1] for span in named)
+    # (or just before the one it came before: "I showered at 6:30, before dinner", dinner at 19:00, was saved at
+    # 06:30, live test as Daan, 8 December)
+    before_named = re.search(r"\bbefore\s+(?:the\s+|my\s+|our\s+)?([a-z]+)", text, re.I)
+    ahead_of = [interval(e) for e in state["events"].values()
+                if before_named and not named and interval(e) and names_event(before_named.group(1), e)]
+    if ahead_of:
+        reached = min(span[0] for span in ahead_of)
     # A time that falls on an activity already in the day is told again, not in the evening (bench r9: Emma's
     # "I attended my lecture from 9:00 to 10:45", retold, became a second lecture at 21:00-22:45)
     # (only when that activity shares a word with it: "bed at 11" during a long study day is still 23:00)
