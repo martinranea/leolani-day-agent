@@ -227,6 +227,30 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("how long", reply.lower())
         self.assertIn("home", reply.lower())
 
+    def test_content_answer_is_not_a_new_activity(self):
+        # Course evaluation, 8 December: asked what the call was about, "We talked about my day" became an activity
+        # 'talk'; asked what the work was, "I worked on patient records" became 'work on patient records'
+        self.start_morning()
+        self.say("At 10 I called my parents for 15 minutes.", reading(new=[activity(
+            "calling parents", kind="communication", start="10:00", duration=15,
+            with_whom=[{"mention": "my parents", "person": "my parents"}])]))
+        call = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "calling parents")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": call, "fields": ["what"]}
+        self.say("We talked about my day at university.", reading(new=[activity(
+            "talk", kind="communication", what=["my day at university"])]))
+        events = self.agent.memory("s")["events"]
+        self.assertNotIn("talk", [e["event_label"] for e in events.values()])
+        self.assertEqual(events[call]["what"], ["my day at university"])
+        self.say("From 11 to 12 I worked at the ward.", reading(new=[activity(
+            "working", kind="work", start="11:00", end="12:00", duration=60, where=["ward"], alone=True)]))
+        work = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "working")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": work, "fields": ["what"]}
+        self.say("I worked on patient records with the computer.", reading(new=[activity(
+            "work on patient records", kind="work", with_what=["computer"])]))
+        events = self.agent.memory("s")["events"]
+        self.assertEqual(len(events), 3)
+        self.assertEqual((events[work]["what"], events[work]["with_what"]), (["patient records"], ["computer"]))
+
     def test_one_named_out_of_a_group_is_her_own_chain(self):
         # Martín's spoken day, 8 December: "my colleague Sara" after "my colleagues" was saved as the colleagues
         self.start_morning()

@@ -1813,6 +1813,55 @@ STAY_KIND = [(r"school|uni|university|college|class|classes|lectures?", "study")
              (r"work|office|shift|job", "work")]
 
 
+# The verbs of each question about what an activity was about, as an answer repeats them
+CONTENT_VERBS = [(r"talk about|meeting about", r"talk|discuss|chat|call|meet"), (r"buy", r"buy|bought|shop|grocer"),
+                 (r"watch", r"watch|series|movie|film"), (r"read", r"read"), (r"play", r"play"),
+                 (r"work on", r"work"), (r"study", r"stud|summari|review|revis"), (r"cook", r"cook|mak|prepar"),
+                 (r"have|eat", r"eat|ate|having|had|meal"), (r"do exactly", r"do")]
+
+
+def content_answer(state, reading):
+    """Asked what an activity was about, "We talked about my day" or "I worked on patient records" was read as a new
+    activity ('talk', 'work on patient records') next to the one asked about (course evaluation, 8 December: a
+    duplicate call, the work asked about again). A new activity of the question's own verb is the answer: its
+    content, tools and times go to the activity asked about."""
+    goal = state["agenda"].get("goal") or {}
+    ref = goal.get("event_id")
+    if goal.get("kind") != "fields" or "what" not in (goal.get("fields") or []) or ref not in state["events"]:
+        return
+    event = state["events"][ref]
+    question = (content_question(event) or "").lower()
+    verbs = next((v for q, v in CONTENT_VERBS if re.search(q, question)), None)
+    if not verbs:
+        return
+    for activity in list(reading["new_activities"]):
+        # (not something done at another time: "Bread. Then at 9 I watched TV")
+        start = to_minutes(activity.get("start"))
+        if not re.match(rf"(?:\w+\s+)?(?:{verbs})", activity["label"], re.I) or (
+                start is not None and interval(event) and abs(start - interval(event)[0]) > 30):
+            continue
+        # (the activity itself told again with its time, "I buy vegetables ... back home at 5" read as 'shopping'
+        # from 16:00, is left to the retold rules: live chat 49)
+        if " " not in activity["label"].strip() and (start is not None or (
+                activity["type"] == event["event_type"] and activity["label"].lower() == event["event_type"])):
+            continue
+        reading["new_activities"].remove(activity)
+        told = activity["what"] or ([re.sub(rf"^\W*(?:\w+\s+)?(?:{verbs})\w*\s+(?:on\s+|about\s+)?", "",
+                                            activity["label"], flags=re.I)] if " " in activity["label"] else [])
+        update = {k: activity.get(k) for k in ("start", "end", "duration", "time_words", "approximate", "where",
+                                                "with_what", "with_whom", "alone")}
+        update.update(event_id=ref, correction=False, what=[t for t in told if t],
+                      where=update["where"] or [], with_what=update["with_what"] or [],
+                      with_whom=update["with_whom"] or [], alone=bool(update["alone"]))
+        if event["start"]:
+            update.update(start=None, end=None)
+        if event["how_long"]:
+            update.update(duration=None)
+        reading["updates"].append(update)
+        if reading["intent"] in ("story",):
+            reading["intent"] = "answer"
+
+
 def stay_not_trip(state, reading, text):
     """'mom drove me to school', then "school from 8:15 to 3": Qwen gave 8:15-15:00 to the drive (live chat 28). A
     span said with the place a known trip went to, and no way of going said, is the time spent there: a new
@@ -6876,6 +6925,7 @@ def apply_reading(state, reading, turn, text):
     leaving_is_trip(state, reading)
     others_times(reading, text)
     lights_off(state, reading)
+    content_answer(state, reading)
     stay_not_trip(state, reading, text)
     copied_update(state, reading, text)
     leading_length(state, reading, text)
