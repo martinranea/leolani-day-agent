@@ -402,6 +402,23 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual([(e["event_label"], e["start"], e["how_long"]) for e in events if e["start"] != "09:00"],
                          [("meeting the granddaughter", "14:35", 90)])
 
+    def test_bare_hour_of_a_known_afternoon_start(self):
+        # Live test as Henk, 8 December: asked when the hospital visit was, "From 2:35 until about 4" was saved at
+        # 02:35, while the meeting with the granddaughter there was known at 14:35
+        self.start_morning()
+        self.say("I met my granddaughter at the hospital from 2:35, an hour and a half. We visited the hospital.",
+                 reading(new=[activity("meeting the granddaughter", kind="social", start="14:35", duration=90),
+                              activity("visiting the hospital", kind="social", where=["hospital"])]))
+        visit = next((r for r, e in self.agent.memory("s")["events"].items()
+                      if e["event_label"] == "visiting the hospital"), None)
+        if visit:
+            self.agent.memory("s")["agenda"]["goal"] = {"kind": "fields", "event_id": visit,
+                                                       "fields": ["start", "how_long"]}
+            self.say("From 2:35 until about 4.", reading("answer", updates=[update(
+                visit, start="02:35", end="04:00", duration=85, time_words="From 2:35 until about 4")]))
+        starts = [e["start"] for e in self.agent.memory("s")["events"].values()]
+        self.assertNotIn("02:35", starts)
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

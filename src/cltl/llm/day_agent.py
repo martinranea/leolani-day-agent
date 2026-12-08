@@ -2008,6 +2008,25 @@ def twin_activities(reading):
             first["alone"] = False
 
 
+def hour_of_known(state, reading, text):
+    """Asked when the hospital visit was, "From 2:35 until about 4" was saved at 02:35-04:00, while the photo's
+    meeting with the granddaughter there was known at 14:35 (live test as Henk, 8 December). A bare morning hour
+    whose afternoon one is the very start of a known activity is that afternoon hour."""
+    if re.search(r"(?:\b|(?<=\d))(a\.?m\.?|morning|night)\b", text, re.I):
+        return
+    starts = {interval(e)[0] % (24 * 60) for e in state["events"].values() if interval(e)}
+    for item in reading["new_activities"] + reading["updates"]:
+        start = to_minutes(item.get("start"))
+        if start is None or not 60 <= start < 12 * 60 or start in starts or start + 12 * 60 not in starts:
+            continue
+        if item is not None and END_OF_DAY.search(item.get("label") or ""):
+            continue
+        item["start"] = to_clock(start + 12 * 60)
+        end = to_minutes(item.get("end"))
+        if end is not None and end < 12 * 60:
+            item["end"] = to_clock(end + 12 * 60)
+
+
 def other_trip_moved(state, reading):
     """"After breakfast I cycled to the hospital at 6:30, 20 minutes on my e-bike": Qwen read the new ride and also
     moved the known ride home (16:20, after the first aid) to 06:30 as a correction (live test 8 December). An
@@ -7042,6 +7061,7 @@ def apply_reading(state, reading, turn, text):
     stay_not_trip(state, reading, text)
     copied_update(state, reading, text)
     other_trip_moved(state, reading)
+    hour_of_known(state, reading, text)
     leading_length(state, reading, text)
     named_subject(state, reading, text)
     leading_company(state, reading, text)
@@ -11605,7 +11625,8 @@ def content_question(event):
         return "What did you read?"
     if re.search(r"\bplay\w*", label):
         return "What did you play?"
-    if re.search(r"\bmeeting", label):
+    # (not meeting someone: 'meeting the granddaughter', live test as Henk, 8 December)
+    if re.search(r"\bmeeting\b(?!\s+(?:the|my|his|her|our|their|a|an|with|up)\b)", label):
         return "What was the meeting about?"
     if event["event_type"] == "work":
         return "What did you work on, and what did you use for it?"
