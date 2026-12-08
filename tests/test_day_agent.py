@@ -251,6 +251,37 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(len(events), 3)
         self.assertEqual((events[work]["what"], events[work]["with_what"]), (["patient records"], ["computer"]))
 
+    def test_morning_told_after_the_photos_of_the_afternoon(self):
+        # Live test as Daan, 8 December: the photos told the lunch and the first aid of the afternoon; asked when he
+        # woke up, "Very early, at 5:45" was put at 17:45 and the breakfast at 18:10. Then "I cycled to the hospital
+        # at 6:30" also moved the ride home of 16:20 to 06:30.
+        self.agent.start("s")
+        self.say("Hi, I'm Daan.", reading("answer", name="Daan"))
+        self.say("My lunch in the canteen at 12:15, for half an hour.", reading(new=[activity(
+            "lunch", kind="meal", start="12:15", duration=30, where=["canteen"], what=["tomato soup"])]))
+        self.say("I gave first aid from 3:45 to 4:20 and then cycled home, 10 minutes.", reading(new=[activity(
+            "giving first aid", kind="health", start="15:45", end="16:20", duration=35, alone=True), activity(
+            "cycling", kind="travel", importance="minor", start="16:20", duration=10, alone=True)]))
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "wake"}
+        self.say("Very early, at 5:45. I got ready for 20 minutes and then had breakfast at 6:10, alone.",
+                 reading(new=[activity("waking up", kind="personal_care", importance="minor", start="05:45",
+                                       time_words="Very early, at 5:45", alone=True),
+                              activity("getting ready", kind="personal_care", importance="minor", duration=20),
+                              activity("breakfast", kind="meal", start="06:10", alone=True)]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual((by["waking up"]["start"], by["breakfast"]["start"]), ("05:45", "06:10"))
+        cycling = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"].startswith("cycling"))
+        breakfast = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "breakfast")
+        self.agent.memory("s")["agenda"]["goal"] = {"kind": "continue", "event_id": breakfast, "react": False}
+        self.say("After breakfast I cycled to the hospital at 6:30, 20 minutes on my e-bike.", reading(
+            new=[activity("cycling to the hospital", kind="travel", start="06:30", duration=20,
+                          with_what=["e-bike"], alone=True)],
+            updates=[update(cycling, correction=True, start="06:30", duration=20, where=["hospital"],
+                            time_words="20 minutes on my e-bike", alone=True)]))
+        events = self.agent.memory("s")["events"]
+        self.assertEqual(events[cycling]["start"], "16:20")
+        self.assertIn("06:30", [e["start"] for e in events.values() if e["event_type"] == "travel"])
+
     def test_one_named_out_of_a_group_is_her_own_chain(self):
         # Martín's spoken day, 8 December: "my colleague Sara" after "my colleagues" was saved as the colleagues
         self.start_morning()

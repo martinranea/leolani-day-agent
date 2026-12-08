@@ -1943,6 +1943,25 @@ def copied_update(state, reading, text):
             reading["updates"].remove(update)
 
 
+def other_trip_moved(state, reading):
+    """"After breakfast I cycled to the hospital at 6:30, 20 minutes on my e-bike": Qwen read the new ride and also
+    moved the known ride home (16:20, after the first aid) to 06:30 as a correction (live test 8 December). An
+    update that moves a known timed trip by hours, to the start of a new trip of this message that goes somewhere
+    else, is that new trip: dropped."""
+    for update in list(reading["updates"]):
+        event = state["events"].get(update["event_id"])
+        new = to_minutes(update.get("start"))
+        if not event or event["event_type"] != "travel" or not interval(event) or new is None:
+            continue
+        moved = abs(new - interval(event)[0] % (24 * 60))
+        if min(moved, 24 * 60 - moved) < 3 * 60:
+            continue
+        if any(a["type"] == "travel" and a.get("start") == update["start"]
+               and a["label"].strip().lower() != event["event_label"].strip().lower()
+               and re.search(r"\bto\s+\w+", a["label"], re.I) for a in reading["new_activities"]):
+            reading["updates"].remove(update)
+
+
 def what_once(reading, text):
     """'drove home, got there at 7, my husband had made soup so we ate together': Qwen gave 'soup' to the drive and
     to the meal (live chat 10). A thing given to several new activities belongs to the one told nearest to it."""
@@ -6931,6 +6950,7 @@ def apply_reading(state, reading, turn, text):
     content_answer(state, reading)
     stay_not_trip(state, reading, text)
     copied_update(state, reading, text)
+    other_trip_moved(state, reading)
     leading_length(state, reading, text)
     named_subject(state, reading, text)
     leading_company(state, reading, text)
@@ -7577,6 +7597,13 @@ def apply_reading(state, reading, turn, text):
         # The latest time known in the day (the cooking at 20:00 without a duration, before "bed at 11")
         known = [interval(e)[1] if e["how_long"] else interval(e)[0] for e in state["events"].values() if interval(e)]
         reached = max(known) if known else None
+    # (the story is where the message says it is: "After breakfast I cycled to the hospital at 6:30", breakfast at
+    # 06:10 and the first aid of the afternoon known, was put at 18:30, live test 8 December)
+    after_named = re.match(r"\W*(?:and\s+|then\s+|so\s+)?after\s+(?:the\s+|my\s+|our\s+)?([a-z]+)", text, re.I)
+    named = [interval(e) for e in state["events"].values()
+             if after_named and interval(e) and names_event(after_named.group(1), e)]
+    if named:
+        reached = max(span[1] for span in named)
     # A time that falls on an activity already in the day is told again, not in the evening (bench r9: Emma's
     # "I attended my lecture from 9:00 to 10:45", retold, became a second lecture at 21:00-22:45)
     # (only when that activity shares a word with it: "bed at 11" during a long study day is still 23:00)
@@ -7612,7 +7639,10 @@ def apply_reading(state, reading, turn, text):
                     for e in state["events"].values() if e["start"] and names_event(m.group(1), e)}
     until_named = bool(known_starts)
     # (also "around 2am": the break "at 3" in that night is 03:00, live chat 39)
-    if reached is not None and not re.search(r"(?:\b|(?<=\d))(a\.?m\.?|morning)\b", text, re.I):
+    # (nor in the answer to when the day began: the photos told the lunch and the first aid of the afternoon, then
+    # "Very early, at 5:45" for waking up was put at 17:45, live test 8 December)
+    if reached is not None and not re.search(r"(?:\b|(?<=\d))(a\.?m\.?|morning)\b", text, re.I) \
+            and goal.get("kind") != "wake":
         for activity in reading["new_activities"]:
             if retold_time(activity) or during_known(activity) or activity.get("start") in told_now \
                     or activity.get("morning_of_focus"):
