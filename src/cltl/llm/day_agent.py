@@ -574,6 +574,17 @@ def record(state, ref, field, value, turn, correction=False):
         return False
     if field == "how_long" and event.pop("how_long_guessed", None):
         event["reanchor"] = True
+    if field == "where" and isinstance(value, list):
+        # (a task is what was done, not where: 'on a group project' was saved as the place, Martín, 8 December)
+        task = [v for v in value if TASK_NOT_PLACE.search(v) and not ROOM.search(v)]
+        if task:
+            event["what"] = list(dict.fromkeys(event["what"] + [re.sub(r"^(?:on\s+)?(?:the|a|an|my|our)\s+", "", t,
+                                                                         flags=re.I) for t in task]))
+            value = [v for v in value if v not in task]
+            if re.fullmatch(r"(?:working|studying|work|study)", event["event_label"].strip(), re.I):
+                event["event_label"] = f"{event['event_label'].strip()} on the {event['what'][-1]}"
+            if not value:
+                return False
     if field == "with_whom" and isinstance(value, list):
         value = list(dict.fromkeys(short_person(p) if isinstance(p, str) else p for p in value))
         if old == value:
@@ -913,6 +924,16 @@ def clean_reading(reading):
                                                    re.sub(r"^(at|in|on|inside|around|near|by|to)\s+", "", v, flags=re.I),
                                                    flags=re.I)
                                             for v in clean["where"]))
+        # A task is not a place: "worked on a group project from 2 to 5" saved 'at the group project' (Martín's
+        # spoken test, 8 December); it is what was done
+        task = [v for v in clean["where"] if TASK_NOT_PLACE.search(v) and not ROOM.search(v)]
+        clean["where"] = [v for v in clean["where"] if v not in task]
+        clean["what"] = list(dict.fromkeys(clean["what"] + [re.sub(r"^(?:on\s+)?(?:the|a|an|my|our)\s+", "", t,
+                                                                   flags=re.I) for t in task]))
+        # Nor is the activity itself with its company something done: 'lecture with my classmates' in the lecture's
+        # 'what' (same test)
+        clean["what"] = [v for v in clean["what"] if not re.match(
+            rf"(?:the\s+|a\s+)?{re.escape(clean.get('label') or item.get('label') or '#')}\b.*\bwith\b", v, re.I)]
         clean["with_whom"] = [{"mention": clean_mention(p["mention"]),
                                "person": clean_mention(p.get("person") or p["mention"])}
                               for p in item.get("with_whom") or []
@@ -7697,6 +7718,8 @@ def apply_reading(state, reading, turn, text):
     # (close). Live test 3 December: one pass left studying without a start and Leolani asked for it.
     # "Relaxing was before preparing lunch", "I first relaxed for 30 minutes and then ... lunch at 13:00"
     same_thing(state, text, turn)
+    drink_with_meal(state, turn)
+    created[:] = [ref for ref in created if ref in state["events"]]
     order_told(state, text, turn)
     follow_moved_end(state, turn)
     first_then(state, created, text, turn)
@@ -7829,6 +7852,25 @@ def same_thing(state, text, turn):
         if keep not in state["events"] or gone not in state["events"]:
             continue
         join_events(state, keep, gone, turn, part=gone in parts)
+
+
+TASK_NOT_PLACE = re.compile(r"\b(?:project|assignment|homework|essay|report|thesis|exam|presentation|task)s?\b", re.I)
+ROOM = re.compile(r"\b(?:room|hall|building|office|lab|library|class\s*room|centre|center|house|caf\w*)\b", re.I)
+DRINK_MADE = re.compile(r"^(?:making|made|having|drinking|brewing|getting)\s+(?:a\s+|some\s+|my\s+)?(coffee|tea)$", re.I)
+
+
+def drink_with_meal(state, turn):
+    """'I made coffee and had breakfast': the coffee is part of the breakfast, not an activity of its own (Martín's
+    spoken test, 8 December: 'making coffee (time unknown)' next to the breakfast at 8:15)."""
+    for ref, event in list(state["events"].items()):
+        drink = DRINK_MADE.match(event["event_label"])
+        meal = [r for r, e in state["events"].items() if e.get("after") == ref and e["event_type"] == "meal"
+                and e["human_turn"] and event["human_turn"]
+                and e["human_turn"][0]["turn_id"] == event["human_turn"][0]["turn_id"]]
+        if drink and event["start"] is None and not event["how_long"] and len(meal) == 1:
+            join_events(state, meal[0], ref, turn)
+            state["events"][meal[0]]["what"] = list(dict.fromkeys(state["events"][meal[0]]["what"]
+                                                                  + [drink.group(1).lower()]))
 
 
 def join_events(state, keep, gone, turn, part=False):
@@ -11984,8 +12026,11 @@ def timeline_summary(state):
             details.append("with " + ", ".join(event["with_whom"]))
         elif event["status"].get("with_whom") == "explicit_none":
             details.append("alone")
-        if event["where"]:
-            details.append(place_phrase(event["where"]))
+        # (a trip names where it went: 'cycling to the university (at the university)' read oddly, Martín, 8 December)
+        shown = [w for w in event["where"] if not (event["event_type"] == "travel" and re.search(
+            rf"\b{re.escape(re.sub(r'^(?:the|my|a)\s+', '', w.lower()))}\b", event["event_label"].lower()))]
+        if shown:
+            details.append(place_phrase(shown))
         if event["what"]:
             details.append(", ".join(event["what"]))
         if event["with_what"]:

@@ -98,6 +98,31 @@ class DayAgentTest(unittest.TestCase):
         lecture = next(e for e in events.values() if e["event_label"] == "lecture")
         self.assertEqual(lecture["with_whom"], ["classmates"])
 
+    def test_coffee_made_for_breakfast_is_part_of_it(self):
+        # Martín's spoken test, 8 December: "I made coffee and had breakfast at home, alone." saved 'making coffee
+        # (time unknown)' next to the breakfast
+        self.start_morning()
+        self.say("I made coffee and had breakfast at home, alone.", reading(new=[
+            activity("making coffee", kind="personal_care", importance="minor"),
+            activity("breakfast", kind="meal", where=["home"], alone=True)]))
+        events = list(self.agent.memory("s")["events"].values())
+        self.assertEqual([e["event_label"] for e in events], ["waking up", "breakfast"])
+        self.assertEqual(events[1]["what"], ["coffee"])
+
+    def test_a_task_is_not_a_place(self):
+        # Martín's spoken test, 8 December: "I worked on a group project from 2 to 5" saved 'working (at the group
+        # project)'; and 'lecture with my classmates' was saved in the lecture's 'what'
+        self.start_morning()
+        self.say("I had a lecture from 10 to 12 with my classmates.", reading(new=[activity(
+            "lecture", kind="study", start="10:00", end="12:00", duration=120, what=["lecture with my classmates"],
+            with_whom=[{"mention": "my classmates", "person": "classmates"}])]))
+        self.say("In the afternoon I worked on a group project from 2 to 5.", reading(new=[activity(
+            "working", kind="study", start="14:00", end="17:00", duration=180, where=["the group project"])]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["lecture"]["what"], [])
+        self.assertEqual(by["working on the group project"]["what"], ["group project"])
+        self.assertNotIn("group project", " ".join(by["working on the group project"]["where"]))
+
     def test_wake_up_told_with_the_name_is_kept(self):
         # Live test 3 December: "Hi, I'm Martin. I woke up at 9." -> only the name was kept, wake-up asked again
         self.agent.start("s")
