@@ -227,6 +227,20 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("how long", reply.lower())
         self.assertIn("home", reply.lower())
 
+    def test_one_named_out_of_a_group_is_her_own_chain(self):
+        # Martín's spoken day, 8 December: "my colleague Sara" after "my colleagues" was saved as the colleagues
+        self.start_morning()
+        self.say("From 10 to 12 I worked at the office with my colleagues.", reading(new=[activity(
+            "working", kind="work", start="10:00", end="12:00", duration=120, where=["office"],
+            with_whom=[{"mention": "my colleagues", "person": "my colleagues"}])]))
+        self.say("At 12 I had lunch with my colleague Sara.", reading(new=[activity(
+            "lunch", kind="meal", start="12:00", duration=30, what=["salad"],
+            with_whom=[{"mention": "my colleague Sara", "person": "Sara"}])]))
+        chains = d.export_day(self.agent.memory("s"))["coreference_chains"]
+        sara = [c for c in chains if any(m["mention"] == "Sara" for m in c["mentions"])]
+        self.assertEqual(len(sara), 1)
+        self.assertEqual([m["mention"] for m in sara[0]["mentions"]], ["Sara"])
+
     def test_work_told_after_the_train_is_not_the_train(self):
         # Martín's spoken day, 8 December: asked what came after "train to office", "From 9 to 1, I worked at the
         # office" was read as the times of the train (its destination named the office). It is asked again and

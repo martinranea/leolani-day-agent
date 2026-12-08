@@ -11254,7 +11254,11 @@ def apply_details(state, ref, details, turn, correction):
 def resolve_person(state, name, mention):
     """One entry per person; 'my flatmate Lotte', 'Lotte' and 'her' point to the same person."""
     for known in state["people"]:
-        if known.casefold() == name.casefold() or known.casefold() in mention.casefold():
+        # (one person named out of a group is not the group: "my colleague Sara" after "my colleagues" was saved
+        # as the colleagues, Martín's spoken day, 8 December; the course matches companions through these chains)
+        group = any(re.search(rf"\b{re.escape(known)}s\b", m["mention"], re.I)
+                    for m in state["people"][known]["mentions"])
+        if known.casefold() == name.casefold() or (known.casefold() in mention.casefold() and not group):
             return known
     state["people"][name] = {"name": name, "mentions": [],
                              "type": "animal" if ANIMALS.search(name + " " + mention) else "person"}
