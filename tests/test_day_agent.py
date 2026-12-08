@@ -714,6 +714,22 @@ class DayAgentTest(unittest.TestCase):
                 self.assertEqual(self.agent.respond("s", cut), "Mm-hm?")
                 self.say("20 minutes.", reading(updates=[update("event2", duration=20)]))
 
+    def test_photo_during_a_photo_question_waits(self):
+        # Live test as Daan, 8 December: the second photo came in while the first was asked about; both questions
+        # were sent at once and the answer about the lunch went to the street scene
+        canteen = "Three medical staff members in scrubs are seated at a table in a hospital cafeteria."
+        street = "An emergency scene on a city street where a man is lying injured on the ground."
+        self.agent.see("s", canteen)
+        self.say("Hi, I'm Daan.", reading("answer", name="Daan"))
+        self.assertIsNone(self.agent.see("s", street))
+        reply = self.say("That's my lunch in the canteen with Ingrid at 12:15, for half an hour, tomato soup.",
+                         reading(new=[activity("lunch", kind="meal", start="12:15", duration=30, what=["tomato soup"],
+                                               with_whom=[{"mention": "Ingrid", "person": "Ingrid"}])]))
+        self.assertIn("next photo", reply)
+        state = self.agent.memory("s")
+        lunch = next(r for r, e in state["events"].items() if e["event_label"] == "lunch")
+        self.assertEqual([p["events"] for p in state["photos"]][0], [lunch])
+
     def test_photos_of_the_highlights_start_the_conversation(self):
         # Course: the interaction starts with a couple of photos of the day's highlights (uploaded in the chat UI,
         # described by the platform's VLM); the agent starts from them. Photo test 7 December: the training at 20:00

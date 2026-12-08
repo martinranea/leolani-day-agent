@@ -261,6 +261,13 @@ class DayAgent:
         if not state["name"] and (state["agenda"].get("goal") or {}).get("kind") in (None, "greet"):
             # (before the name: thank, and ask the name; the photos come right after it)
             return self._say(session, state, {"kind": "greet", "photo": True}, None)
+        # (while a photo question is still unanswered the new photo waits its turn: the second photo came in as
+        # the first was asked about, both questions were sent at once, and the answer about the lunch was saved
+        # as the street scene's, live test as Daan, 8 December)
+        if (state["agenda"].get("goal") or {}).get("kind") == "photo" and state["turns"] \
+                and state["turns"][-1]["speaker"] == "agent":
+            self.save(session, state)
+            return None
         goal = next_photo(state)
         return self._say(session, state, goal, None)
 
