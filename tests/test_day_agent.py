@@ -342,6 +342,16 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(len(discharges), 1)
         self.assertEqual(len(discharges[0]["with_whom"]), 2)
 
+    def test_sentence_opening_with_a_clock_is_the_next_activity(self):
+        # Live test as Daan, 8 December: "... for 40 minutes. Then at 7 Ruben and I had dinner" lost the 7
+        self.start_morning()
+        self.say("At 5:45 I went running in the park, alone, for 40 minutes. Then at 7 Ruben and I had dinner at home.",
+                 reading(new=[activity("running", kind="sport", start="17:45", end="18:25", duration=40, alone=True),
+                              activity("dinner", kind="meal", start="19:00", end="20:00", duration=60,
+                                       time_words="1 hour", with_whom=[{"mention": "Ruben", "person": "Ruben"}])]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual(by["dinner"]["start"], "19:00")
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()

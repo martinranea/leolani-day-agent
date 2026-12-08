@@ -8925,7 +8925,10 @@ def own_clocks(reading, text):
                          text[p:q], re.I)
         # (a sentence that opens with what came before is the next activity's: "Then it was lunch. After lunch, from
         # 12:50 to 1:50, I did paperwork" gave the range to the lunch, live test 8 December)
-        after = list(re.finditer(r"[.;!?]\s+(?=(?:and\s+|then\s+|so\s+)?(?:after|once|when)\b)", text[p:q], re.I))
+        # (or with a clock: "... for 40 minutes. Then at 7 Ruben and I had dinner" gave the 7 to the running,
+        # live test as Daan, 8 December)
+        after = list(re.finditer(r"[.;!?]\s+(?=(?:and\s+|then\s+|so\s+)?(?:after|once|when|(?:at|around|about|by)\s+\d)\b)",
+                                 text[p:q], re.I))
         bounds.append(p + after[-1].start() + 1 if after else
                       p + cuts[-1] if cuts else p + lead.start() if lead else q)
     bounds.append(len(text))
