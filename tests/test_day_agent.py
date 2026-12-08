@@ -236,6 +236,8 @@ class DayAgentTest(unittest.TestCase):
         self.say("At 1 I had lunch with Lucia at home for 40 minutes.", reading(new=[activity(
             "lunch", kind="meal", start="13:00", duration=40, time_words="at 1, 40 minutes", where=["home"],
             with_whom=[{"mention": "Lucia", "person": "Lucia"}])]))
+        lunch = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "lunch")
+        reply = self.say("Rice with vegetables.", reading("answer", updates=[update(lunch, what=["rice", "vegetables"])]))
         self.say("We had an app in the coach.", reading("answer", new=[activity(
             "studying", kind="study", importance="minor", description="had an app in the coach")]))
         ref = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "studying")
@@ -252,11 +254,12 @@ class DayAgentTest(unittest.TestCase):
             coffee, start="15:00", duration=45, time_words="at 5 pm, 45 minutes")]))
         events = self.agent.memory("s")["events"]
         self.assertEqual((events[coffee]["start"], events[coffee]["how_long"]), ("17:00", 45))
-        self.say("I cooked dinner with my roommate Tom", reading(new=[activity(
+        reply = self.say("I cooked dinner with my roommate Tom", reading(new=[activity(
             "cooking", kind="meal", description="cooked dinner with my roommate Tom", time_words="till 7:30 pm",
             with_whom=[{"mention": "my roommate Tom", "person": "Tom"}])]))
+        self.assertIn("And what did you cook?", reply)              # asked right then (Martín, 8 December)
         cooking = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "cooking")
-        self.say("Started cooking at 7:30 and took half a an hour", reading("answer", updates=[update(
+        reply = self.say("Started cooking at 7:30 and took half a an hour", reading("answer", updates=[update(
             cooking, start="19:30", duration=30, time_words="Started cooking at 7:30 and took half a an hour")]))
         self.say("We had dinner with Tom and Lucia.", reading(new=[activity(
             "dinner", kind="meal", start="19:30", duration=30, time_words="Started cooking at 7:30 and took half an hour",
@@ -266,19 +269,29 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("dinner", by)
         self.assertNotEqual(by["dinner"]["start"], "19:30")
         # Before the summary, the food of each meal not told yet, one at a time (the example days keep it in 'what')
-        lunch = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "lunch")
+        # (the dinner's food was not asked when it was told: it is asked before the summary)
+        dinner = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "dinner")
         reply = self.say("That's all.", reading("finish"))
-        self.assertEqual(reply, "What did you have for lunch?")
-        reply = self.say("Rice with vegetables.", reading("answer", updates=[update(lunch, what=["rice", "vegetables"])]))
-        self.assertEqual(reply, "What did you cook?")
-        reply = self.say("Pasta.", reading("answer", updates=[update(cooking, what=["pasta"])]))
         self.assertEqual(reply, "What did you have for dinner?")
-        reply = self.say("I don't remember.", reading("dont_know"))
+        reply = self.say("Pasta.", reading("answer", updates=[update(dinner, what=["pasta"])]))
         self.assertIn("Is anything missing", reply)
         events = self.agent.memory("s")["events"]
-        self.assertEqual((events[lunch]["what"], events[cooking]["what"]), (["rice", "vegetables"], ["pasta"]))
+        self.assertEqual((events[lunch]["what"], events[dinner]["what"]), (["rice", "vegetables"], ["pasta"]))
         reply = self.say("I don't know.", reading("dont_know", updates=[update(cooking)]))
         self.assertIn("Bye", reply)
+
+    def test_food_is_asked_when_the_meal_is_told(self):
+        # Martín, 8 December: "si digo que he desayunado a las 9, que me pregunte qué he desayunado y cuánto ha durado"
+        self.start_morning()
+        reply = self.say("I had breakfast at 9:30.", reading(new=[activity(
+            "breakfast", kind="meal", start="09:30", time_words="at 9:30")]))
+        self.assertTrue(reply.endswith("And what did you have?"), reply)
+        self.assertIn("how long", reply.lower())
+        ref = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "breakfast")
+        self.say("20 minutes, toast and coffee.", reading("answer", updates=[update(
+            ref, duration=20, what=["toast", "coffee"])]))
+        event = self.agent.memory("s")["events"][ref]
+        self.assertEqual((event["how_long"], event["what"]), (20, ["toast", "coffee"]))
 
     def test_roles_of_the_example_days_are_asked(self):
         # The example days fill 'with_what' for 90 and 'what' for 67 of their 100 events; Leolani saved almost none
@@ -2037,6 +2050,9 @@ class DayAgentTest(unittest.TestCase):
 
         reply = self.say("At 10:15, for 20 minutes", reading("answer", updates=[
             update("event2", start="10:15", duration=20)]))
+        # What was eaten is asked right then (Martín, 8 December)
+        self.assertEqual(reply, "What did you have for breakfast?")
+        reply = self.say("Toast and coffee.", reading("answer", updates=[update("event2", what=["toast", "coffee"])]))
         # Breakfast is complete (Ines known, place alone is not worth a question): switch to the gym, naming it
         self.assertEqual(reply, "And the gym: what time was that, and how long did it take?")
         self.assertNotIn("What did you do after", reply)
@@ -2074,9 +2090,9 @@ class DayAgentTest(unittest.TestCase):
     def test_lunch_uses_earlier_companion_and_window_after_gym(self):
         self.test_gap_answers_fill_the_window_and_nothing_closes_it()
         reply = self.say("I had lunch at 13:30", reading(new=[activity("lunch", kind="meal", start="13:30")]))
-        self.assertEqual(reply, "How long did it take?")
-        reply = self.say("About 45 minutes", reading("answer", updates=[update("event5", duration=45,
-                                                                                approximate=True)]))
+        self.assertEqual(reply, "How long did it take? And what did you have?")
+        reply = self.say("About 45 minutes, I had pasta", reading("answer", updates=[update(
+            "event5", duration=45, approximate=True, what=["pasta"])]))
         self.assertEqual(reply, "Where was that, and was Ines there too?")
         reply = self.say("At home with Ines", reading("answer", updates=[update(
             "event5", where=["home"], with_whom=[{"mention": "Ines", "person": "Ines"}])]))
@@ -2227,8 +2243,10 @@ class DayAgentTest(unittest.TestCase):
         self.assertNotIn("wake up", reply)
         self.say("I had breakfast with Ines and then wen to the gym", reading(new=[
             activity("breakfast", kind="meal", with_whom=[ines]), activity("gym", "the gym", kind="sport", where=["gym"], description="went to the gym")]))
-        self.say("It started at 10:15 and lasted for 30 minutes", reading("answer", updates=[
+        reply = self.say("It started at 10:15 and lasted for 30 minutes", reading("answer", updates=[
             update("event2", start="10:15", duration=30)]))
+        self.assertEqual(reply, "What did you have for breakfast?")      # asked right then (8 December)
+        self.say("Eggs and toast.", reading("answer", updates=[update("event2", what=["eggs", "toast"])]))
         self.say("I got there at 11:00 and I was there for 1 hour and 30 minutes", reading("answer", updates=[
             update("event3", start="11:00", duration=90)]))
         reply = self.say("I was alone", reading("answer", updates=[update("event3", alone=True)]))
@@ -2252,7 +2270,7 @@ class DayAgentTest(unittest.TestCase):
             where=["sofa"], what=["watched a movie"], with_whom=[ines])]))
         rest = self.agent.memory("s")["events"]["event7"]
         self.assertEqual((rest["start"], rest["how_long"], rest["importance"]), ("14:00", None, "major"))
-        self.assertEqual(reply, "So the movie started right after lunch, around 14:00. How long did it last?")
+        self.assertEqual(reply, "I guess the movie began right after lunch, around 14:00. How long did it take?")
         self.say("About two hours", reading("answer", updates=[update("event7", duration=120, approximate=True)]))
         reply = self.say("I worked on some assignments.", reading(new=[activity(
             "work", "your work", kind="study", importance="minor", start="14:00", what=["assignments"])]))

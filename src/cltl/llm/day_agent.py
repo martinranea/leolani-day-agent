@@ -9646,7 +9646,9 @@ def no_company(state, reading, text):
     a person named in it came or went at another moment, unless 'with' them, 'X and I' or 'X too' is said."""
     goal = state["agenda"].get("goal") or {}
     focus = goal.get("event_id")
-    if goal.get("kind") != "fields" or focus not in state["events"] or goal.get("fields") != ["with_whom"] \
+    # (also with the food asked with it: "Was anyone with you? And what did you cook?")
+    if goal.get("kind") != "fields" or focus not in state["events"] \
+            or [f for f in goal.get("fields") or [] if f != "what"] != ["with_whom"] \
             or not re.match(r"\W*(?:no|nope|nah|not really)\b(?!\s+(?:idea|clue))", text, re.I) \
             or re.search(r"\bwith\b|\b(?:and\s+I|too|also|joined|came\s+along|as\s+well)\b", text, re.I):
         return
@@ -11418,8 +11420,25 @@ def food_to_ask(event):
 
 
 def next_fields(state, ref):
-    """Which details to ask next for an activity, in one question, or None when it is done. (What was eaten is
-    asked at the end, see choose_goal.)"""
+    """Which details to ask next for an activity, in one question, or None when it is done. At a meal, what was eaten
+    goes with its first question of one detail ("How long did breakfast take? And what did you have?"), or alone when
+    nothing else is left (Martín, 8 December: "si digo que he desayunado a las 9, que me pregunte qué he desayunado y
+    cuánto ha durado"). What was not asked then is asked before the summary (see choose_goal)."""
+    fields = timing_and_company(state, ref)
+    if ref not in state["events"] or not food_to_ask(state["events"][ref]):
+        return fields
+    if fields is None:
+        # (alone only right after the meal was told: an earlier one waits for the end, so the story is not cut)
+        last = state["turns"][-1]["turn_id"] if state["turns"] else None
+        told_now = any(t["turn_id"] == last for t in state["events"][ref].get("human_turn") or [])
+        return ["what"] if told_now else None
+    if fields in (["start"], ["how_long"], ["with_whom"]):
+        return fields + ["what"]
+    return fields
+
+
+def timing_and_company(state, ref):
+    """Which time, place or company to ask next for an activity, in one question, or None when it is done."""
     event = state["events"][ref]
     if event["questions"] >= MAX_QUESTIONS[event["importance"]]:
         return None
@@ -11983,6 +12002,12 @@ def fallback_text(state, goal):
         variants = [f"What did you do after {x}?", f"And after {x}, what came next?",
                     f"What was next after {x}?", f"How did your day continue after {x}?"]
         return variants[state["agenda"].get("continues", 0) % len(variants)]
+    if kind == "fields" and "what" in goal["fields"] and len(goal["fields"]) > 1:
+        # (the food with another detail: that question, then "And what did you have?")
+        first = fallback_text(state, {**goal, "fields": [f for f in goal["fields"] if f != "what"]})
+        food = content_question(state["events"][goal["event_id"]]) or "What did you have?"
+        food = "What did you have?" if food.startswith("What did you have for") else food
+        return f"{first} And {food[0].lower()}{food[1:]}"
     if kind == "fields":
         ref, fields, hint = goal["event_id"], goal["fields"], goal.get("hint")
         x = refer(state, ref)
@@ -12555,7 +12580,7 @@ def interpret_prompt(state, text):
     about = {"fields": lambda: f"{goal['event_id']} {state['events'][goal['event_id']]['event_label']}: "
                                + ", ".join(goal["fields"]) + (
                                    " (the food, topic or things it was about in 'what'; tools, devices or vehicles "
-                                   "used in 'with_what')" if goal["fields"] == ["what"] else ""),
+                                   "used in 'with_what')" if "what" in goal["fields"] else ""),
              "gap": lambda: f"what they did between {to_clock(goal['window'][0])} and {to_clock(goal['window'][1])}",
              "wake": lambda: "what time they woke up (create a 'waking up' activity)",
              "greet": lambda: "their name",
