@@ -1827,17 +1827,26 @@ def stay_not_trip(state, reading, text):
         said = next((m for p in places for m in [re.search(
             rf"\b(?:at\s+|in\s+)?(?:the\s+)?(?P<place>{re.escape(p)})\s+(?:was\s+|is\s+)?(?:from|until|till|til)\s+\d",
             text, re.I)] if m), None)
+        # ("From 9 to 1, I worked at the office with my colleagues", asked what came after the train to the
+        # office: the span was given to the train, Martín's spoken day, 8 December)
+        said = said or next((m for p in places for m in [re.search(
+            rf"\b(?:at|in)\s+(?:the\s+|my\s+)?(?P<place>{re.escape(p)})\b", text, re.I)] if m
+                             and re.search(r"\b(?:from|at|until|till|til)\s+\d", text, re.I)
+                             # (not a stay told after going: "took the bus home ... At home I showered", chat 50)
+                             and p != "home" and not MOVEMENT.search(text)), None)
         if not said or MOVEMENT.search(text[max(0, said.start() - 30):said.end() + 30]) \
                 or not any(update[k] and clock_said(update[k], text) for k in ("start", "end")):
             continue
         place = said.group("place").lower()
         kind = next((k for pattern, k in STAY_KIND if re.fullmatch(pattern, place, re.I)), "special")
         reading["updates"].remove(update)
+        worked = kind == "work" and re.search(r"\bwork(?:ed|ing)?\b", text, re.I)
         reading["new_activities"].insert(0, {
-            "label": f"at {place}" if kind == "special" else place, "refer_as": place, "type": kind,
+            "label": "working" if worked else f"at {place}" if kind == "special" else place,
+            "refer_as": "work" if worked else place, "type": kind,
             "importance": "major", "description": said.group(0), "start": update["start"], "end": update["end"],
             "duration": update["duration"], "time_words": said.group(0), "approximate": update["approximate"],
-            "where": [place], "what": [], "with_what": [], "with_whom": [], "alone": False})
+            "where": [place], "what": [], "with_what": [], "with_whom": update["with_whom"], "alone": update["alone"]})
         if reading["intent"] not in ("story", "answer"):
             reading["intent"] = "story"
 

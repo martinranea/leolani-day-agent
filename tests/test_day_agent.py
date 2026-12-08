@@ -227,6 +227,29 @@ class DayAgentTest(unittest.TestCase):
         self.assertIn("how long", reply.lower())
         self.assertIn("home", reply.lower())
 
+    def test_work_told_after_the_train_is_not_the_train(self):
+        # Martín's spoken day, 8 December: asked what came after "train to office", "From 9 to 1, I worked at the
+        # office" was read as the times of the train (its destination named the office). It is asked again and
+        # the work is a new activity; the train keeps no work times.
+        self.agent.start("s")
+        self.say("I'm Martín", reading("answer", name="Martín"))
+        self.say("I woke up at 7:30.", reading(new=[activity(
+            "waking up", kind="personal_care", importance="minor", start="07:30")]))
+        self.say("I had breakfast at 8, about 15 minutes, yogurt with fruit, alone at home.", reading(new=[activity(
+            "breakfast", kind="meal", start="08:00", duration=15, what=["yogurt with fruit"], where=["home"],
+            alone=True)]))
+        self.say("Then I took the train to the office.", reading(new=[activity(
+            "train to office", kind="travel", importance="minor", description="took the train to the office")]))
+        train = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "train to office")
+        self.say("From 9 to 1, I worked at the office with my colleagues.", reading("story", updates=[update(
+            train, start="09:00", end="13:00", duration=240, where=["office"], time_words="from 9 to 1",
+            what=["worked at the office with my colleagues"],
+            with_whom=[{"mention": "my colleagues", "person": "my colleagues"}])]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertNotEqual(by["train to office"]["start"], "09:00")
+        self.assertEqual((by["working"]["start"], by["working"]["how_long"]), ("09:00", 240))
+        self.assertTrue(by["working"]["with_whom"])
+
     def test_spoken_day_of_ines(self):
         # Martín's spoken test with Inés, 8 December: a garbled answer, a denied guess, times said bit by bit, cooking
         # and then dinner, and "I don't know." at the summary
