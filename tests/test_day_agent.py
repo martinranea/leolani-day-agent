@@ -565,6 +565,26 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(len(sleeps), 1)
         self.assertEqual(sleeps[0]["start"], "22:15")
 
+    def test_correction_with_a_new_name_for_a_known_bedtime(self):
+        # Live test as Henk, 8 December: after the summary, "we went to sleep together, Gerda and I" gave the known
+        # 'sleeping' Gerda and also a new 'going to sleep' without a time, which was saved and asked about
+        self.start_morning()
+        self.say("Dinner at 6 in the evening, 45 minutes, with Gerda, at home, meatballs.", reading(new=[activity(
+            "dinner", kind="meal", start="18:00", duration=45, what=["meatballs"], where=["home"],
+            with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
+        self.say("At 10:15 I went to sleep.", reading(new=[activity(
+            "sleeping", kind="personal_care", importance="minor", start="22:15", time_words="At 10:15")]))
+        sleeping = next(r for r, e in self.agent.memory("s")["events"].items() if e["event_label"] == "sleeping")
+        gerda = [{"mention": "Gerda", "person": "Gerda"}]
+        self.say("Almost right! We went to sleep together, Gerda and I.", reading(
+            new=[activity("going to sleep", kind="personal_care", refer_as="went to sleep together",
+                          with_whom=gerda)],
+            updates=[update(sleeping, correction=True, end="22:15", with_whom=gerda)]))
+        events = self.agent.memory("s")["events"]
+        sleeps = [e for e in events.values() if "sleep" in e["event_label"]]
+        self.assertEqual(len(sleeps), 1)
+        self.assertEqual(events[sleeping]["with_whom"], ["Gerda"])
+
     def test_me_and_a_name_read_as_one_person(self):
         # Live test as Henk, 8 December: "Just me and Bobbie." saved the walk with 'me and Bobbie'
         self.start_morning()

@@ -7275,6 +7275,7 @@ def apply_reading(state, reading, turn, text):
     lights_off_at(state, reading, text)
     solo_clause(reading, text)
     alone_of_new(state, reading, text)
+    updated_and_new(state, reading)
     gone_people(reading, text)
     company_from_text(state, reading, text)
     the_known(state, reading, text)
@@ -10176,6 +10177,27 @@ def gone_people(reading, text):
             if mentioned_at(activity, text) > match.start():
                 activity["with_whom"] = [p for p in activity["with_whom"] if name not in words(person_name(p))
                                          and name not in words(str(p.get("mention", "")) if isinstance(p, dict) else "")]
+
+
+def updated_and_new(state, reading):
+    """"Almost right! ... and we went to sleep together, Gerda and I", after the summary: Qwen gave the known
+    'sleeping' Gerda and also made a new 'going to sleep' without any time, which was saved and asked about (live
+    test as Henk, 8 December). A new activity without a time, named like a known activity this same message
+    changes, is that one: its people and things go to the change."""
+    for activity in list(reading["new_activities"]):
+        if activity.get("start") or activity.get("end") or activity.get("duration"):
+            continue
+        # (only a correction: "Almost right! ...")
+        same = [u for u in reading["updates"] if u["event_id"] in state["events"] and u.get("correction")
+                and names_event(activity["label"], state["events"][u["event_id"]])]
+        if len(same) != 1:
+            continue
+        reading["new_activities"].remove(activity)
+        update = same[0]
+        for key in ("with_whom", "with_what", "what", "where"):
+            update[key] = (update.get(key) or []) + [x for x in activity.get(key) or [] if x not in (update.get(key) or [])]
+        if update["with_whom"]:
+            update["alone"] = False
 
 
 def alone_of_new(state, reading, text):
