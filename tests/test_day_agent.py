@@ -5,6 +5,7 @@ Python side: memory updates, the choice of the next question, the timeline,
 the wording checks and the course export. Live behaviour with Qwen is checked
 separately with examples/agent_battery.py.
 """
+import copy
 import json
 import sys
 import tempfile
@@ -131,6 +132,37 @@ class DayAgentTest(unittest.TestCase):
                        or "bik" in e["event_label"])
         self.assertEqual(rides, [("17:30", 30), ("19:00", 15)])
         self.assertNotIn("17:", reply)
+
+    def test_simulated_spoken_day_fixes(self):
+        # Simulated spoken test, 8 December: 'my classmates' read as the lecture's what; "At the university, with
+        # Peter and Max" gave them to 'cycling to the university'; "...15 minutes. And at 7.45, I prepared dinner" gave
+        # 7.45 to the ride; "I went to bed at 11" read as 'bedding'
+        self.start_morning()
+        self.say("Then I cycled to the university at 8:30.", reading(new=[activity(
+            "cycling to the university", kind="travel", importance="minor", start="08:30", where=["university"])]))
+        self.say("I had a lecture from 9 to 11 with my classmates.", reading(new=[activity(
+            "lecture", kind="study", start="09:00", end="11:00", duration=120, where=["university"],
+            what=["my classmates"])]))
+        reply = self.say("In the afternoon, I worked on a group project from 2 to 5.", reading(new=[activity(
+            "working on a group project", kind="study", start="14:00", end="17:00", duration=180)]))
+        project = next(r for r, e in self.agent.memory("s")["events"].items() if "project" in e["event_label"])
+        self.say("At the university, with Peter and Max.", reading("answer", updates=[update(
+            project, where=["university"], with_whom=[{"mention": "Peter", "person": "Peter"},
+                                                      {"mention": "Max", "person": "Max"}])]))
+        reading_two = reading(new=[
+            activity("cycling home", kind="travel", importance="minor", description="biked home", start="19:15",
+                     end="19:35", duration=20, time_words="15 minutes", where=["home"]),
+            activity("preparing dinner", kind="meal", description="prepared dinner at 7:45", start="19:45",
+                     end="20:30", duration=45, time_words="45 minutes")])
+        clocks = copy.deepcopy(reading_two)
+        d.own_clocks(clocks, "I biked home, which took me 15 minutes. And at 7.45, I prepared dinner.")
+        self.assertEqual([a["start"] for a in clocks["new_activities"]], [None, "19:45"])
+        self.say("I went to bed at 11.", reading(new=[activity(
+            "bedding", kind="personal_care", importance="minor", description="went to bed", start="23:00")]))
+        by = {e["event_label"]: e for e in self.agent.memory("s")["events"].values()}
+        self.assertEqual((by["lecture"]["what"], by["lecture"]["with_whom"]), ([], ["classmates"]))
+        self.assertEqual(by["working on a group project"]["with_whom"], ["Peter", "Max"])
+        self.assertIn("going to bed", by)
 
     def test_coffee_made_for_breakfast_is_part_of_it(self):
         # Martín's spoken test, 8 December: "I made coffee and had breakfast at home, alone." saved 'making coffee

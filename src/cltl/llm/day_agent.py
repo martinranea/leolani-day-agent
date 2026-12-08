@@ -939,6 +939,16 @@ def clean_reading(reading):
                               for p in item.get("with_whom") or []
                               if isinstance(p, dict) and isinstance(p.get("mention"), str)
                               and clean_mention(p["mention"])]
+        # People are company, not what was done: "a lecture from 9 to 11 with my classmates" gave 'my classmates' as
+        # the lecture's 'what' (simulated spoken test, 8 December)
+        people = [v for v in clean["what"] if re.fullmatch(r"(?:my|our|his|her|their)\s+(?:best\s+)?(?:friends?|"
+                                                            r"colleagues?|co-?workers?|classmates?|room-?mates?|"
+                                                            r"flatmates?|teammates?|sisters?|brothers?|cousins?|"
+                                                            r"boyfriend|girlfriend|partner|wife|husband|parents|"
+                                                            r"neighbou?rs?|mom|mum|mother|dad|father|family|kids)", v, re.I)]
+        clean["what"] = [v for v in clean["what"] if v not in people]
+        if not clean["with_whom"]:
+            clean["with_whom"] = [{"mention": v, "person": v} for v in people]
         # 'Lisa and her boyfriend Tim' is two people (live chat 9: saved as one)
         split = []
         for p in clean["with_whom"]:
@@ -955,8 +965,10 @@ def clean_reading(reading):
         if isinstance(item, dict) and isinstance(item.get("label"), str) and item["label"].strip():
             result["new_activities"].append({
                 # ('team_meeting', 'answering_emails': Qwen sometimes writes labels as identifiers)
-                "label": item["label"].replace("_", " "),
-                "refer_as": (item.get("refer_as") or item["label"]).replace("_", " "),
+                # ('bedding' for "I went to bed at 11", simulated spoken test 8 December)
+                "label": re.sub(r"^bedding$", "going to bed", item["label"].replace("_", " ").strip(), flags=re.I),
+                "refer_as": re.sub(r"^bedding$", "going to bed",
+                                   (item.get("refer_as") or item["label"]).replace("_", " ").strip(), flags=re.I),
                 "type": item.get("type") if item.get("type") in EVENT_TYPES else "special",
                 "importance": item.get("importance") if item.get("importance") in ("major", "minor") else "major",
                 "description": item.get("description") or "", **details(item)})
@@ -2164,10 +2176,14 @@ def keep_what_was_said(state, reading, text):
             continue
         # (other activities of the message: new ones, and known ones it names, such as the breakfast here)
         # (not one named only to compare: "same hall as the rehearsal, the whole orchestra ...", live chat 40)
+        # (nor one named only by this activity's own place: "At the university, with Peter and Max", asked about the
+        # group project, gave Peter and Max to 'cycling to the university', simulated spoken test 8 December)
+        own_place = {w[:4] for p in item.get("where") or [] for w in words(p) if len(w) > 3}
         others = [place(other) for other in items] + [
             spot for spot in (mentioned_at({"label": e["event_label"], "description": ""}, text)
                               for ref, e in state["events"].items() if ref != item["event_id"])
-            if not re.search(r"\b(?:as|like|than)\s+(?:the\s+|my\s+|our\s+|at\s+the\s+)?$", text[:spot], re.I)]
+            if not re.search(r"\b(?:as|like|than)\s+(?:the\s+|my\s+|our\s+|at\s+the\s+)?$", text[:spot], re.I)
+            and not (spot < len(text) and (words(text[spot:]) or [""])[0][:4] in own_place)]
         item["with_whom"] = [p for p in item["with_whom"]
                              if not any(spot < max(text.lower().find(w) for w in words(person_name(p)) or [""])
                                         for spot in others)]
@@ -8499,6 +8515,15 @@ def own_clocks(reading, text):
     bounds = [max([m.end() for m in re.finditer(r"[.;!?]\s", text[:spots[0]])] or [0])]
     for p, q in zip(spots, spots[1:]):
         cuts = [m.start() for m in CLAUSE_CUT.finditer(text[p:q])]
+        # (a time leading its clause is the next activity's: "I biked home, which took me 15 minutes. And at 7.45, I
+        # prepared dinner" gave 7.45 to the ride, simulated spoken test 8 December). Only a time opening a sentence:
+        # "woke up late, like 10, took my temperature" is the waking up's (live chat 12)
+        while len(cuts) > 1 and (re.search(r"(?:^|[.!?])\s*$", text[:p + cuts[-2]]) or text[p + cuts[-2]] in ".!?") \
+                and re.fullmatch(
+                r"[\s,;.!?]*(?:and|then|so)?\s*(?:at|around|about|by|like|at\s+around|at\s+about)?\s*"
+                r"\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.|o'?clock)?\s*",
+                text[p + cuts[-2]:p + cuts[-1]], re.I):
+            cuts.pop()
         # (a clock right before the name is that activity's: "biked to uni for the 12:15 lecture", live chat 9)
         lead = re.search(r"\b(?:the|a|an|my|our|his|her)\s+\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.|o'?clock)?\s*$",
                          text[p:q], re.I)
