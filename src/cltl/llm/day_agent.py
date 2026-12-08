@@ -238,6 +238,12 @@ class DayAgent:
             for ref in touched:
                 state["events"][ref]["photo"] = photo["description"]
                 photo["events"].append(ref)
+        # (but a window to ask about ends at a photo's activity in it: without the lunch of a photo, Leolani asked
+        # what came "between the morning rounds and giving first aid at 15:45", live test as Daan, 8 December)
+        trial = choose_goal(copy.deepcopy(state), reading, list(touched)) if ahead else {}
+        window = trial.get("window") if trial.get("kind") in ("gap", "continue") else None
+        if window and any(interval(e) and window[0] <= interval(e)[0] < window[1] for e in ahead.values()):
+            state["events"].update(ahead)
         goal = choose_goal(state, reading, touched)
         state["events"].update(ahead)
         state["agenda"].pop("ahead", None)
