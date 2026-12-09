@@ -2015,6 +2015,15 @@ def copied_update(state, reading, text):
             reading["updates"].remove(update)
 
 
+def same_clock(one, other):
+    """The same time, also when read once as morning and once as evening: "At 8 Ahmed and I did the dishes" after
+    dinner gave 'dishes' at 20:00 and 'doing the dishes' at 08:00 (live test as Emma, 9 December)."""
+    if one == other:
+        return True
+    one, other = to_minutes(one), to_minutes(other)
+    return one is not None and other is not None and abs(one - other) == 12 * 60
+
+
 def twin_activities(reading):
     """"At 7 I had the handover with the night nurse Fatima, half an hour": Qwen gave 'handover' and 'shift handover',
     both 07:00-07:30 and both referred to as 'the handover' (live test as Daan, 8 December: saved twice). Two new
@@ -2055,9 +2064,9 @@ def twin_activities(reading):
                 named["duration"] = loose["duration"]
     for second in list(reading["new_activities"]):
         first = next((a for a in reading["new_activities"] if a is not second and a.get("start")
-                      and a.get("start") == second.get("start")
+                      and same_clock(a.get("start"), second.get("start"))
                       and reading["new_activities"].index(a) < reading["new_activities"].index(second)
-                      and (a.get("end") == second.get("end") and (
+                      and (same_clock(a.get("end"), second.get("end")) and (
                           (a.get("refer_as") or "").lower() == (second.get("refer_as") or "").lower()
                           or set() < stems(a["label"]) <= stems(second["label"])
                           or set() < stems(second["label"]) <= stems(a["label"]))
@@ -4949,7 +4958,18 @@ def denied_activity(state, reading, text, turn):
     ref = goal.get("event_id")
     # ("There was no visit from Gerda, she is my wife": a known activity said not to have been, anywhere in the
     # message, live test as Henk, 8 December)
-    no_such = re.search(r"\bthere\s+(?:was|were)\s*(?:no|n'?t\s+(?:a|an|any))\s+([a-z]+(?:\s+[a-z]+)?)", text, re.I)
+    # (each one said: "There was no breakfast at 10:50, that was a coffee break. And there was no gym at 6:15, ...",
+    # live test as Emma, 9 December: only the first was taken out)
+    denials = list(re.finditer(r"\bthere\s+(?:was|were)\s*(?:no|n'?t\s+(?:a|an|any))\s+([a-z]+(?:\s+[a-z]+)?)", text,
+                               re.I))
+    for no_such in denials[:-1]:
+        named = [r for r, e in state["events"].items() if names_event(no_such.group(1), e)]
+        if len(named) > 1:
+            said = text[no_such.start(1):]
+            named = which_of_named(state, named, said[:re.search(r"[.;!?](?:\s|$)|$", said).end()])
+        if len(named) == 1:
+            deny_one(state, reading, text, turn, no_such, named[0])
+    no_such = denials[-1] if denials else None
     named = [r for r, e in state["events"].items() if no_such and names_event(no_such.group(1), e)]
     # (with two of that name, the one of the time said: "There was no breakfast in the evening, that was the dessert"
     # with breakfast known at 07:30 and at 21:20, live test as Sofia, 9 December; or "no breakfast at 9:20")
@@ -4958,9 +4978,8 @@ def denied_activity(state, reading, text, turn):
         said = text[no_such.start(1):]
         named = which_of_named(state, named, said[:re.search(r"[.;!?](?:\s|$)|$", said).end()])
     if len(named) == 1:
-        ref = named[0]
-        reading["new_activities"] = [a for a in reading["new_activities"]
-                                     if not names_event(no_such.group(1), {"event_label": a["label"]})]
+        deny_one(state, reading, text, turn, no_such, named[0])
+        return
     else:
         if ref not in state["events"] or reading["new_activities"]:
             return
@@ -4973,6 +4992,36 @@ def denied_activity(state, reading, text, turn):
         stem = lambda w: re.sub(r"(?:ying|ing|ied|ed|ies|y|e|s)$", "", w)  # noqa: E731
         if not label or not (stem(said) == stem(label[0]) or (len(said) > 3 and label[0].startswith(said[:4]))):
             return
+    remove_event(state, reading, ref, turn)
+
+
+def deny_one(state, reading, text, turn, no_such, ref):
+    """"There was no X": the known X is taken out, and what was told for it is no new activity. When the sentence says
+    what it was instead, and that is no known activity ("There was no breakfast at 10:50, that was a coffee break", live
+    test as Emma, 9 December: the breakfast was taken out and the coffee break lost), X is named so."""
+    end = re.search(r"[.;!?](?:\s|$)|$", text[no_such.end():]).start() + no_such.end()
+    rest = text[no_such.end():end]
+    instead = re.search(r"\b(?:that|it)\s+was\s+(?:just\s+|only\s+|really\s+)?(?:a|an|the|my|our)\s+"
+                        r"([a-z]+(?:\s+(?!of\b|at\b|with\b|in\b|and\b|for\b|on\b)[a-z]+)?)", rest, re.I)
+    others = [e for r, e in state["events"].items() if r != ref]
+    reading["new_activities"] = [a for a in reading["new_activities"]
+                                 if not names_event(no_such.group(1), {"event_label": a["label"]})]
+    # (a known one said by its own word: "that was the dessert of the dinner"; not 'coffee' for a breakfast)
+    if instead and not any(set(words(rest)) & {w for w in words(e["event_label"]) if w not in STOPWORDS
+                                               and w not in LIGHT_VERBS and len(w) > 2} for e in others):
+        name = instead.group(1).lower()
+        event = state["events"][ref]
+        state["changes"].append({"event_id": ref, "field": "event_label", "old": event["event_label"], "new": name,
+                                 "kind": "correction", "turn_id": turn})
+        event["event_label"], event["refer_as"] = name, f"the {name}"
+        # (and the new one Qwen made of it, at its time)
+        reading["new_activities"] = [a for a in reading["new_activities"]
+                                     if not names_event(name, {"event_label": a["label"]})]
+        return
+    remove_event(state, reading, ref, turn)
+
+
+def remove_event(state, reading, ref, turn):
     gone = state["events"].pop(ref)
     for event in state["events"].values():
         if event.get("after") == ref:
@@ -5410,6 +5459,59 @@ def own_kin(reading):
             if re.match(r"\s*(?:my|our)\s", mention, re.I) and owner \
                     and not re.search(rf"\b{re.escape(owner.group(1))}\b", mention):
                 person["person"] = re.sub(r"^\s*(?:my|our)\s+(?:own\s+)?", "", mention, flags=re.I)
+
+
+def clock_before_verb(state, reading, text):
+    """"Right after, at 1:50, I video-called my parents": Qwen gave the call no time, and it was put right after the
+    contract signing (live test as Emma, 9 December). A clock said just before "I/we + verb" of an activity without a
+    start is its start."""
+    last = latest_event(state)
+    span = interval(state["events"][last]) if last else None
+    for activity in reading["new_activities"]:
+        spot = mentioned_at(activity, text)
+        # (or one Qwen gave a time nobody said: "After the gym, at 6:15, I cooked" read as 16:45, Emma, 9 December)
+        if (activity.get("start") and clock_said(activity["start"], text)) or spot >= len(text):
+            continue
+        # (only a clock that opens its clause: not "picked up Kuba at 16:30, we cycled home", live chat 47)
+        said = re.search(r"(?:^|[.;!?,]\s*)(?:and\s+|then\s+|so\s+)?(?:at|around|about)\s+(\d{1,2})(?:[:.](\d{2}))?\s*"
+                         r"(am|pm|a\.m\.|p\.m\.)?\s*,?\s*(?:I|we)\s+$", text[max(0, spot - 40):spot], re.I)
+        if not said or int(said.group(1)) > 23:
+            continue
+        minutes = clock_in_context(int(said.group(1)), int(said.group(2) or 0),
+                                   (said.group(3) or "").replace(".", "") or None, span[1] if span else None)
+        activity.update(start=to_clock(minutes % (24 * 60)), time_words=said.group(0).strip(" ,"))
+        if activity.get("duration"):
+            activity["end"] = to_clock((minutes + activity["duration"]) % (24 * 60))
+
+
+def only_after_it(state, reading, text):
+    """"After the gym, at 6:15, I cooked the dinner": Qwen made a second 'going to the gym' at 18:15, the spinning class
+    at 17:00 known (live test as Emma, 9 December). An activity named only in "after the X", when the day already has
+    activities, is what came before: no new activity. (Not "After dinner I did the dishes" with the dinner told in
+    that message as "we ate", nor "after reading a bit", live chats 47 and 6.)"""
+    if not state["events"]:
+        return
+    for activity in list(reading["new_activities"]):
+        stems = [w[:4] for w in words(activity["label"]) if w not in STOPWORDS and w not in LIGHT_VERBS and len(w) > 2]
+        spots = [m for s in stems for m in re.finditer(rf"\b{re.escape(s)}\w*", text, re.I)]
+        if spots and len(reading["new_activities"]) > 1 and all(
+                re.search(r"\bafter\s+(?:the|my|our)\s+$", text[:m.start()], re.I) for m in spots):
+            reading["new_activities"].remove(activity)
+
+
+def alarm_is_waking(reading, text):
+    """"My phone alarm woke me at 7:30": Qwen made a 'phone alarm' activity, saved instead of the waking up (live test
+    as Emma, 9 December). An alarm that woke the person is their waking up, at its clock, without a length."""
+    if not re.search(r"\b(?:woke|wake|waking|up)\b", text, re.I):
+        return
+    for activity in reading["new_activities"]:
+        if re.fullmatch(r"(?:(?:my|the|phone|alarm|clock)\s+)*alarm(?:\s+clock)?(?:\s+(?:going off|rang|ringing))?",
+                        activity["label"].strip(), re.I) \
+                and not any(WAKE.search(a["label"]) for a in reading["new_activities"]):
+            activity.update(label="waking up", refer_as="waking up", type="personal_care", importance="minor",
+                            duration=None, end=None,
+                            with_what=(activity.get("with_what") or []) + ["phone alarm"] if "phone" in
+                            activity["label"].lower() else activity.get("with_what") or [])
 
 
 def name_and_i(reading, text):
@@ -7348,6 +7450,8 @@ def apply_reading(state, reading, turn, text):
     same_place_as(state, reading, text)   # (after: the place is not said)
     own_kin(reading)
     name_and_i(reading, text)
+    alarm_is_waking(reading, text)
+    only_after_it(state, reading, text)
     me_and_pronoun(state, reading, text)
     bare_hour_range(state, reading, text)
     elsewhere(state, reading, text)
@@ -7404,6 +7508,7 @@ def apply_reading(state, reading, turn, text):
     length_told_before(reading, text)
     sleep_span(reading, text)
     own_clocks(reading, text)
+    clock_before_verb(state, reading, text)   # (after: the clock of its own part)
     meal_made_before(state, reading)
     way_there_placed(state, reading)
     own_things(reading, text)

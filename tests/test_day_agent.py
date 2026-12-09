@@ -674,6 +674,110 @@ class DayAgentTest(unittest.TestCase):
         # Martín, 9 December: "there was no breakfast at 9:20" takes away the one at that time
         self.assertEqual(self.denial_of_one_of_two("There was no breakfast at 9:20."), ["09:30"])
 
+    def emma_labels(self):
+        return [(e["event_label"], e["start"]) for e in self.agent.memory("s")["events"].values()]
+
+    def test_alarm_and_a_shower_read_twice(self):
+        # Live test as Emma, 9 December: "My phone alarm woke me at 7:30. Then I took a shower for 20 minutes and got
+        # dressed." gave 'phone alarm', 'shower' and 'taking a shower': the wake-up was a 'phone alarm' and two showers
+        self.assertEqual(self.agent.start("s"), "Hi, I'm Leolani! What's your name?")
+        self.say("I'm Emma", reading("answer", name="Emma"))
+        self.say("My phone alarm woke me at 7:30. Then I took a shower for 20 minutes and got dressed.", reading(
+            new=[activity("phone alarm", kind="personal_care", start="07:30", end="07:50", duration=20,
+                          time_words="at 7:30"),
+                 activity("shower", kind="personal_care", start="07:30", end="07:50", duration=20,
+                          time_words="20 minutes"),
+                 activity("taking a shower", kind="personal_care", start="07:50", end="08:10", duration=20,
+                          time_words="for 20 minutes"),
+                 activity("getting dressed", kind="personal_care", start="08:10", end="08:20", duration=10,
+                          time_words="and got dressed")],
+            updates=[update("waking up", start="07:30")]))
+        labels = self.emma_labels()
+        self.assertIn(("waking up", "07:30"), labels)
+        self.assertFalse(any("alarm" in label for label, _ in labels), labels)
+        self.assertEqual(len([l for l, _ in labels if "shower" in l]), 1, labels)
+
+    def test_known_activity_named_again_and_a_call_at_its_clock(self):
+        # Live test as Emma, 9 December: "Then the contract signing at the hospital. Right after, at 1:50, I
+        # video-called my parents" made a second 'contract signing' and the call was guessed at 13:05
+        self.start_morning()
+        self.say("At 12:35 I had lunch on a bench with Mila, 25 minutes.", reading(new=[activity(
+            "lunch", kind="meal", start="12:35", duration=25, with_whom=[{"mention": "Mila", "person": "Mila"}])]))
+        self.say("At 1:05 I signed my internship contract with Dr. Bakker at the hospital, 40 minutes.", reading(
+            new=[activity("signing internship contract", kind="work", start="13:05", duration=40,
+                          with_whom=[{"mention": "Dr. Bakker", "person": "Dr Bakker"}])]))
+        self.say("Then the contract signing at the hospital. Right after, at 1:50, I video-called my parents on my phone "
+                 "outside the hospital to tell them, 15 minutes.", reading(new=[
+                     activity("lunch", kind="meal", with_whom=[{"mention": "Mila", "person": "Mila"}]),
+                     activity("contract signing", kind="work",
+                              with_whom=[{"mention": "Dr. Bakker", "person": "Dr Bakker"}]),
+                     activity("video-call", kind="communication",
+                              with_whom=[{"mention": "my parents", "person": "my parents"}])]))
+        labels = self.emma_labels()
+        self.assertEqual(len([l for l, _ in labels if "contract" in l]), 1, labels)
+        self.assertEqual(len([l for l, _ in labels if "lunch" in l]), 1, labels)
+        self.assertIn(("video-call", "13:50"), labels)
+
+    def test_after_a_known_activity_at_a_clock(self):
+        # Live test as Emma, 9 December: "After the gym, at 6:15, I cooked the dinner ... 40 minutes" made a second
+        # 'going to the gym' at 18:15 and the cooking 16:45 by Qwen
+        self.start_morning()
+        self.say("At 5 I went to a spinning class at the sports centre, 45 minutes.", reading(new=[activity(
+            "spinning class", kind="sport", start="17:00", duration=45, where=["sports centre"])]))
+        self.say("After the gym, at 6:15, I cooked the dinner in our kitchen with Lotte, pasta with vegetables in the "
+                 "oven, 40 minutes.", reading(new=[
+                     activity("going to the gym", kind="sport", start="18:15", time_words="After the gym, at 6:15"),
+                     activity("cooking", kind="household", start="16:45", end="17:25", duration=40,
+                              time_words="after the gym, at 6:15", what=["pasta", "vegetables"],
+                              with_whom=[{"mention": "Lotte", "person": "Lotte"}])]))
+        labels = self.emma_labels()
+        self.assertFalse(any("gym" in l for l, _ in labels), labels)
+        self.assertIn(("cooking", "18:15"), labels)
+
+    def test_dishes_read_at_8_and_at_20(self):
+        # Live test as Emma, 9 December: "At 8 Ahmed and I did the dishes in the kitchen, 20 minutes" after dinner
+        # gave 'dishes' at 20:00 and 'doing the dishes' at 08:00
+        self.start_morning()
+        self.say("Dinner was at 7 in the evening with Lotte and Ahmed, an hour.", reading(new=[activity(
+            "dinner", kind="meal", start="19:00", duration=60,
+            with_whom=[{"mention": "Lotte", "person": "Lotte"}, {"mention": "Ahmed", "person": "Ahmed"}])]))
+        self.say("At 8 Ahmed and I did the dishes in the kitchen, 20 minutes. Then from 8:30 I watched a crime series "
+                 "on my laptop in my bedroom for an hour and a half.", reading(new=[
+                     activity("dishes", kind="household", start="20:00", end="20:20", duration=20,
+                              with_whom=[{"mention": "Ahmed", "person": "Ahmed"}]),
+                     activity("doing the dishes", kind="household", start="08:00", end="08:20", duration=20,
+                              time_words="At 8", with_whom=[{"mention": "Ahmed", "person": "Ahmed"}]),
+                     activity("watching series", kind="leisure", start="20:30", end="22:00", duration=90)]))
+        labels = self.emma_labels()
+        self.assertEqual(len([l for l, _ in labels if "dishes" in l]), 1, labels)
+
+    def test_two_denials_and_what_it_was_instead(self):
+        # Live test as Emma, 9 December: "There was no breakfast at 10:50, that was a coffee break. And there was no
+        # gym at 6:15, the spinning class at 5 was the gym." took out the breakfast only, and the coffee break was lost
+        self.start_morning()
+        self.say("At 9:30 I had breakfast with Lotte, 20 minutes.", reading(new=[activity(
+            "breakfast", kind="meal", start="09:30", duration=20, with_whom=[{"mention": "Lotte", "person": "Lotte"}])]))
+        events = self.agent.memory("s")["events"]
+        first = next(e for e in events.values() if e["event_label"] == "breakfast")
+        events["event30"] = dict(copy.deepcopy(first), start="10:50", end="11:05", what=["cappuccino"], with_whom=["Mila"])
+        self.say("At 5 I went to a spinning class at the sports centre, 45 minutes.", reading(new=[activity(
+            "spinning class", kind="sport", start="17:00", duration=45)]))
+        events = self.agent.memory("s")["events"]
+        spinning = next(e for e in events.values() if e["event_label"] == "spinning class")
+        events["event91"] = dict(copy.deepcopy(spinning), event_label="going to the gym", refer_as="going to the gym",
+                                start="18:15", end="19:00")
+        self.say("There was no breakfast at 10:50, that was a coffee break. And there was no gym at 6:15, the spinning "
+                 "class at 5 was the gym.", reading(
+                     new=[activity("coffee break", kind="meal", start="10:50", end="10:55", duration=5,
+                                   time_words="from 10:50 to 10:55")],
+                     updates=[update("event30", correction=True, start="10:50", end="11:05", duration=15)]))
+        days = [(e["event_label"], e["start"]) for e in self.agent.memory("s")["events"].values()]
+        self.assertIn(("coffee break", "10:50"), days)
+        self.assertIn(("breakfast", "09:30"), days)
+        self.assertNotIn(("going to the gym", "18:15"), days)
+        self.assertIn(("spinning class", "17:00"), days)
+        self.assertEqual(len([d for d in days if d[1] == "10:50"]), 1, days)
+
     def test_not_a_person_takes_them_off(self):
         # Live test as Sofia, 9 December: "the video call was with my own mother Elena and the kids, not Mehmet's
         # mother" added Elena and kept Mehmet's mother
