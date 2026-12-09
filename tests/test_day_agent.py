@@ -1173,6 +1173,48 @@ class DayAgentTest(unittest.TestCase):
             with_whom=[{"mention": "Gerda", "person": "Gerda"}])]))
         self.assertEqual(self.agent.memory("s")["agenda"]["goal"]["kind"], "wake")
 
+    def test_sofia_morning_after_the_photos(self):
+        # Live test as Sofia, 9 December: after the photos, "At 6:50, our son Luca climbed into our bed and woke me and
+        # Mehmet up" was asked again ("What time did you wake up?"), and "got Luca and Yara ready for school ...:
+        # clothes, school bags and lunch boxes" was followed by "What time did lunch start?"
+        self.agent.see("s", "A family of four is gathered around a kitchen table.")
+        self.agent.see("s", "A woman is being surprised with a proposal at an outdoor waterfront restaurant.")
+        self.say("Hi, I'm Sofia.", reading("answer", name="Sofia"))
+        self.say("That's breakfast at the kitchen table at 7:30, with my partner Mehmet and our kids Luca and Yara. It "
+                 "took 20 minutes.", reading(new=[activity(
+                     "breakfast", kind="meal", start="07:30", duration=20, where=["kitchen table"],
+                     with_whom=[{"mention": "Mehmet", "person": "Mehmet"}, {"mention": "Luca", "person": "Luca"},
+                                {"mention": "Yara", "person": "Yara"}])]))
+        reply = self.say("Bread with cheese and tea, quick because of school.", reading(updates=[]))
+        while "wake" not in reply:
+            if "proposal" in reply and "time" in reply:
+                reply = self.say("At 9:10 in the evening, during dessert, Mehmet proposed to me at a restaurant by the "
+                                 "Maas. It lasted about 10 minutes.", reading(new=[activity(
+                                     "proposal", kind="social", start="21:10", duration=10,
+                                     with_whom=[{"mention": "Mehmet", "person": "Mehmet"}])]))
+            else:
+                reply = self.say("Just Mehmet.", reading(updates=[]))
+        reply = self.say("At 6:50, our son Luca climbed into our bed and woke me and Mehmet up.", reading(
+            "answer", updates=[update("waking up", start="06:50", time_words="at 6:50", where=["bed"],
+                                      with_whom=[{"mention": "our son Luca", "person": "Luca"},
+                                                 {"mention": "Mehmet", "person": "Mehmet"}])]))
+        events = self.agent.memory("s")["events"]
+        self.assertTrue(any(e["event_label"] == "waking up" and e["start"] == "06:50" for e in events.values()),
+                        [(e["event_label"], e["start"]) for e in events.values()])
+        self.assertNotIn("wake", reply)
+        reply = self.say("From 7 I got Luca and Yara ready for school for half an hour: clothes, school bags and lunch "
+                         "boxes.", reading(new=[activity(
+                             "getting ready for school", refer_as="getting Luca and Yara ready for school",
+                             kind="personal_care", importance="minor", start="07:00", end="07:30", duration=30,
+                             time_words="from 7", what=["clothes", "school bags", "lunch boxes"],
+                             description="got Luca and Yara ready for school for half an hour: clothes, school bags "
+                                         "and lunch boxes",
+                             with_whom=[{"mention": "Luca", "person": "Luca"}, {"mention": "Yara", "person": "Yara"}])]))
+        labels = [(e["event_label"], e["start"]) for e in self.agent.memory("s")["events"].values()]
+        self.assertNotIn("lunch", reply.lower(), labels)
+        self.assertFalse(any(label == "lunch" for label, _ in labels), labels)
+        self.assertTrue(any("ready" in label and start == "07:00" for label, start in labels), labels)
+
     def test_photos_of_the_highlights_start_the_conversation(self):
         # Course: the interaction starts with a couple of photos of the day's highlights (uploaded in the chat UI,
         # described by the platform's VLM); the agent starts from them. Photo test 7 December: the training at 20:00

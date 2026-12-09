@@ -8427,6 +8427,12 @@ def apply_reading(state, reading, turn, text):
             and not any(state["events"][r]["start"] for r in state["events"]
                         if WAKE.search(state["events"][r]["event_label"])):
         clock = re.search(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b", text[woke.start():] if woke else text, re.I)
+        # (or said before it in its sentence: "At 6:50, our son Luca climbed into our bed and woke me and Mehmet up",
+        # live test as Sofia, 9 December: asked again)
+        if woke and not clock:
+            sentence = re.split(r"[.;!?](?:\s|$)", text[:woke.start()])[-1]
+            clock = re.search(r"\b(?:at|around|about)\s+(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b"
+                              r"(?!\s*(?:min|minutes?|hours?|hrs?)\b)", sentence, re.I)
         said = f"{int(clock.group(1)):02d}:{int(clock.group(2) or 0):02d}" if clock and int(clock.group(1)) < 24 else None
         if said and any(state["events"][r]["start"] == said for r in created):
             clock = None                      # that time belongs to the activity told, not to waking up
@@ -10219,6 +10225,11 @@ def others_doing(state, reading, text):
         people = {person_name(p).lower() for e in state["events"].values() for p in e["with_whom"]} | \
             {person_name(p).lower() for a in reading["new_activities"] + reading["updates"] for p in a["with_whom"]}
         if subject and subject.group(1)[0].isupper() and not any(subject.group(1).lower() in words(p) for p in people):
+            subject = None
+        # (nor a name the person did it to: "From 7 I got Luca and Yara ready for school", live test as Sofia,
+        # 9 December: dropped as Yara's doing)
+        if subject and re.search(r"\b(?:I|we)\s+(?:\w+\s+)?[a-z]+\s+(?:(?-i:[A-Z][a-z]+)|(?:my|our)\s+[a-z]+)\s+and\s+$",
+                                 text[max(0, spot - 60):max(0, spot - 40) + subject.start(1)], re.I):
             subject = None
         # (nor an article that is also in a person's name: "The ceremony was at 11" with 'the bride', live chat 34)
         if not subject or subject.group(1).lower() in ("i", "we", "then", "after", "before", "and", "so", "later",
