@@ -12702,7 +12702,7 @@ def fallback_text(state, goal):
                 "evening": "And what did you do in the evening?"}.get(goal["part"], "What else did you do today?")
     if kind == "gap":
         before, after = ending(state, goal["before"]), refer(state, goal["after"])
-        times = f"({to_clock(goal['window'][0])}–{to_clock(goal['window'][1])})"
+        times = f"({to_clock(goal['window'][0])}, {to_clock(goal['window'][1])})"
         return f"What did you do between {before} and {after} {times}?"
     if kind == "continue" and goal.get("until") in state["events"]:
         x, y = ending(state, goal["event_id"]), refer(state, goal["until"])
@@ -13127,7 +13127,7 @@ def describe_time(event):
     span = interval(event)
     if not span:
         return "time unknown"
-    text = to_clock(span[0]) + (f"–{to_clock(span[1])}" if event["how_long"] else "")
+    text = to_clock(span[0]) + (f", {to_clock(span[1])}" if event["how_long"] else "")
     return ("~" if event["approximate"] else "") + text
 
 
@@ -13174,7 +13174,7 @@ def memory_summary(state):
             parts.append(place_phrase(e["where"]))
         if e["what"]:
             parts.append("what: " + ", ".join(e["what"]))
-        lines.append(f"{ref}: {e['event_label']} — " + "; ".join(parts))
+        lines.append(f"{ref}: {e['event_label']}, " + "; ".join(parts))
     if state["people"]:
         lines.append("People: " + ", ".join(state["people"]))
     return "\n".join(lines)
@@ -13208,7 +13208,7 @@ def timeline_summary(state):
         # (only its end known: shown at its place in the day, "?–21:30", not after going to bed, live chat 45)
         if span is None and to_minutes(event.get("end_known")) is not None:
             rows.append((to_minutes(event["end_known"]) - 1,
-                         f"  {'?–' + event['end_known']:<13} {event['event_label']}{extra}"))
+                         f"  {'?, ' + event['end_known']:<13} {event['event_label']}{extra}"))
         elif span is None and placed is not None and event.get("after") in state["events"]:
             # (an untimed one whose order is known is shown in its place: the shower and the sandwich told "first",
             # before the loading, were listed after the gig, live chat 46)
@@ -13222,9 +13222,9 @@ def timeline_summary(state):
     notes = {int(key.split("-")[0]): note for key, note in state.get("idle_notes", {}).items()}
     for window in state["idle"]:
         note = f"  ({notes[window[0]]})" if window[0] in notes else ""
-        rows.append((window[0], f"  {to_clock(window[0]) + '–' + to_clock(window[1]):<13} nothing in particular{note}"))
+        rows.append((window[0], f"  {to_clock(window[0]) + ', ' + to_clock(window[1]):<13} nothing in particular{note}"))
     for window, _, _ in open_gaps(state):
-        rows.append((window[0], f"  {to_clock(window[0]) + '–' + to_clock(window[1]):<13} not accounted for yet"))
+        rows.append((window[0], f"  {to_clock(window[0]) + ', ' + to_clock(window[1]):<13} not accounted for yet"))
     return "\n".join([line for _, line in sorted(rows, key=lambda row: row[0])] + untimed)
 
 

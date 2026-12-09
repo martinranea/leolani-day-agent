@@ -2804,7 +2804,7 @@ class DayAgentTest(unittest.TestCase):
 
         reply = self.say("No, alone", reading("answer", updates=[update("event3", alone=True)]))
         # 75 minutes between waking up and breakfast: worth a question (30 minutes or less would not be)
-        self.assertEqual(reply, "What did you do between waking up and breakfast (09:00–10:15)?")
+        self.assertEqual(reply, "What did you do between waking up and breakfast (09:00, 10:15)?")
 
         state = self.agent.memory("s")
         self.assertEqual(len(state["events"]), 3)
@@ -2820,7 +2820,7 @@ class DayAgentTest(unittest.TestCase):
         shower = state["events"]["event4"]
         self.assertEqual((shower["start"], shower["how_long"]), ("09:00", 75))
         # Does not ask "what time did the shower start" or "what happened next": the next open window
-        self.assertEqual(reply, "What did you do between breakfast and the gym (10:35–11:30)?")
+        self.assertEqual(reply, "What did you do between breakfast and the gym (10:35, 11:30)?")
 
         reply = self.say("Nothing really", reading("nothing"))
         self.assertIn([635, 690], self.agent.memory("s")["idle"])
@@ -2836,7 +2836,7 @@ class DayAgentTest(unittest.TestCase):
         self.assertEqual(reply, "Where was that, and was Ines there too?")
         reply = self.say("At home with Ines", reading("answer", updates=[update(
             "event5", where=["home"], with_whom=[{"mention": "Ines", "person": "Ines"}])]))
-        self.assertEqual(reply, "What did you do between the gym and lunch (12:30–13:30)?")
+        self.assertEqual(reply, "What did you do between the gym and lunch (12:30, 13:30)?")
 
     def test_unanswered_details_are_not_asked_again(self):
         self.start_morning()
@@ -3059,9 +3059,9 @@ class DayAgentTest(unittest.TestCase):
         timeline = agent.respond("s", "/timeline")
         self.assertNotIn("not accounted for", timeline)
         self.assertNotIn("time unknown", timeline)
-        for line in ("08:50–09:30   nothing in particular", "~15:15–16:00  coffee", "~16:30–17:00  going home",
-                     "~18:45–19:15  dinner", "~19:15–19:35  calling parents", "~21:30–22:05  cycling home",
-                     "~22:05–22:10  shower"):
+        for line in ("08:50, 09:30  nothing in particular", "~15:15, 16:00 coffee", "~16:30, 17:00 going home",
+                     "~18:45, 19:15 dinner", "~19:15, 19:35 calling parents", "~21:30, 22:05 cycling home",
+                     "~22:05, 22:10 shower"):
             self.assertIn(line, timeline)
         events = {e["event_label"]: e for e in state["events"].values()}
         self.assertEqual(events["lunch"]["with_whom"], ["Lotte"])   # "with her" = Lotte
