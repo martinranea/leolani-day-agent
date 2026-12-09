@@ -1,4 +1,4 @@
-"""Launch the opt-in Leolani text memory preview using existing tenant settings."""
+"""Launch Leolani, the day agent (src/cltl/llm/day_agent.py), using existing tenant settings."""
 
 import argparse
 import configparser
@@ -12,9 +12,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tenant-config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--conversation", action="store_true", help="Use the day interviewer instead of the review preview")
-    parser.add_argument("--agent", choices=["v2", "v1"], default="v2",
-                        help="With --conversation: v2 = new agent (day_agent.py, default), v1 = previous (day_dialogue.py)")
+    parser.add_argument("--conversation", action="store_true",
+                        help="Accepted for the old start command; the day agent is always used")
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
     settings = configparser.ConfigParser(interpolation=None)
@@ -32,12 +31,11 @@ def main():
     from main import main as run_module
     # The upstream config logger logs the complete configuration at INFO.
     logging.getLogger("cltl.combot.infra.config.local").setLevel(logging.WARNING)
-    print("Starting Leolani", f"DAY AGENT {args.agent}" if args.conversation else "MEMORY PREVIEW", "for tenant:", tenant)
+    print("Starting Leolani, DAY AGENT, for tenant:", tenant)
     print("Memory output:", args.output.resolve())
-    print("ChatUI commands:", "/start, /next, /finish, /memory, /help" if args.conversation else "/save, /discard, /memory, /help", ". Stop with Ctrl+C.")
-    profiles = ["config/custom.config", "config/credentials.config", "config/memory-preview.config"]
-    if args.conversation:
-        profiles.append("config/day-agent.config" if args.agent == "v2" else "config/day-dialogue.config")
+    print("Stop with Ctrl+C.")
+    profiles = ["config/custom.config", "config/credentials.config", "config/memory-preview.config",
+                "config/day-agent.config"]
     run_module(profiles)
 
 

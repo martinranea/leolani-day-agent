@@ -49,24 +49,15 @@ class LLMService:
         config = config_manager.get_config("cltl.llm")
         topic_object = config.get("topic_object") if "topic_object" in config else None
         mode = config.get("mode") if "mode" in config else "chat"
-        if mode not in ("chat", "memory_preview", "day_dialogue", "day_agent"):
+        if mode not in ("chat", "day_agent"):
             raise ValueError("Unknown LLM mode")
         preview = None
-        if mode in ("memory_preview", "day_dialogue", "day_agent"):
-            from cltl.llm.day_preview import DayMemoryPreview
+        if mode == "day_agent":
+            from cltl.llm.day_agent import DayAgent
             output = config.get("memory_dir")
             if not output or "$" in output or not Path(output).is_absolute():
-                raise ValueError("Memory preview requires an absolute memory_dir")
-            if mode == "day_agent":
-                from cltl.llm.day_agent import DayAgent
-                preview = DayAgent(llm, output)
-            elif mode == "day_dialogue":
-                from cltl.llm.day_dialogue import DayDialogue
-                preview = DayDialogue(llm, output)
-            else:
-                preview = DayMemoryPreview(llm, output)
-            if mode != "day_agent":
-                topic_object = None  # preview accepts text only; the day agent also takes the photos
+                raise ValueError("The day agent requires an absolute memory_dir")
+            preview = DayAgent(llm, output)
 
         speech_in = config.get("topic_speech_in") if "topic_speech_in" in config else None
         speech_out = config.get("topic_speech_out") if "topic_speech_out" in config else None
