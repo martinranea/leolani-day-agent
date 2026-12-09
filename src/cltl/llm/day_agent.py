@@ -1622,6 +1622,13 @@ def we_company(state, reading, text):
         if activity["with_whom"] or activity["alone"] or spot >= len(text) \
                 or not re.search(r"\bwe\s+(?:\w+\s+)?$", text[max(0, spot - 25):spot], re.I):
             continue
+        # ("Mehmet and I video-called my mum and the kids ... Then we walked home": 'we' is Mehmet, not the ones called,
+        # live test as Sofia, 9 December)
+        pair = [m.group(1) for m in re.finditer(r"\b((?-i:[A-Z][a-z]+))\s+and\s+I\b", text[:spot])
+                if m.group(1) not in ("Then", "So", "And", "But", "After", "Before")]
+        if pair:
+            activity["with_whom"] = [{"mention": pair[-1], "person": pair[-1]}]
+            continue
         before = news[i - 1] if i > 0 else None
         source = before["with_whom"] if before is not None else \
             (state["events"].get(activity.get("follows") or "") or {}).get("with_whom", [])
@@ -5390,6 +5397,39 @@ def bare_hour_range(state, reading, text):
                 other.update(end=None, duration=None)
 
 
+def own_kin(reading):
+    """"Mehmet and I video-called my mum and the kids": the person was read as "Mehmet's mother and the kids" (live test
+    as Sofia, 9 December). Someone said as 'my ...' is the speaker's own: a person read as someone else's ('X's mother')
+    when the mention has no such name is the mention itself, without the 'my'."""
+    for item in reading["new_activities"] + reading["updates"]:
+        for person in item.get("with_whom") or []:
+            if not isinstance(person, dict):
+                continue
+            mention, read = person.get("mention") or "", person.get("person") or ""
+            owner = re.match(r"\s*((?-i:[A-Z][\w-]*))'s\b", read)
+            if re.match(r"\s*(?:my|our)\s", mention, re.I) and owner \
+                    and not re.search(rf"\b{re.escape(owner.group(1))}\b", mention):
+                person["person"] = re.sub(r"^\s*(?:my|our)\s+(?:own\s+)?", "", mention, flags=re.I)
+
+
+def name_and_i(reading, text):
+    """"Mehmet and I video-called my mum and the kids": Qwen gave the call only the ones called, not Mehmet (live test
+    as Sofia, 9 December). Someone named with 'and I' as who did it is with the person in the activity told right after
+    it in that sentence."""
+    for match in re.finditer(r"\b((?-i:[A-Z][a-z]+))\s+and\s+I\s+", text):
+        if match.group(1) in ("Then", "So", "And", "But", "After", "Before", "Yes", "No"):
+            continue
+        end = re.search(r"[.;!?](?:\s|$)|$", text[match.end():]).start() + match.end()
+        told = [a for a in reading["new_activities"] if match.start() <= mentioned_at(a, text) <= min(end, match.end() + 30)
+                and not a["alone"]]
+        if not told:
+            continue
+        activity = min(told, key=lambda a: mentioned_at(a, text))
+        if not any(re.search(rf"\b{match.group(1)}\b", f"{p.get('mention', '')} {p.get('person', '')}")
+                   for p in activity["with_whom"] if isinstance(p, dict)):
+            activity["with_whom"].append({"mention": match.group(1), "person": match.group(1)})
+
+
 def me_and_pronoun(state, reading, text):
     """'nursery, just me and her', asked who was there when changing the baby: Qwen read 'alone' (live chat 41). "me
     and her/him" is the one known person the activity's name gives ('baby'), or else the one person of the activity
@@ -6518,7 +6558,10 @@ def job_told(reading, text):
             continue
         begin = max(c for c in cuts if c <= spot)
         clause = text[begin:min(c for c in cuts if c > spot)]
-        said = re.match(r"\W*(?:and\s+|so\s+|but\s+)?(?:i|we)\s+(?:just\s+|basically\s+)?([a-z]+)\b", clause, re.I)
+        # (a verb with a hyphen is one word: "Mehmet and I video-called my mum" is past, live test as Sofia, 9 December:
+        # the call lost its 21:30)
+        said = re.match(r"\W*(?:and\s+|so\s+|but\s+)?(?:i|we)\s+(?:just\s+|basically\s+)?([a-z]+(?:-[a-z]+)*)\b", clause,
+                        re.I)
         if not said or re.search(r"\d", clause):
             continue
         verb = said.group(1).lower()
@@ -7303,6 +7346,8 @@ def apply_reading(state, reading, turn, text):
     got_up_at(state, reading, text)   # (after: its end is said by getting up)
     trip_to_known_place(state, reading, text)
     same_place_as(state, reading, text)   # (after: the place is not said)
+    own_kin(reading)
+    name_and_i(reading, text)
     me_and_pronoun(state, reading, text)
     bare_hour_range(state, reading, text)
     elsewhere(state, reading, text)

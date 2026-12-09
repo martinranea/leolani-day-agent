@@ -689,6 +689,32 @@ class DayAgentTest(unittest.TestCase):
         self.assertTrue(any("Elena" in p for p in people), people)
         self.assertTrue(any("kids" in p for p in people), people)
 
+    def test_my_mum_is_not_someone_elses_mother(self):
+        # Live test as Sofia, 9 December: "video-called my mum and the kids" was read as "Mehmet's mother and the
+        # kids", and that company also went onto the walk home
+        self.start_morning()
+        self.say("The dinner started at 7:30 at the restaurant by the Maas with Mehmet, until about 9:15.", reading(
+            new=[activity("dinner", kind="meal", start="19:30", end="21:15",
+                          with_whom=[{"mention": "Mehmet", "person": "Mehmet"}])]))
+        self.say("At 9:30, outside on the quay, Mehmet and I video-called my mum and the kids on my phone to tell them "
+                 "the news, 15 minutes. Then we walked home along the river and went to bed around 10:15.", reading(new=[
+                     activity("video-call", kind="communication", start="21:30", end="21:45", duration=15,
+                              what=["the news"], with_whom=[{"mention": "my mum and the kids",
+                                                              "person": "Mehmet's mother and the kids"}]),
+                     activity("walking", kind="leisure", start="21:45", end="22:00", duration=15,
+                              description="walked home along the river")]))
+        events = self.agent.memory("s")["events"].values()
+        everyone = [p for e in events for p in e["with_whom"]]
+        self.assertFalse(any("Mehmet's" in p for p in everyone), everyone)
+        call = next(e for e in events if "call" in e["event_label"])
+        self.assertTrue(any("mum" in p for p in call["with_whom"]), call["with_whom"])
+        # ("Mehmet and I video-called": Mehmet was there too, and 'video-called' is past: the call keeps its 21:30)
+        self.assertIn("Mehmet", call["with_whom"])
+        self.assertEqual(call["start"], "21:30")
+        # ('we walked home' is Mehmet and the person, not the ones called)
+        walk = next(e for e in events if e["event_label"] == "walking")
+        self.assertEqual(walk["with_whom"], ["Mehmet"])
+
     def test_title_dot_is_no_sentence_end(self):
         # Live test as Daan, 8 December: "At 9:15 Dr. Visser came for the doctor's visit" lost its 9:15
         self.start_morning()
