@@ -25,10 +25,10 @@ src/cltl/llm/service.py: accepts day_dialogue mode; original chat and review pre
 examples/leolani_memory_preview.py: adds --conversation to select the interviewer profile; without the flag behaviour is unchanged.
 
 Terminal launch (from cltl-custom-llm)
-.\.venv\Scripts\python.exe examples/conversation_demo.py --output "C:\Users\marti\Documents\Codex\2026-11-18\re\outputs\conversational-ai\conversation-runs"
+.\.venv\Scripts\python.exe examples/conversation_demo.py --output "outputs\conversation-runs"
 
 Leolani launch (stop the old Python module first; never run both listeners together)
-.\.venv\Scripts\python.exe examples/leolani_memory_preview.py --conversation --tenant-config "C:\Users\marti\cltl-apps-tenant\config\custom.config" --output "C:\Users\marti\Documents\Codex\2026-11-18\re\outputs\conversational-ai\leolani-conversation"
+.\.venv\Scripts\python.exe examples/leolani_memory_preview.py --conversation --tenant-config "..\cltl-apps-tenant\config\custom.config" --output "outputs\leolani-conversation"
 In ChatUI type /start once. This is a deliberate launch command: automatic scenario-start greeting over the bus is not implemented. Terminal version opens automatically.
 
 Useful commands
@@ -41,12 +41,12 @@ Persistence is per file, not a two-file transaction. Save errors must stop the t
 
 Verification at handoff
 35 offline tests pass, including all previous tests. New tests check short answers, no duplicate breakfast, explicit alone, unknown status, pending question after reload, session isolation, rejected update without fact mutation, period transition, recap, automatic save and source-turn recording. Social thanks does not become a companion; That's all. advances the period.
-Live Qwen development conversation passed: breakfast+class extraction, alone, exact 20-minute duration, corrected breakfast time on same event, afternoon library study with Sam, exact 60-minute duration, recap and identical reload. Results and transcript are in outputs/conversational-ai/conversation-audit in the Codex workspace. This is a development check, not GOLD accuracy or proof of general reliability.
+Live Qwen development conversation passed: breakfast+class extraction, alone, exact 20-minute duration, corrected breakfast time on same event, afternoon library study with Sam, exact 60-minute duration, recap and identical reload. Results and transcript are in outputs/conversational-ai/conversation-audit. This is a development check, not GOLD accuracy or proof of general reliability.
 No end-to-end ChatUI test performed for this new mode yet. Launchers --help verified. No changes to tenant config, Docker or existing saved memories.
 
 Regression update 25 November: 37 offline tests now pass. Fixed full companion replies (I was with Ines, my girlfriend), repetition complaints no longer extracted as activities, unsupported contextual fragments rejected rather than saved as new events. Exact user conversation replayed with real Qwen in two sessions. Original failed memory retained for diagnosis; restart demo and use a fresh session to load corrected code.
 
-Social-reply update: 40 offline tests pass. Complete mood/greeting answers bypass activity extraction, preserving pending questions; mixed social plus activity messages still extract activities. Live social-to-breakfast regression passed; see social-dialogue-audit/verified-social-conversation.json in Codex outputs. Restart demo in fresh session to load update.
+Social-reply update: 40 offline tests pass. Complete mood/greeting answers bypass activity extraction, preserving pending questions; mixed social plus activity messages still extract activities. Live social-to-breakfast regression passed; see social-dialogue-audit/verified-social-conversation.json in the outputs folder. Restart demo in fresh session to load update.
 
 Natural wording update: local Qwen now writes ordinary follow-ups from controller goals/recent turns through phrase_dialogue; concise schema and intent checks with fallback. Earlier statement that all questions use templates is superseded. Named time replies (Uni was at13 / Uni was at one, so at13) update when without overwriting what. 55 offline tests pass; screenshot conversation live replay verified.
 
