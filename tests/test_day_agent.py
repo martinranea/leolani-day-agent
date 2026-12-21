@@ -3157,7 +3157,7 @@ class DayAgentTest(unittest.TestCase):
         self.assertFalse(said(30, "It was at 13:00"))
 
     def test_simulation_3_december_martin_style(self):
-        """Readings Qwen produced in Claude's simulated Martin-style day of 3 December."""
+        """Readings Qwen produced in a simulated Martin-style day of 3 December."""
         ines = {"mention": "Ines", "person": "Ines"}
         self.agent.start("s")
         self.say("Martin", reading("answer", name="Martin"))
